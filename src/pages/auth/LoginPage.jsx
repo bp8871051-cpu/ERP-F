@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+﻿import React, { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
@@ -34,7 +34,7 @@ export const LoginPage = () => {
   } = useForm({
     resolver: zodResolver(loginSchema),
     defaultValues: {
-      email: 'admin@falconerp.com',
+      email: 'admin@gcpserp.com',
       password: 'password',
     },
   });
@@ -82,19 +82,19 @@ export const LoginPage = () => {
   };
 
   const demoAccounts = [
-    { role: 'Field Sales', email: 'fieldsales@falconerp.com' },
-    { role: 'HR Manager', email: 'hr@falconerp.com' },
-    { role: 'Purchase Manager', email: 'purchase@falconerp.com' },
-    { role: 'Service Engineer', email: 'service@falconerp.com' },
-    { role: 'Store Executive', email: 'store@falconerp.com' },
-    { role: 'Licensing Manager', email: 'licensing@falconerp.com' },
-    { role: 'Tally Sales', email: 'tallysales@falconerp.com' },
-    { role: 'Sales Manager', email: 'sales@falconerp.com' },
-    { role: 'Quantity Surveyor', email: 'qs@falconerp.com' },
-    { role: 'Counter Engineer', email: 'counter@falconerp.com' },
-    { role: 'Super Admin', email: 'admin@falconerp.com' },
-    { role: 'Project Engineer', email: 'projecteng@falconerp.com' },
-    { role: 'Project Manager', email: 'projectmgr@falconerp.com' },
+    { role: 'Field Sales', email: 'fieldsales@gcpserp.com' },
+    { role: 'HR Manager', email: 'hr@gcpserp.com' },
+    { role: 'Purchase Manager', email: 'purchase@gcpserp.com' },
+    { role: 'Service Engineer', email: 'service@gcpserp.com' },
+    { role: 'Store Executive', email: 'store@gcpserp.com' },
+    { role: 'Licensing Manager', email: 'licensing@gcpserp.com' },
+    { role: 'Tally Sales', email: 'tallysales@gcpserp.com' },
+    { role: 'Sales Manager', email: 'sales@gcpserp.com' },
+    { role: 'Quantity Surveyor', email: 'qs@gcpserp.com' },
+    { role: 'Counter Engineer', email: 'counter@gcpserp.com' },
+    { role: 'Super Admin', email: 'admin@gcpserp.com' },
+    { role: 'Project Engineer', email: 'projecteng@gcpserp.com' },
+    { role: 'Project Manager', email: 'projectmgr@gcpserp.com' },
   ];
 
   return (
@@ -105,7 +105,7 @@ export const LoginPage = () => {
           F
         </div>
         <h2 className="mt-4 text-2xl font-bold tracking-tight text-slate-900">
-          Falcon ERP Platform
+          GCPS ERP Platform
         </h2>
         <p className="mt-1 text-xs text-slate-500">
           Enterprise Resource Planning & Autonomous Operations

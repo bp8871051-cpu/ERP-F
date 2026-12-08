@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+﻿import React, { useState, useEffect } from 'react';
 import { motion } from 'framer-motion';
 import { 
   Building, Globe, DollarSign, Calendar, Clock, Hash, 
@@ -16,11 +16,11 @@ export default function GeneralSettings() {
 
   const [form, setForm] = useState({
     // Company Profile
-    company_name: 'Falcon Corp Inc.',
-    legal_name: 'Falcon Corporation Technologies Ltd.',
-    email: 'contact@falconcorp.com',
+    company_name: 'GCPS Corp Inc.',
+    legal_name: 'GCPS Corporation Technologies Ltd.',
+    email: 'contact@gcpscorp.com',
     phone: '+1 (800) 555-0199',
-    website: 'https://falconcorp.com',
+    website: 'https://gcpscorp.com',
     address: '100 Enterprise Way, Suite 400',
     city: 'San Francisco',
     state: 'California',

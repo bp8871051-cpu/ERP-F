@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+﻿import React, { useState, useEffect } from 'react';
 import {
   Key,
   ShieldCheck,
@@ -390,7 +390,7 @@ export default function LicensingManagerDashboard() {
                         </div>
                       </td>
                       <td className="py-3.5 px-4">
-                        <div className="text-slate-800 font-medium">{lic.vendor || 'In-House Falcon'}</div>
+                        <div className="text-slate-800 font-medium">{lic.vendor || 'In-House GCPS'}</div>
                         <div className="text-slate-500 text-[11px]">{lic.customer_name || 'Internal'}</div>
                       </td>
                       <td className="py-3.5 px-4">

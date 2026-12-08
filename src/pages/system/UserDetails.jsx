@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+﻿import React, { useState, useEffect } from 'react';
 import { useParams, Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { 
@@ -137,7 +137,7 @@ export default function UserDetails() {
               </div>
               <div className="flex justify-between py-1 border-b border-slate-50">
                 <span className="text-slate-500">Organization Company:</span>
-                <span className="font-bold text-slate-800">{user.company?.name || user.company_name || 'Falcon Corp'}</span>
+                <span className="font-bold text-slate-800">{user.company?.name || user.company_name || 'GCPS Corp'}</span>
               </div>
               <div className="flex justify-between py-1 border-b border-slate-50">
                 <span className="text-slate-500">Account Created:</span>

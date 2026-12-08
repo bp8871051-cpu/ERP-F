@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+﻿import React, { useState } from 'react';
 import {
   Calendar,
   Clock,
@@ -26,7 +26,7 @@ import UIDemoCard from '../../../components/ui/interface/UIDemoCard';
 export const FormElementsPage = () => {
   const [formData, setFormData] = useState({
     name: 'Alexander Wright',
-    email: 'admin@falconerp.com',
+    email: 'admin@gcpserp.com',
     password: 'password123',
     number: 45,
     phone: '+1 (555) 234-5678',
@@ -278,7 +278,7 @@ export const Select2Page = () => {
 // 3. FORM EDITOR PAGE
 export const FormEditorPage = () => {
   const [content, setContent] = useState(
-    '### Falcon ERP System Architecture\n\nFalcon ERP enables autonomous operations with:\n- Real-time stock movement audit\n- POS terminal offline resilience\n- Automated ledger reconciliation'
+    '### GCPS ERP System Architecture\n\nGCPS ERP enables autonomous operations with:\n- Real-time stock movement audit\n- POS terminal offline resilience\n- Automated ledger reconciliation'
   );
   const [preview, setPreview] = useState(false);
   const [savedNotice, setSavedNotice] = useState(false);

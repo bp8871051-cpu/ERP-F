@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useMemo } from 'react';
+﻿import React, { useState, useEffect, useMemo } from 'react';
 import axios from 'axios';
 import {
   Search, BookOpen, ChevronRight, Menu, X, ArrowLeft, ArrowRight,
@@ -94,7 +94,7 @@ export const DocumentationPage = () => {
     <div className="space-y-6">
       <UIPageHeader
         title="Enterprise Documentation"
-        description="Comprehensive technical manuals, setup guides, API architecture, and FAQs for the Falcon & Dreams ERP platform."
+        description="Comprehensive technical manuals, setup guides, API architecture, and FAQs for the GCPS & Dreams ERP platform."
         breadcrumbs={[
           { label: 'Help', path: '/help/documentation' },
           { label: 'Documentation' }

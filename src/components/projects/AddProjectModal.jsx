@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+﻿import React, { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import {
   X,
@@ -254,7 +254,7 @@ export const AddProjectModal = ({ isOpen, onClose, onSaved }) => {
                     onChange={handleChange}
                     className="w-full px-3.5 py-2 rounded-xl border border-slate-200 text-xs text-slate-800 focus:outline-none focus:ring-2 focus:ring-teal-500 bg-white"
                   >
-                    <option value="">Internal Project / Falcon LLP</option>
+                    <option value="">Internal Project / GCPS LLP</option>
                     {meta.clients.map((c) => (
                       <option key={c.id} value={c.id}>
                         {c.name} {c.company_name ? `(${c.company_name})` : ''}

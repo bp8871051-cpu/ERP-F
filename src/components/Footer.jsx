@@ -1,10 +1,10 @@
-import React from 'react';
+﻿import React from 'react';
 
 export const Footer = () => {
   return (
     <footer className="py-4 px-4 lg:px-8 border-t border-slate-200 bg-white text-xs text-slate-500 flex flex-col sm:flex-row items-center justify-between gap-2 mt-auto">
       <div className="flex items-center gap-2">
-        <span className="font-semibold text-slate-700">Falcon ERP Enterprise</span>
+        <span className="font-semibold text-slate-700">GCPS ERP Enterprise</span>
         <span>&copy; {new Date().getFullYear()} All rights reserved.</span>
       </div>
       <div className="flex items-center gap-4 text-slate-400">

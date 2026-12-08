@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+﻿import React, { useState, useEffect } from 'react';
 import {
   CheckSquare,
   Plus,
@@ -249,7 +249,7 @@ export const MandatoryDailyTaskModal = () => {
                 <>
                   <Plus className="w-4 h-4 text-white stroke-[2.5]" />
                   <span className="text-white text-xs sm:text-sm font-bold tracking-wide">
-                    Submit Task & Unlock {currentCompany?.name ? (currentCompany.name.includes('Apex') ? 'Apex ERP' : currentCompany.name) : 'Falcon ERP'}
+                    Submit Task & Unlock {currentCompany?.name ? (currentCompany.name.includes('Apex') ? 'Apex ERP' : currentCompany.name) : 'GCPS ERP'}
                   </span>
                   <ArrowRight className="w-4 h-4 text-white stroke-[2.5]" />
                 </>

@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+﻿import React, { useState, useEffect } from 'react';
 import { motion } from 'framer-motion';
 import { 
   Bell, Mail, MessageSquare, Smartphone, Save, Send, 
@@ -52,12 +52,12 @@ export default function NotificationSettings() {
   const [smtp, setSmtp] = useState({
     host: 'smtp.mailtrap.io',
     port: 587,
-    username: 'enterprise-falcon-erp',
+    username: 'enterprise-gcps-erp',
     password: '••••••••••••',
     encryption: 'tls',
-    from_name: 'Falcon ERP Support & Billing',
-    from_email: 'no-reply@falconerp.com',
-    test_email_recipient: 'admin@falconerp.com'
+    from_name: 'GCPS ERP Support & Billing',
+    from_email: 'no-reply@gcpserp.com',
+    test_email_recipient: 'admin@gcpserp.com'
   });
 
   useEffect(() => {

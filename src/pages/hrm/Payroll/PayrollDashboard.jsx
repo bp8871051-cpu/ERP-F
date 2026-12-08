@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+﻿import React, { useState, useEffect } from 'react';
 import {
   DollarSign,
   Plus,
@@ -534,7 +534,7 @@ export const PayrollDashboard = () => {
             <div className="p-6 space-y-6 text-xs text-slate-700">
               <div className="flex justify-between border-b border-slate-100 pb-4">
                 <div>
-                  <h2 className="text-base font-bold text-slate-900">Falcon ERP Enterprise Suite</h2>
+                  <h2 className="text-base font-bold text-slate-900">GCPS ERP Enterprise Suite</h2>
                   <p className="text-[11px] text-slate-500">Corporate HQ • Bengaluru, Karnataka</p>
                 </div>
                 <div className="text-right">

@@ -1,4 +1,4 @@
-import React from 'react';
+﻿import React from 'react';
 import { Routes, Route, Navigate } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
 
@@ -232,7 +232,7 @@ const ProtectedRoute = ({ children }) => {
       <div className="min-h-screen flex items-center justify-center bg-[#F7F8FA]">
         <div className="flex flex-col items-center gap-3">
           <div className="w-8 h-8 rounded-full border-3 border-teal-600 border-t-transparent animate-spin" />
-          <span className="text-xs font-semibold text-slate-500">Loading Falcon ERP...</span>
+          <span className="text-xs font-semibold text-slate-500">Loading GCPS ERP...</span>
         </div>
       </div>
     );

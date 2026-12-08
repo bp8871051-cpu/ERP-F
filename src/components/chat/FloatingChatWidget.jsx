@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useRef, useCallback } from 'react';
+﻿import React, { useState, useEffect, useRef, useCallback } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
 import {
@@ -296,7 +296,7 @@ export const FloatingChatWidget = () => {
                 </div>
                 <div className="min-w-0">
                   <div className="flex items-center gap-1.5">
-                    <h3 className="text-xs font-bold text-white tracking-wide truncate">Falcon Team Chat</h3>
+                    <h3 className="text-xs font-bold text-white tracking-wide truncate">GCPS Team Chat</h3>
                     <span className="text-[9px] px-1.5 py-0.2 rounded-full bg-white/20 text-white font-medium">All Roles</span>
                   </div>
                   <p className="text-[10.5px] text-teal-100/90 truncate">
@@ -598,7 +598,7 @@ export const FloatingChatWidget = () => {
         whileHover={{ scale: 1.05 }}
         whileTap={{ scale: 0.95 }}
         className="w-14 h-14 rounded-full bg-gradient-to-tr from-teal-700 to-teal-500 text-white flex items-center justify-center shadow-xl shadow-teal-700/25 border-2 border-white cursor-pointer relative hover:brightness-105 transition-all focus:outline-none focus:ring-4 focus:ring-teal-500/30"
-        title="Falcon Enterprise Chat"
+        title="GCPS Enterprise Chat"
       >
         <AnimatePresence mode="wait">
           {isOpen ? (

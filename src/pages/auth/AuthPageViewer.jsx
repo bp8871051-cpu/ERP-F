@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+﻿import React, { useState } from 'react';
 import { NavLink, useNavigate, useParams, useLocation } from 'react-router-dom';
 import {
   Lock,
@@ -35,7 +35,7 @@ export const AuthPageViewer = ({ page: propPage, variant: propVariant }) => {
 
   const titles = {
     login: {
-      title: 'Welcome back to Falcon ERP',
+      title: 'Welcome back to GCPS ERP',
       subtitle: 'Sign in to access your enterprise dashboard and operations',
       btnText: 'Sign In to Account',
     },
@@ -124,7 +124,7 @@ export const AuthPageViewer = ({ page: propPage, variant: propVariant }) => {
                 <Mail className="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-slate-400" />
                 <input
                   type="email"
-                  defaultValue="admin@falconerp.com"
+                  defaultValue="admin@gcpserp.com"
                   required
                   placeholder="name@company.com"
                   className="w-full pl-9 pr-3.5 py-2.5 text-xs rounded-xl border border-slate-200 bg-white focus:outline-none focus:ring-2 focus:ring-teal-500/20 focus:border-teal-500 transition-all text-slate-900"
@@ -204,8 +204,8 @@ export const AuthPageViewer = ({ page: propPage, variant: propVariant }) => {
                 <input
                   type="email"
                   required
-                  placeholder="alexander@falconerp.com"
-                  defaultValue="alexander@falconerp.com"
+                  placeholder="alexander@gcpserp.com"
+                  defaultValue="alexander@gcpserp.com"
                   className="w-full pl-9 pr-3.5 py-2.5 text-xs rounded-xl border border-slate-200 bg-white focus:outline-none focus:ring-2 focus:ring-teal-500/20 focus:border-teal-500 transition-all text-slate-900"
                 />
               </div>
@@ -220,8 +220,8 @@ export const AuthPageViewer = ({ page: propPage, variant: propVariant }) => {
                 <input
                   type="text"
                   required
-                  placeholder="Falcon Enterprises Ltd."
-                  defaultValue="Falcon Enterprises Ltd."
+                  placeholder="GCPS Enterprises Ltd."
+                  defaultValue="GCPS Enterprises Ltd."
                   className="w-full pl-9 pr-3.5 py-2.5 text-xs rounded-xl border border-slate-200 bg-white focus:outline-none focus:ring-2 focus:ring-teal-500/20 focus:border-teal-500 transition-all text-slate-900"
                 />
               </div>
@@ -279,7 +279,7 @@ export const AuthPageViewer = ({ page: propPage, variant: propVariant }) => {
                 <input
                   type="email"
                   required
-                  defaultValue="admin@falconerp.com"
+                  defaultValue="admin@gcpserp.com"
                   placeholder="name@company.com"
                   className="w-full pl-9 pr-3.5 py-2.5 text-xs rounded-xl border border-slate-200 bg-white focus:outline-none focus:ring-2 focus:ring-teal-500/20 focus:border-teal-500 transition-all text-slate-900"
                 />
@@ -304,7 +304,7 @@ export const AuthPageViewer = ({ page: propPage, variant: propVariant }) => {
                   type={showPassword ? 'text' : 'password'}
                   required
                   placeholder="New password (8+ chars)"
-                  defaultValue="NewFalconPass2026!"
+                  defaultValue="NewGCPSPass2026!"
                   className="w-full pl-9 pr-10 py-2.5 text-xs rounded-xl border border-slate-200 bg-white focus:outline-none focus:ring-2 focus:ring-teal-500/20 focus:border-teal-500 transition-all text-slate-900"
                 />
                 <button
@@ -327,7 +327,7 @@ export const AuthPageViewer = ({ page: propPage, variant: propVariant }) => {
                   type="password"
                   required
                   placeholder="Confirm matching password"
-                  defaultValue="NewFalconPass2026!"
+                  defaultValue="NewGCPSPass2026!"
                   className="w-full pl-9 pr-3.5 py-2.5 text-xs rounded-xl border border-slate-200 bg-white focus:outline-none focus:ring-2 focus:ring-teal-500/20 focus:border-teal-500 transition-all text-slate-900"
                 />
               </div>
@@ -354,7 +354,7 @@ export const AuthPageViewer = ({ page: propPage, variant: propVariant }) => {
           <div className="space-y-4">
             <p className="text-xs text-slate-600 text-center">
               Please enter the 6-digit verification code sent to <br />
-              <strong className="text-slate-800">admin@falconerp.com</strong>
+              <strong className="text-slate-800">admin@gcpserp.com</strong>
             </p>
 
             <div className="flex justify-center gap-2 sm:gap-3 py-2">
@@ -412,7 +412,7 @@ export const AuthPageViewer = ({ page: propPage, variant: propVariant }) => {
             </NavLink>
           )}
 
-          <span className="text-[11px] text-slate-400">Falcon ERP v2.4</span>
+          <span className="text-[11px] text-slate-400">GCPS ERP v2.4</span>
         </div>
       </form>
     </div>
@@ -472,7 +472,7 @@ export const AuthPageViewer = ({ page: propPage, variant: propVariant }) => {
 
             {/* Testimonial footer */}
             <div className="text-[11px] text-slate-400 border-t border-slate-800/80 pt-4">
-              &ldquo;Falcon ERP accelerated our quarterly order fulfillment by 340% with zero downtime.&rdquo;
+              &ldquo;GCPS ERP accelerated our quarterly order fulfillment by 340% with zero downtime.&rdquo;
               <p className="text-slate-300 font-semibold mt-1">&mdash; Global Operations Team</p>
             </div>
           </div>

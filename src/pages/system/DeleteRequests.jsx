@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+﻿import React, { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { 
   Trash2, ShieldAlert, CheckCircle, XCircle, Search, Filter, 
@@ -235,7 +235,7 @@ export default function DeleteRequests() {
                         {req.user?.name || req.requester_name || 'System Admin'}
                       </div>
                       <div className="text-[11px] text-slate-400">
-                        {req.user?.email || 'admin@falconerp.com'}
+                        {req.user?.email || 'admin@gcpserp.com'}
                       </div>
                     </td>
 

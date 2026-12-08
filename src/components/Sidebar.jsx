@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+﻿import React, { useState, useEffect } from 'react';
 import { NavLink, useLocation, useNavigate } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
 import {
@@ -549,7 +549,7 @@ export const Sidebar = ({ isCollapsed, setIsCollapsed }) => {
             {showText && (
               <div className="flex flex-col min-w-0">
                 <span className="font-bold text-base tracking-wide text-white flex items-center gap-1.5 truncate">
-                  {currentCompany?.name ? (currentCompany.name.includes('Apex') ? 'Apex ERP' : currentCompany.name) : 'Falcon ERP'}
+                  {currentCompany?.name ? (currentCompany.name.includes('Apex') ? 'Apex ERP' : currentCompany.name) : 'GCPS ERP'}
                   <span className={`text-[10px] font-semibold uppercase px-1.5 py-0.5 rounded border ${currentCompany?.id === 2 ? 'bg-indigo-500/20 text-indigo-300 border-indigo-500/30' : 'bg-teal-500/20 text-teal-300 border-teal-500/30'}`}>
                     PRO
                   </span>

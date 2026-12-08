@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+﻿import React, { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { X, Warehouse as WarehouseIcon, AlertCircle } from 'lucide-react';
 import Button from '../ui/Button';
@@ -179,7 +179,7 @@ export const WarehouseModal = ({ isOpen, onClose, onSaved, warehouse = null }) =
                   name="email"
                   value={formData.email}
                   onChange={handleChange}
-                  placeholder="warehouse@falconerp.com"
+                  placeholder="warehouse@gcpserp.com"
                   className="w-full text-xs px-3 py-2 border border-slate-200 rounded-lg focus:outline-teal-600"
                 />
               </div>

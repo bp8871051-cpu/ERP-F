@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+﻿import React, { useState, useEffect } from 'react';
 import {
   Palette,
   Plus,
@@ -60,8 +60,8 @@ export const InvoiceTemplateList = () => {
       setEditingTemplate(null);
       setName('');
       setColor('#4f46e5');
-      setHeader('FALCON ENTERPRISE TAX INVOICE');
-      setFooter('Thank you for choosing Falcon Enterprise Solutions.');
+      setHeader('GCPS ENTERPRISE TAX INVOICE');
+      setFooter('Thank you for choosing GCPS Enterprise Solutions.');
       setTerms('1. Payment due within net agreed terms.\n2. Goods covered under manufacturer warranty.');
       setIsDefault(templates.length === 0);
     }

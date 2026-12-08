@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+﻿import React, { useState, useEffect } from 'react';
 import axios from 'axios';
 import {
   GripVertical,
@@ -244,12 +244,12 @@ export const ClipboardPage = () => {
             <input
               type="text"
               readOnly
-              value="Falcon ERP - Autonomous Enterprise Suite"
+              value="GCPS ERP - Autonomous Enterprise Suite"
               className="flex-1 px-3.5 py-2 text-xs rounded-xl border border-slate-200 bg-slate-50 text-slate-800 font-medium"
             />
             <button
               type="button"
-              onClick={() => copyToClipboard('Falcon ERP - Autonomous Enterprise Suite', 'text')}
+              onClick={() => copyToClipboard('GCPS ERP - Autonomous Enterprise Suite', 'text')}
               className="px-4 py-2 rounded-xl bg-teal-600 hover:bg-teal-700 text-white font-semibold text-xs transition-all flex items-center gap-1.5 cursor-pointer"
             >
               {copiedType === 'text' ? <Check className="w-3.5 h-3.5" /> : <Copy className="w-3.5 h-3.5" />}

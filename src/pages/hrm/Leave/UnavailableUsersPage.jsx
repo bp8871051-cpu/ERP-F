@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+﻿import React, { useState, useEffect } from 'react';
 import {
   Users,
   UserX,
@@ -70,7 +70,7 @@ export const UnavailableUsersPage = () => {
       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
         <div>
           <div className="flex items-center gap-2 text-xs text-slate-500 mb-1">
-            <span>Falcon ERP</span>
+            <span>GCPS ERP</span>
             <ChevronRight className="w-3.5 h-3.5" />
             <span>HRM</span>
             <ChevronRight className="w-3.5 h-3.5" />

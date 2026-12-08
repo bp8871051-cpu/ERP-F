@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+﻿import React, { useState, useEffect } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
 import {
   ArrowLeft,
@@ -223,7 +223,7 @@ export const PurchaseOrderDetails = () => {
               <div className="w-9 h-9 rounded-lg bg-indigo-600 text-white font-black flex items-center justify-center text-lg">
                 F
               </div>
-              <span className="text-xl font-bold text-slate-900 dark:text-white">FALCON ERP ENTERPRISE</span>
+              <span className="text-xl font-bold text-slate-900 dark:text-white">GCPS ERP ENTERPRISE</span>
             </div>
             <p className="text-xs text-slate-500">Corporate Procurement Division</p>
             <p className="text-xs text-slate-500">Ahmedabad, Gujarat - 380015, India</p>

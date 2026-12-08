@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+﻿import React, { useState, useEffect } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
 import {
   ArrowLeft,
@@ -195,7 +195,7 @@ export const InvoiceDetails = () => {
               <div className="w-9 h-9 rounded-lg bg-indigo-600 text-white font-black flex items-center justify-center text-lg">
                 F
               </div>
-              <span className="text-xl font-bold text-slate-900 dark:text-white tracking-tight">FALCON ERP ENTERPRISE</span>
+              <span className="text-xl font-bold text-slate-900 dark:text-white tracking-tight">GCPS ERP ENTERPRISE</span>
             </div>
             <p className="text-xs text-slate-500">Corporate Tower, Phase II, Tech Park</p>
             <p className="text-xs text-slate-500">Ahmedabad, Gujarat - 380015, India</p>
@@ -203,7 +203,7 @@ export const InvoiceDetails = () => {
               <span className="font-semibold text-slate-700 dark:text-slate-300">GSTIN / Tax ID:</span> 24AABCF1234F1Z8
             </p>
             <p className="text-xs text-slate-500">
-              <span className="font-semibold text-slate-700 dark:text-slate-300">Email:</span> billing@falconerp.com
+              <span className="font-semibold text-slate-700 dark:text-slate-300">Email:</span> billing@gcpserp.com
             </p>
           </div>
 
@@ -308,7 +308,7 @@ export const InvoiceDetails = () => {
             <h4 className="font-bold text-slate-900 dark:text-white uppercase text-[11px]">Payment Terms & Bank Details:</h4>
             <div className="p-3 bg-slate-50 dark:bg-slate-800/40 rounded-lg text-slate-600 dark:text-slate-400 space-y-1">
               <p>Bank: HDFC Bank Ltd.</p>
-              <p>Account Holder: Falcon Enterprise Solutions LLP</p>
+              <p>Account Holder: GCPS Enterprise Solutions LLP</p>
               <p>A/C No: 50200088991122 • IFSC: HDFC0001234</p>
               <p className="mt-2 text-[11px] text-slate-400">Note: Please quote invoice number in bank transfer remarks.</p>
             </div>
@@ -369,7 +369,7 @@ export const InvoiceDetails = () => {
           </div>
           <div className="text-center w-48">
             <div className="border-b border-slate-400 pb-8 mb-1">
-              <span className="font-script text-slate-400 italic">Falcon Signature</span>
+              <span className="font-script text-slate-400 italic">GCPS Signature</span>
             </div>
             <span className="text-[11px] font-semibold text-slate-700 dark:text-slate-300 uppercase">
               Authorized Signatory

@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+﻿import React, { useState } from 'react';
 import {
   AlertCircle,
   CheckCircle2,
@@ -175,7 +175,7 @@ export const AccordionPage = () => {
   };
 
   const faq = [
-    { id: 1, title: 'What is Falcon ERP Architecture?', content: 'Falcon ERP uses a decoupled React 19 frontend, Laravel 12 high-performance REST API backend, MySQL 8 database, and unified multi-company isolation with Sanctum token authentication.' },
+    { id: 1, title: 'What is GCPS ERP Architecture?', content: 'GCPS ERP uses a decoupled React 19 frontend, Laravel 12 high-performance REST API backend, MySQL 8 database, and unified multi-company isolation with Sanctum token authentication.' },
     { id: 2, title: 'How does Multi-Tenant Company Isolation work?', content: 'Each company record is scoped by company_id foreign key constraints and validated across all service-layer repositories and audit logging handlers.' },
     { id: 3, title: 'Can multiple accordions remain open at once?', content: 'Yes! The independent state array permits multiple items to remain expanded simultaneously without closing sibling sections.' },
     { id: 4, title: 'How do I export Data Table records?', content: 'Click the Export CSV button in the Data Table header to trigger the backend streaming CSV generator directly from MySQL.' },
@@ -538,7 +538,7 @@ export const BreadcrumbPage = () => {
 
         <UIDemoCard title="Icon Breadcrumb with Background Pill" subtitle="Enclosed container breadcrumb styling.">
           <nav className="inline-flex items-center gap-2 px-3 py-1.5 rounded-xl bg-slate-100 text-xs text-slate-600">
-            <span>Falcon ERP</span>
+            <span>GCPS ERP</span>
             <span className="text-slate-400">&gt;</span>
             <span>Finance</span>
             <span className="text-slate-400">&gt;</span>
@@ -633,7 +633,7 @@ export const ColorsPage = () => {
       <UIPageHeader
         category="Base UI"
         title="Colors"
-        description="Theme color palette tokens utilized throughout the Falcon ERP design system. Click any swatch to copy HEX code."
+        description="Theme color palette tokens utilized throughout the GCPS ERP design system. Click any swatch to copy HEX code."
       />
 
       <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
@@ -1160,7 +1160,7 @@ export const TypographyPage = () => {
       <UIDemoCard title="Paragraphs, Lead Text & Code" subtitle="Body text weights, blockquotes, and inline code tags.">
         <div className="space-y-3 text-xs leading-relaxed text-slate-600">
           <p className="text-sm text-slate-700 font-medium">
-            Lead Paragraph: Falcon ERP streamlines enterprise workflows across multi-company deployments.
+            Lead Paragraph: GCPS ERP streamlines enterprise workflows across multi-company deployments.
           </p>
           <blockquote className="pl-4 border-l-4 border-teal-500 italic text-slate-500">
             &ldquo;Autonomous architecture guarantees data consistency across inventory, POS, and financial ledgers.&rdquo;

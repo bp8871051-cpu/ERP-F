@@ -1,4 +1,4 @@
-import React from 'react';
+﻿import React from 'react';
 import { AlertTriangle, RefreshCw, Home } from 'lucide-react';
 
 export class ErrorBoundary extends React.Component {
@@ -12,7 +12,7 @@ export class ErrorBoundary extends React.Component {
   }
 
   componentDidCatch(error, errorInfo) {
-    console.error('Falcon ERP - Uncaught React Error:', error, errorInfo);
+    console.error('GCPS ERP - Uncaught React Error:', error, errorInfo);
     this.setState({ errorInfo });
   }
 
@@ -36,7 +36,7 @@ export class ErrorBoundary extends React.Component {
             <div className="space-y-2">
               <h2 className="text-xl font-bold text-slate-900 tracking-tight">Something Went Wrong</h2>
               <p className="text-xs text-slate-500 leading-relaxed">
-                An unexpected UI rendering issue occurred. Your data in Falcon ERP is safe and preserved.
+                An unexpected UI rendering issue occurred. Your data in GCPS ERP is safe and preserved.
               </p>
             </div>
 

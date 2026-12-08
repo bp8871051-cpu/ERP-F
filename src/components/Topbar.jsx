@@ -1,4 +1,4 @@
-import React, { useState, useRef, useEffect, useCallback } from 'react';
+﻿import React, { useState, useRef, useEffect, useCallback } from 'react';
 import { useNavigate } from 'react-router-dom';
 import {
   Menu,
@@ -170,7 +170,7 @@ export const Topbar = ({ isCollapsed, setIsCollapsed }) => {
             className="flex items-center gap-2.5 px-3 py-1.5 rounded-lg border border-slate-200 bg-slate-50 hover:bg-slate-100 text-xs font-semibold text-slate-800 transition-colors cursor-pointer"
           >
             <Building className="w-3.5 h-3.5 text-teal-600" />
-            <span>{currentCompany?.name || 'Falcon LLP'}</span>
+            <span>{currentCompany?.name || 'GCPS LLP'}</span>
             <ChevronDown className="w-3.5 h-3.5 text-slate-400" />
           </button>
 
@@ -180,7 +180,7 @@ export const Topbar = ({ isCollapsed, setIsCollapsed }) => {
                 Select Active Organization
               </div>
               <div className="mt-1 space-y-0.5">
-                {(companies.length > 0 ? companies : [{ id: 1, name: 'Falcon LLP' }, { id: 2, name: 'Apex Global Technologies' }]).map((comp) => (
+                {(companies.length > 0 ? companies : [{ id: 1, name: 'GCPS LLP' }, { id: 2, name: 'Apex Global Technologies' }]).map((comp) => (
                   <button
                     key={comp.id}
                     onClick={() => {
@@ -287,11 +287,11 @@ export const Topbar = ({ isCollapsed, setIsCollapsed }) => {
           <Calendar className="w-4 h-4" />
         </button>
 
-        {/* Falcon Team Chat Shortcut */}
+        {/* GCPS Team Chat Shortcut */}
         <button
           onClick={() => window.dispatchEvent(new CustomEvent('toggle-floating-chat'))}
           className="p-2 text-slate-500 hover:text-teal-700 hover:bg-teal-50 rounded-lg cursor-pointer transition-colors relative"
-          title="Falcon Team Chat"
+          title="GCPS Team Chat"
         >
           <MessageSquare className="w-4 h-4" />
         </button>
@@ -411,7 +411,7 @@ export const Topbar = ({ isCollapsed, setIsCollapsed }) => {
             <div className="absolute right-0 mt-2 w-56 bg-white border border-slate-200 rounded-xl shadow-xl p-1.5 z-50">
               <div className="px-3 py-2 border-b border-slate-100">
                 <p className="text-xs font-bold text-slate-900">{user?.name || 'Alexander Wright'}</p>
-                <p className="text-[11px] text-slate-500 truncate">{user?.email || 'admin@falconerp.com'}</p>
+                <p className="text-[11px] text-slate-500 truncate">{user?.email || 'admin@gcpserp.com'}</p>
                 <span className="inline-block mt-1 text-[10px] font-semibold px-2 py-0.5 rounded bg-teal-50 text-teal-700">
                   {user?.role || 'Super Admin'}
                 </span>

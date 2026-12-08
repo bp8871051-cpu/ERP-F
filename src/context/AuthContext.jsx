@@ -1,4 +1,4 @@
-import React, { createContext, useContext, useState, useEffect } from 'react';
+﻿import React, { createContext, useContext, useState, useEffect } from 'react';
 import authService from '../services/authService';
 
 const AuthContext = createContext(null);
@@ -23,10 +23,10 @@ export const AuthProvider = ({ children }) => {
             setCompanies(compData.companies);
             const savedCompId = localStorage.getItem('erp_company_id');
             const match = compData.companies.find(c => c.id === Number(savedCompId)) || compData.companies[0];
-            setCurrentCompany(match || { id: 1, name: 'Falcon LLP' });
+            setCurrentCompany(match || { id: 1, name: 'GCPS LLP' });
           }
         } catch {
-          setCurrentCompany({ id: 1, name: 'Falcon LLP' });
+          setCurrentCompany({ id: 1, name: 'GCPS LLP' });
         }
 
         if (token && !user) {

@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+﻿import React, { useState, useEffect } from 'react';
 import axios from 'axios';
 import {
   Search,
@@ -711,7 +711,7 @@ export const DataTablePage = () => {
                 <input
                   type="email"
                   required
-                  placeholder="e.g. j.edwards@falconerp.com"
+                  placeholder="e.g. j.edwards@gcpserp.com"
                   value={newRecord.email}
                   onChange={(e) => setNewRecord({ ...newRecord, email: e.target.value })}
                   className="w-full px-3 py-2 text-xs rounded-xl border border-slate-200"

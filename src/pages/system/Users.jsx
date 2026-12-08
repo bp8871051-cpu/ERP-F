@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+﻿import React, { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { 
   Users, Search, Filter, Plus, Edit2, Key, Shield, UserCheck, 
@@ -32,7 +32,7 @@ export default function UsersManagement() {
     phone: '',
     role_id: '',
     department: 'Operations',
-    company_name: 'Falcon Corp',
+    company_name: 'GCPS Corp',
     password: '',
     is_active: true
   });
@@ -75,7 +75,7 @@ export default function UsersManagement() {
       phone: '',
       role_id: roles[0]?.id || '',
       department: 'Operations',
-      company_name: 'Falcon Corp',
+      company_name: 'GCPS Corp',
       password: '',
       is_active: true
     });
@@ -90,7 +90,7 @@ export default function UsersManagement() {
       phone: u.phone || '',
       role_id: u.roles?.[0]?.id || u.role_id || '',
       department: u.department || 'Operations',
-      company_name: u.company?.name || u.company_name || 'Falcon Corp',
+      company_name: u.company?.name || u.company_name || 'GCPS Corp',
       password: '',
       is_active: u.is_active !== false
     });
@@ -278,7 +278,7 @@ export default function UsersManagement() {
                   const deptName = typeof u.department === 'object' && u.department !== null 
                     ? (u.department.name || u.department.department_name || 'Operations') 
                     : (u.department || 'Operations');
-                  const compName = u.company?.name || (typeof u.company === 'string' ? u.company : 'Falcon Corp');
+                  const compName = u.company?.name || (typeof u.company === 'string' ? u.company : 'GCPS Corp');
 
                   return (
                     <tr key={u.id} className="hover:bg-slate-50 transition">

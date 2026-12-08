@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+﻿import React, { useState, useEffect } from 'react';
 import { useNavigate, Link, useParams } from 'react-router-dom';
 import {
   ArrowLeft,
@@ -380,7 +380,7 @@ export const EmployeeCreate = () => {
               <div>
                 <h2 className="text-sm font-bold text-slate-900">System User Account & Login Credentials</h2>
                 <p className="text-[11px] text-slate-500">
-                  Sets User ID and login password for Falcon ERP. Displays in System &gt; User Management.
+                  Sets User ID and login password for GCPS ERP. Displays in System &gt; User Management.
                 </p>
               </div>
             </div>
@@ -411,7 +411,7 @@ export const EmployeeCreate = () => {
                     type="email"
                     name="email"
                     required
-                    placeholder="user@falconerp.com"
+                    placeholder="user@gcpserp.com"
                     value={formData.email}
                     onChange={handleChange}
                     className="w-full pl-9 pr-3 py-2 bg-slate-50/70 border border-slate-200 rounded-xl outline-none focus:ring-2 focus:ring-teal-500/20 focus:border-teal-500 focus:bg-white text-slate-800"
