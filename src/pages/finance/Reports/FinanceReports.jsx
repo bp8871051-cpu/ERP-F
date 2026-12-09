@@ -4,7 +4,7 @@ import {
   Download,
   Calendar,
   Filter,
-  DollarSign,
+  IndianRupee,
   TrendingUp,
   Scale,
   PieChart,

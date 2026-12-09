@@ -2,7 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import {
   Boxes,
-  DollarSign,
+  IndianRupee,
   TrendingDown,
   UserCheck,
   Wrench,
@@ -171,7 +171,7 @@ export const AssetDashboard = () => {
         <Card className="p-3 bg-white border border-slate-200">
           <div className="flex items-center justify-between">
             <span className="text-[10px] font-semibold text-slate-500 uppercase tracking-wider">Purchase Cost</span>
-            <DollarSign className="w-4 h-4 text-blue-600" />
+            <IndianRupee className="w-4 h-4 text-blue-600" />
           </div>
           <p className="text-lg font-bold text-slate-900 mt-1">{formatCurrency(s.total_cost)}</p>
           <span className="text-[10px] text-slate-400">Gross acquisition cost</span>

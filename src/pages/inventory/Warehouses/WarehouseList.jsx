@@ -12,7 +12,7 @@ import {
   Mail,
   User,
   Package,
-  DollarSign,
+  IndianRupee,
   AlertCircle,
 } from 'lucide-react';
 import warehouseService from '../../../services/warehouseService';

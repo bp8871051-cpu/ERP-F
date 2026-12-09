@@ -9,7 +9,7 @@ import {
   PlayCircle,
   Calendar,
   Building2,
-  DollarSign,
+  IndianRupee,
 } from 'lucide-react';
 import salesService from '../../../services/salesService';
 import Button from '../../../components/ui/Button';

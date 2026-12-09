@@ -3,7 +3,7 @@ import { useParams, NavLink, useNavigate } from 'react-router-dom';
 import {
   Package,
   ArrowLeft,
-  DollarSign,
+  IndianRupee,
   Boxes,
   Warehouse,
   History,

@@ -3,7 +3,7 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { 
   Puzzle, Key, Globe, Plus, Trash2, CheckCircle, AlertCircle, 
   RefreshCw, Copy, Check, Eye, EyeOff, ShieldCheck, ExternalLink,
-  MessageSquare, DollarSign, Cloud, Send, X, Layers, Code, Zap
+  MessageSquare, IndianRupee, Cloud, Send, X, Layers, Code, Zap
 } from 'lucide-react';
 import systemService from '../../services/systemService';
 import { Link } from 'react-router-dom';
@@ -11,7 +11,7 @@ import { Link } from 'react-router-dom';
 const INTEGRATION_PROVIDERS = [
   { id: 'google', name: 'Google Workspace', desc: 'Single sign-on OAuth & Google Drive sync', icon: Globe, status: 'connected', color: 'text-red-500 bg-red-50' },
   { id: 'microsoft', name: 'Microsoft 365 / Azure', desc: 'Active Directory SSO & Outlook sync', icon: Layers, status: 'not_connected', color: 'text-blue-500 bg-blue-50' },
-  { id: 'stripe', name: 'Stripe Payments', desc: 'Credit card & subscription recurring processing', icon: DollarSign, status: 'connected', color: 'text-indigo-500 bg-indigo-50' },
+  { id: 'stripe', name: 'Stripe Payments', desc: 'Credit card & subscription recurring processing', icon: IndianRupee, status: 'connected', color: 'text-indigo-500 bg-indigo-50' },
   { id: 'whatsapp', name: 'WhatsApp Business API', desc: 'Transactional notifications & ticket replies', icon: MessageSquare, status: 'connected', color: 'text-emerald-500 bg-emerald-50' },
   { id: 'twilio', name: 'Twilio SMS Gateway', desc: 'SMS OTP verification & renewal reminders', icon: Send, status: 'not_connected', color: 'text-rose-500 bg-rose-50' },
   { id: 's3', name: 'AWS S3 Cloud Storage', desc: 'Offsite encrypted document vault backups', icon: Cloud, status: 'connected', color: 'text-amber-500 bg-amber-50' },

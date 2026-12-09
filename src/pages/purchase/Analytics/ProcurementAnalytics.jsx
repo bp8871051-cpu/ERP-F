@@ -3,7 +3,7 @@ import {
   TrendingUp,
   Download,
   Calendar,
-  DollarSign,
+  IndianRupee,
   PieChart as PieIcon,
   BarChart2,
   Users,

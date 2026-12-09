@@ -1,4 +1,4 @@
-﻿import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect } from 'react';
 import {
   Key,
   ShieldCheck,
@@ -6,7 +6,7 @@ import {
   Clock,
   Users,
   Building2,
-  DollarSign,
+  IndianRupee,
   Plus,
   RefreshCw,
   Search,
@@ -292,12 +292,12 @@ export default function LicensingManagerDashboard() {
           <div>
             <span className="text-xs font-medium text-slate-500 uppercase tracking-wider">Annual Investment</span>
             <div className="text-2xl font-bold text-slate-900 mt-1">
-              ₹{(kpis.total_annual_cost || 0).toLocaleString()}
+              ?{(kpis.total_annual_cost || 0).toLocaleString()}
             </div>
             <span className="text-[11px] text-indigo-600 font-medium">Software & Subscriptions</span>
           </div>
           <div className="p-3 bg-indigo-50 text-indigo-600 rounded-xl">
-            <DollarSign className="w-6 h-6" />
+            <IndianRupee className="w-6 h-6" />
           </div>
         </div>
       </div>
@@ -430,7 +430,7 @@ export default function LicensingManagerDashboard() {
                           {lic.license_type?.replace('_', ' ')}
                         </span>
                         {lic.cost > 0 && (
-                          <div className="text-slate-600 font-semibold mt-1">₹{Number(lic.cost).toLocaleString()}</div>
+                          <div className="text-slate-600 font-semibold mt-1">?{Number(lic.cost).toLocaleString()}</div>
                         )}
                       </td>
                       <td className="py-3.5 px-4">
@@ -570,7 +570,7 @@ export default function LicensingManagerDashboard() {
                   />
                 </div>
                 <div>
-                  <label className="block font-medium text-slate-700 mb-1">Cost (₹)</label>
+                  <label className="block font-medium text-slate-700 mb-1">Cost (?)</label>
                   <input
                     type="number"
                     placeholder="0"
@@ -711,7 +711,7 @@ export default function LicensingManagerDashboard() {
                 />
               </div>
               <div>
-                <label className="block font-medium text-slate-700 mb-1">Renewal Cost (₹)</label>
+                <label className="block font-medium text-slate-700 mb-1">Renewal Cost (?)</label>
                 <input
                   type="number"
                   placeholder="0"

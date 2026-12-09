@@ -10,7 +10,7 @@ import {
   RefreshCw,
   Play,
   Pause,
-  DollarSign,
+  IndianRupee,
   TrendingUp,
   Users,
   Send,

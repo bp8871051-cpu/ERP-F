@@ -6,7 +6,7 @@ import {
   Search,
   CheckCircle,
   AlertCircle,
-  DollarSign,
+  IndianRupee,
   TrendingUp,
   TrendingDown,
   Calendar,

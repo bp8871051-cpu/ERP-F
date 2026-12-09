@@ -13,7 +13,7 @@ import {
   CheckCircle,
   AlertCircle,
   CreditCard,
-  DollarSign,
+  IndianRupee,
   Package,
   Layers,
   ArrowRight,

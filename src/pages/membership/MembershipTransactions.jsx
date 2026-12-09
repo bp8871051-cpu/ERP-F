@@ -2,7 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { motion } from 'framer-motion';
 import { 
   CreditCard, Search, Filter, Download, ArrowUpRight, 
-  CheckCircle, XCircle, Clock, RefreshCw, DollarSign,
+  CheckCircle, XCircle, Clock, RefreshCw, IndianRupee,
   ChevronLeft, ChevronRight, FileSpreadsheet, Eye, Receipt
 } from 'lucide-react';
 import membershipService from '../../services/membershipService';
@@ -104,7 +104,7 @@ export default function MembershipTransactions() {
       <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
         <div className="bg-white p-4 rounded-xl border border-slate-200 shadow-xs">
           <span className="text-[11px] font-bold text-slate-400 uppercase tracking-wider">Total Paid Revenue</span>
-          <div className="text-2xl font-black text-emerald-600 mt-1">${totalCollected.toLocaleString()}</div>
+          <div className="text-2xl font-black text-emerald-600 mt-1">?{totalCollected.toLocaleString()}</div>
           <span className="text-[11px] text-slate-400">From verified transactions</span>
         </div>
         <div className="bg-white p-4 rounded-xl border border-slate-200 shadow-xs">
@@ -235,7 +235,7 @@ export default function MembershipTransactions() {
                       </span>
                     </td>
                     <td className="p-3.5">
-                      <span className="text-sm font-black text-slate-900">${tx.amount}</span>
+                      <span className="text-sm font-black text-slate-900">?{tx.amount}</span>
                     </td>
                     <td className="p-3.5 text-slate-400">
                       ${tx.discount || 0} / ${tx.tax || 0}

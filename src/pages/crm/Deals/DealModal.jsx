@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { X, Briefcase, Plus, Trash2, Building2, Users, DollarSign, Calendar, Layers } from 'lucide-react';
+import { X, Briefcase, Plus, Trash2, Building2, Users, IndianRupee, Calendar, Layers } from 'lucide-react';
 import crmService from '../../../services/crmService';
 import salesService from '../../../services/salesService';
 import productService from '../../../services/productService';
@@ -338,7 +338,7 @@ export const DealModal = ({ isOpen, onClose, onSuccess, deal = null }) => {
           <div className="space-y-2 pt-2">
             <div className="flex items-center justify-between">
               <span className="font-bold text-slate-800 flex items-center gap-1.5">
-                <DollarSign className="w-4 h-4 text-teal-600" />
+                <IndianRupee className="w-4 h-4 text-teal-600" />
                 Line Items & Products Calculation
               </span>
               <Button variant="secondary" size="xs" icon={Plus} type="button" onClick={handleAddItem}>

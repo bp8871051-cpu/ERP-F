@@ -5,7 +5,7 @@ import {
   Target,
   Briefcase,
   TrendingUp,
-  DollarSign,
+  IndianRupee,
   UserCheck,
   Tag,
   PhoneCall,
@@ -208,7 +208,7 @@ export const CrmDashboard = () => {
           title="Pipeline Value"
           value={formatCurrency(cards.pipeline_value)}
           subtitle="Total open contract size"
-          icon={DollarSign}
+          icon={IndianRupee}
           iconColor="text-teal-600"
           iconBg="bg-teal-50"
         />

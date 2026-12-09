@@ -1,6 +1,6 @@
-﻿import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect } from 'react';
 import {
-  DollarSign,
+  IndianRupee,
   Plus,
   Search,
   Filter,
@@ -184,10 +184,10 @@ export const PayrollDashboard = () => {
           <div>
             <span className="text-slate-400 block text-[10px] uppercase">Total Disbursed (Paid)</span>
             <span className="text-2xl font-bold text-teal-700 mt-1 block">
-              ₹{totalDisbursedThisCycle.toLocaleString()}
+              ?{totalDisbursedThisCycle.toLocaleString()}
             </span>
           </div>
-          <DollarSign className="w-8 h-8 text-teal-600 opacity-20" />
+          <IndianRupee className="w-8 h-8 text-teal-600 opacity-20" />
         </Card>
 
         <Card className="p-4 bg-white border border-slate-200 shadow-xs flex items-center justify-between">
@@ -260,7 +260,7 @@ export const PayrollDashboard = () => {
               {displayedPayrolls.length === 0 ? (
                 <tr>
                   <td colSpan={8} className="py-8 text-center text-slate-400">
-                    <DollarSign className="w-8 h-8 mx-auto mb-2 opacity-40" />
+                    <IndianRupee className="w-8 h-8 mx-auto mb-2 opacity-40" />
                     No payroll records found.
                   </td>
                 </tr>
@@ -272,23 +272,23 @@ export const PayrollDashboard = () => {
                         {p.employee?.first_name} {p.employee?.last_name}
                       </span>
                       <span className="text-[10px] text-slate-400 font-mono">
-                        {p.employee?.employee_code} • {p.employee?.designation?.name || 'Staff'}
+                        {p.employee?.employee_code} � {p.employee?.designation?.name || 'Staff'}
                       </span>
                     </td>
                     <td className="py-3 px-4 text-slate-700 whitespace-nowrap">
                       {p.payroll_period?.name || 'Monthly Cycle'}
                     </td>
                     <td className="py-3 px-4 text-right font-medium text-slate-700">
-                      ₹{Number(p.basic_salary).toLocaleString()}
+                      ?{Number(p.basic_salary).toLocaleString()}
                     </td>
                     <td className="py-3 px-4 text-right text-emerald-600 font-medium">
-                      +₹{Number(p.allowances || 0).toLocaleString()}
+                      +?{Number(p.allowances || 0).toLocaleString()}
                     </td>
                     <td className="py-3 px-4 text-right text-rose-600 font-medium">
-                      -₹{Number(p.deductions || 0).toLocaleString()}
+                      -?{Number(p.deductions || 0).toLocaleString()}
                     </td>
                     <td className="py-3 px-4 text-right font-bold text-slate-900 text-sm">
-                      ₹{Number(p.net_salary).toLocaleString()}
+                      ?{Number(p.net_salary).toLocaleString()}
                     </td>
                     <td className="py-3 px-4 text-center">{getStatusBadge(p.status)}</td>
                     <td className="py-3 px-4 text-right">
@@ -354,7 +354,7 @@ export const PayrollDashboard = () => {
           <div className="bg-white rounded-xl shadow-xl w-full max-w-md border border-slate-200 overflow-hidden animate-fadeIn">
             <div className="flex items-center justify-between px-5 py-4 border-b border-slate-100 bg-slate-50">
               <div className="flex items-center gap-2">
-                <DollarSign className="w-5 h-5 text-teal-600" />
+                <IndianRupee className="w-5 h-5 text-teal-600" />
                 <h3 className="font-semibold text-slate-900 text-sm">Calculate Batch Compensation</h3>
               </div>
               <button
@@ -458,7 +458,7 @@ export const PayrollDashboard = () => {
                 <div className="flex justify-between text-slate-700 mt-1">
                   <span>Net Compensation:</span>
                   <span className="text-base font-bold text-teal-700">
-                    ₹{Number(selectedPayrollForPay.net_salary).toLocaleString()}
+                    ?{Number(selectedPayrollForPay.net_salary).toLocaleString()}
                   </span>
                 </div>
               </div>
@@ -473,7 +473,7 @@ export const PayrollDashboard = () => {
                 >
                   {accounts.map((acc) => (
                     <option key={acc.id} value={acc.id}>
-                      {acc.account_name} (₹{Number(acc.current_balance || 0).toLocaleString()})
+                      {acc.account_name} (?{Number(acc.current_balance || 0).toLocaleString()})
                     </option>
                   ))}
                 </select>
@@ -535,7 +535,7 @@ export const PayrollDashboard = () => {
               <div className="flex justify-between border-b border-slate-100 pb-4">
                 <div>
                   <h2 className="text-base font-bold text-slate-900">GCPS ERP Enterprise Suite</h2>
-                  <p className="text-[11px] text-slate-500">Corporate HQ • Bengaluru, Karnataka</p>
+                  <p className="text-[11px] text-slate-500">Corporate HQ � Bengaluru, Karnataka</p>
                 </div>
                 <div className="text-right">
                   <span className="font-bold text-slate-900 text-sm block">PAYSLIP CONFIRMATION</span>
@@ -554,14 +554,14 @@ export const PayrollDashboard = () => {
                     {selectedPayrollForPayslip.employee?.last_name}
                   </span>
                   <span className="text-[10px] text-slate-500 block">
-                    ID: {selectedPayrollForPayslip.employee?.employee_code} •{' '}
+                    ID: {selectedPayrollForPayslip.employee?.employee_code} �{' '}
                     {selectedPayrollForPayslip.employee?.designation?.name}
                   </span>
                 </div>
                 <div className="text-right">
                   <span className="text-slate-400 block text-[10px]">BANK DIRECT DEPOSIT</span>
                   <span className="font-mono font-medium text-slate-800">
-                    {selectedPayrollForPayslip.employee?.bank_name || 'HDFC Bank'} (••••{' '}
+                    {selectedPayrollForPayslip.employee?.bank_name || 'HDFC Bank'} (����{' '}
                     {selectedPayrollForPayslip.employee?.account_number
                       ? selectedPayrollForPayslip.employee.account_number.slice(-4)
                       : '4482'}
@@ -584,13 +584,13 @@ export const PayrollDashboard = () => {
                     <div className="flex justify-between">
                       <span>Basic Pay:</span>
                       <span className="font-medium">
-                        ₹{Number(selectedPayrollForPayslip.basic_salary).toLocaleString()}
+                        ?{Number(selectedPayrollForPayslip.basic_salary).toLocaleString()}
                       </span>
                     </div>
                     <div className="flex justify-between text-emerald-600">
                       <span>Allowances (HRA/TA):</span>
                       <span className="font-medium">
-                        +₹{Number(selectedPayrollForPayslip.allowances || 0).toLocaleString()}
+                        +?{Number(selectedPayrollForPayslip.allowances || 0).toLocaleString()}
                       </span>
                     </div>
                   </div>
@@ -605,7 +605,7 @@ export const PayrollDashboard = () => {
                     <div className="flex justify-between text-rose-600">
                       <span>Statutory Deductions (PF/TDS):</span>
                       <span className="font-medium">
-                        -₹{Number(selectedPayrollForPayslip.deductions || 0).toLocaleString()}
+                        -?{Number(selectedPayrollForPayslip.deductions || 0).toLocaleString()}
                       </span>
                     </div>
                   </div>
@@ -616,7 +616,7 @@ export const PayrollDashboard = () => {
               <div className="p-4 bg-teal-50 border border-teal-200 rounded-lg flex justify-between items-center">
                 <span className="font-bold text-slate-900 text-sm">NET TAKE-HOME DISBURSEMENT:</span>
                 <span className="text-xl font-bold text-teal-800">
-                  ₹{Number(selectedPayrollForPayslip.net_salary).toLocaleString()}
+                  ?{Number(selectedPayrollForPayslip.net_salary).toLocaleString()}
                 </span>
               </div>
             </div>

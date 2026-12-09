@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { X, Save, Building2, MapPin, DollarSign, FileText } from 'lucide-react';
+import { X, Save, Building2, MapPin, IndianRupee, FileText } from 'lucide-react';
 import Button from '../../../components/ui/Button';
 import SearchableSelect from '../../../components/ui/SearchableSelect';
 

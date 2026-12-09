@@ -6,7 +6,7 @@ import {
   Receipt,
   Building,
   CreditCard,
-  DollarSign,
+  IndianRupee,
   Calendar,
   Tag,
   FileText,
@@ -248,7 +248,7 @@ export const ExpenseCreate = () => {
             {/* Financial Calculations */}
             <Card className="p-5 bg-white border border-slate-200 shadow-xs space-y-4 !overflow-visible">
               <h2 className="text-sm font-semibold text-slate-800 flex items-center gap-2">
-                <DollarSign className="w-4 h-4 text-teal-600" />
+                <IndianRupee className="w-4 h-4 text-teal-600" />
                 Line Item Financials & Authoritative Tax
               </h2>
 

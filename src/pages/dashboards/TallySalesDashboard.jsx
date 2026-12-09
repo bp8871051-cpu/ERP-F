@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import {
   FileText,
-  DollarSign,
+  IndianRupee,
   TrendingUp,
   CheckCircle,
   AlertTriangle,
@@ -139,7 +139,7 @@ export const TallySalesDashboard = () => {
         <div className="bg-white p-4 rounded-xl border border-slate-200/80 shadow-2xs">
           <div className="flex items-center justify-between text-slate-400 mb-2">
             <span className="text-xs font-medium text-slate-600">Receivable Outstanding</span>
-            <DollarSign className="w-4 h-4 text-amber-600" />
+            <IndianRupee className="w-4 h-4 text-amber-600" />
           </div>
           <div className="text-xl font-bold text-amber-600">
             ${((metrics.outstanding_receivable || 0) / 1000).toLocaleString(undefined, { maximumFractionDigits: 1 })}k
@@ -183,7 +183,7 @@ export const TallySalesDashboard = () => {
                   </div>
                   <div className="flex items-center gap-3">
                     <div className="text-right">
-                      <p className="text-xs font-bold text-amber-600">${r.pending_balance.toLocaleString()}</p>
+                      <p className="text-xs font-bold text-amber-600">?{r.pending_balance.toLocaleString()}</p>
                       <p className="text-[10px] text-slate-400">Unpaid</p>
                     </div>
                     <button
@@ -226,7 +226,7 @@ export const TallySalesDashboard = () => {
                     <p className="text-[11px] text-emerald-600 font-medium">Status: Won Deal</p>
                   </div>
                   <div className="text-right">
-                    <p className="text-xs font-bold text-slate-900">${Number(d.value).toLocaleString()}</p>
+                    <p className="text-xs font-bold text-slate-900">?{Number(d.value).toLocaleString()}</p>
                     <span className="inline-block mt-0.5 px-2 py-0.5 rounded text-[10px] font-bold bg-indigo-50 text-indigo-700 border border-indigo-200">
                       Generate Voucher
                     </span>
@@ -274,8 +274,8 @@ export const TallySalesDashboard = () => {
                     <td className="py-3.5 px-4 font-bold text-slate-900">#{inv.invoice_number}</td>
                     <td className="py-3.5 px-4 font-medium text-slate-800">{inv.customer_name}</td>
                     <td className="py-3.5 px-4 text-slate-500">{inv.invoice_date}</td>
-                    <td className="py-3.5 px-4 font-bold text-slate-900">${inv.total.toLocaleString()}</td>
-                    <td className="py-3.5 px-4 text-emerald-600 font-semibold">${inv.amount_paid.toLocaleString()}</td>
+                    <td className="py-3.5 px-4 font-bold text-slate-900">?{inv.total.toLocaleString()}</td>
+                    <td className="py-3.5 px-4 text-emerald-600 font-semibold">?{inv.amount_paid.toLocaleString()}</td>
                     <td className="py-3.5 px-4">
                       <span className={`px-2 py-0.5 rounded text-[10px] font-bold uppercase ${
                         inv.status === 'paid'

@@ -6,7 +6,7 @@ import {
   Mail,
   Phone,
   MapPin,
-  DollarSign,
+  IndianRupee,
   ShoppingCart,
   Receipt,
   RotateCcw,
@@ -119,7 +119,7 @@ export const CustomerDetails = () => {
         <StatCard
           title="Total Lifetime Sales"
           value={`$${totalSales.toLocaleString(undefined, { minimumFractionDigits: 2 })}`}
-          icon={DollarSign}
+          icon={IndianRupee}
         />
         <StatCard
           title="Total Sales Orders"
@@ -304,8 +304,8 @@ export const CustomerDetails = () => {
                         <td className="py-2.5 px-3 font-semibold text-teal-600">{inv.invoice_number}</td>
                         <td className="py-2.5 px-3">{inv.invoice_date}</td>
                         <td className="py-2.5 px-3">{inv.due_date}</td>
-                        <td className="py-2.5 px-3 font-bold text-slate-900 dark:text-slate-100">${Number(inv.grand_total).toLocaleString()}</td>
-                        <td className="py-2.5 px-3 text-emerald-600 font-semibold">${Number(inv.paid_amount || 0).toLocaleString()}</td>
+                        <td className="py-2.5 px-3 font-bold text-slate-900 dark:text-slate-100">?{Number(inv.grand_total).toLocaleString()}</td>
+                        <td className="py-2.5 px-3 text-emerald-600 font-semibold">?{Number(inv.paid_amount || 0).toLocaleString()}</td>
                         <td className="py-2.5 px-3"><Badge variant={inv.payment_status === 'paid' ? 'success' : 'warning'} size="sm">{inv.payment_status}</Badge></td>
                         <td className="py-2.5 px-3 text-right">
                           <button onClick={() => navigate(`/app/sales/invoices/${inv.id}`)} className="text-teal-600 hover:underline">
@@ -343,7 +343,7 @@ export const CustomerDetails = () => {
                         <td className="py-2.5 px-3">{p.payment_date}</td>
                         <td className="py-2.5 px-3 capitalize">{p.payment_method}</td>
                         <td className="py-2.5 px-3 text-slate-400">{p.reference || 'N/A'}</td>
-                        <td className="py-2.5 px-3 font-bold text-emerald-600">${Number(p.amount).toLocaleString()}</td>
+                        <td className="py-2.5 px-3 font-bold text-emerald-600">?{Number(p.amount).toLocaleString()}</td>
                       </tr>
                     ))
                   )}
@@ -374,7 +374,7 @@ export const CustomerDetails = () => {
                         <td className="py-2.5 px-3 font-semibold text-teal-600">{cn.credit_note_number}</td>
                         <td className="py-2.5 px-3">{cn.date}</td>
                         <td className="py-2.5 px-3 text-slate-500">{cn.reason}</td>
-                        <td className="py-2.5 px-3 font-bold text-slate-900 dark:text-slate-100">${Number(cn.total).toLocaleString()}</td>
+                        <td className="py-2.5 px-3 font-bold text-slate-900 dark:text-slate-100">?{Number(cn.total).toLocaleString()}</td>
                         <td className="py-2.5 px-3"><Badge variant="teal" size="sm">{cn.status}</Badge></td>
                       </tr>
                     ))
@@ -405,7 +405,7 @@ export const CustomerDetails = () => {
                       <tr key={rf.id}>
                         <td className="py-2.5 px-3 font-semibold text-rose-600">{rf.refund_number}</td>
                         <td className="py-2.5 px-3">{rf.refund_date}</td>
-                        <td className="py-2.5 px-3 font-bold text-rose-600">${Number(rf.refund_amount).toLocaleString()}</td>
+                        <td className="py-2.5 px-3 font-bold text-rose-600">?{Number(rf.refund_amount).toLocaleString()}</td>
                         <td className="py-2.5 px-3 capitalize">{rf.refund_method}</td>
                         <td className="py-2.5 px-3"><Badge variant={rf.status === 'processed' ? 'success' : 'warning'} size="sm">{rf.status}</Badge></td>
                       </tr>

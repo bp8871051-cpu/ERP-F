@@ -8,7 +8,7 @@ import {
   Mail,
   Phone,
   Boxes,
-  DollarSign,
+  IndianRupee,
   History,
   ArrowRightLeft,
 } from 'lucide-react';

@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { X, Package, DollarSign, Layers, Boxes, AlertCircle } from 'lucide-react';
+import { X, Package, IndianRupee, Layers, Boxes, AlertCircle } from 'lucide-react';
 import Button from '../ui/Button';
 import SearchableSelect from '../ui/SearchableSelect';
 import categoryService from '../../services/categoryService';
@@ -286,7 +286,7 @@ export const AddProductModal = ({
             {/* Section 2: Pricing & Tax */}
             <div className="pt-2 border-t border-slate-100">
               <h4 className="text-xs font-bold text-slate-700 uppercase tracking-wider mb-3 flex items-center gap-2">
-                <DollarSign className="w-3.5 h-3.5 text-teal-600" /> Pricing & Tax
+                <IndianRupee className="w-3.5 h-3.5 text-teal-600" /> Pricing & Tax
               </h4>
               <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
                 <div>

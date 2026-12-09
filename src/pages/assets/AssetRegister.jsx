@@ -19,7 +19,7 @@ import {
   Tag,
   Building2,
   MapPin,
-  DollarSign,
+  IndianRupee,
   ArrowRight,
 } from 'lucide-react';
 import assetService from '../../services/assetService';

@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { X, Tag, Calendar, DollarSign, Users, Layers, Mail } from 'lucide-react';
+import { X, Tag, Calendar, IndianRupee, Users, Layers, Mail } from 'lucide-react';
 import crmService from '../../../services/crmService';
 import Button from '../../../components/ui/Button';
 import SearchableSelect from '../../../components/ui/SearchableSelect';

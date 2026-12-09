@@ -5,7 +5,7 @@ import {
   UserCheck,
   Calendar,
   Briefcase,
-  DollarSign,
+  IndianRupee,
   TrendingUp,
   Clock,
   UserPlus,
@@ -177,7 +177,7 @@ export const HrmDashboard = () => {
           change={metrics.momGrowth}
           isPositive={true}
           changeLabel="MoM"
-          icon={DollarSign}
+          icon={IndianRupee}
           iconColor="text-indigo-600"
           iconBg="bg-indigo-50"
         />

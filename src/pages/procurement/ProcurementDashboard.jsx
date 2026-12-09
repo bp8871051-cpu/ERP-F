@@ -2,7 +2,7 @@ import React, { useState, useEffect } from 'react';
 import {
   Truck,
   Clock,
-  DollarSign,
+  IndianRupee,
   PackageCheck,
   Building,
   CheckCircle,
@@ -105,7 +105,7 @@ export const ProcurementDashboard = () => {
           change="+6.8%"
           isPositive={true}
           changeLabel="MoM"
-          icon={DollarSign}
+          icon={IndianRupee}
           iconColor="text-blue-600"
           iconBg="bg-blue-50"
         />

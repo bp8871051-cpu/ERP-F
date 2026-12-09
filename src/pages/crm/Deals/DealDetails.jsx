@@ -4,7 +4,7 @@ import {
   Briefcase,
   Building2,
   Users,
-  DollarSign,
+  IndianRupee,
   TrendingUp,
   Tag,
   Calendar,

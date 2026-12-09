@@ -3,7 +3,7 @@ import { useNavigate } from 'react-router-dom';
 import {
   Activity,
   Boxes,
-  DollarSign,
+  IndianRupee,
   TrendingDown,
   Wrench,
   ShieldAlert,

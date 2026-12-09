@@ -2,7 +2,7 @@ import React, { useState, useEffect } from 'react';
 import {
   Users,
   Briefcase,
-  DollarSign,
+  IndianRupee,
   Calendar,
   MapPin,
   TrendingUp,
@@ -272,7 +272,7 @@ export const FieldSalesDashboard = () => {
                     </p>
                   </div>
                   <div className="text-right">
-                    <p className="text-xs font-bold text-teal-600">${Number(d.value).toLocaleString()}</p>
+                    <p className="text-xs font-bold text-teal-600">?{Number(d.value).toLocaleString()}</p>
                     <p className="text-[10px] text-slate-400">Target Value</p>
                   </div>
                 </div>

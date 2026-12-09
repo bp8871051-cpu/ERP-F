@@ -3,7 +3,7 @@ import { useNavigate } from 'react-router-dom';
 import {
   BarChart3,
   Users,
-  DollarSign,
+  IndianRupee,
   TrendingUp,
   RefreshCw,
   Award,
@@ -153,7 +153,7 @@ export const CustomerAnalytics = () => {
           title="Avg Deal Value"
           value={formatCurrency(metrics.average_deal_value)}
           subtitle="Average won contract"
-          icon={DollarSign}
+          icon={IndianRupee}
           iconColor="text-blue-600"
           iconBg="bg-blue-50"
         />
@@ -177,7 +177,7 @@ export const CustomerAnalytics = () => {
           title="ARPU"
           value={formatCurrency(metrics.arpu)}
           subtitle="Annualized per customer"
-          icon={DollarSign}
+          icon={IndianRupee}
           iconColor="text-amber-600"
           iconBg="bg-amber-50"
         />

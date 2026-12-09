@@ -7,7 +7,7 @@ import {
   Phone,
   Globe,
   Briefcase,
-  DollarSign,
+  IndianRupee,
   Tag,
   Calendar,
   CheckSquare,

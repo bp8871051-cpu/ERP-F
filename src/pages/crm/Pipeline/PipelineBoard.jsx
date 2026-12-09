@@ -4,7 +4,7 @@ import {
   Layers,
   Plus,
   Settings,
-  DollarSign,
+  IndianRupee,
   TrendingUp,
   Award,
   Briefcase,
@@ -261,7 +261,7 @@ export const PipelineBoard = () => {
             title="Pipeline Value"
             value={formatCurrency(kanbanData.summary.totalValue)}
             subtitle="Gross contract size"
-            icon={DollarSign}
+            icon={IndianRupee}
             iconColor="text-blue-600"
             iconBg="bg-blue-50"
           />

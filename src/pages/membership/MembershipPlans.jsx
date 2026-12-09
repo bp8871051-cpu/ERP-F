@@ -2,7 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { 
   Package, Check, Plus, Edit2, Shield, Users, HardDrive, 
-  Sparkles, DollarSign, X, CheckCircle, AlertCircle, RefreshCw,
+  Sparkles, IndianRupee, X, CheckCircle, AlertCircle, RefreshCw,
   Archive, FileText, CheckSquare, Square
 } from 'lucide-react';
 import membershipService from '../../services/membershipService';
@@ -259,7 +259,7 @@ export default function MembershipPlans() {
 
                   <div className="p-4 bg-slate-50 rounded-xl space-y-1">
                     <div className="flex items-baseline gap-1">
-                      <span className="text-3xl font-extrabold text-slate-900">${plan.price}</span>
+                      <span className="text-3xl font-extrabold text-slate-900">?{plan.price}</span>
                       <span className="text-xs text-slate-500 font-medium">/{plan.billing_cycle}</span>
                     </div>
                     {plan.setup_fee > 0 && (

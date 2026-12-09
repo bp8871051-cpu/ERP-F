@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { 
-  Puzzle, Plus, Edit2, DollarSign, Clock, Users, HardDrive, 
+  Puzzle, Plus, Edit2, IndianRupee, Clock, Users, HardDrive, 
   MessageSquare, Cpu, CheckCircle, AlertCircle, X, Shield, Sparkles
 } from 'lucide-react';
 import membershipService from '../../services/membershipService';
@@ -160,7 +160,7 @@ export default function MembershipAddons() {
 
                 <div className="p-3 bg-slate-50 rounded-xl flex items-baseline justify-between">
                   <div>
-                    <span className="text-2xl font-black text-slate-900">${addon.price}</span>
+                    <span className="text-2xl font-black text-slate-900">?{addon.price}</span>
                     <span className="text-xs text-slate-500"> / {addon.billing_cycle || 'monthly'}</span>
                   </div>
                   <span className="text-[11px] text-slate-500">

@@ -8,7 +8,7 @@ import {
   Globe,
   MapPin,
   Briefcase,
-  DollarSign,
+  IndianRupee,
   TrendingUp,
   Tag,
   Calendar,

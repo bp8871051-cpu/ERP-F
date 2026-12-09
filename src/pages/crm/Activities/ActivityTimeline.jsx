@@ -5,7 +5,7 @@ import {
   Calendar,
   CheckSquare,
   FileText,
-  DollarSign,
+  IndianRupee,
   TrendingUp,
   Receipt,
   UserPlus,

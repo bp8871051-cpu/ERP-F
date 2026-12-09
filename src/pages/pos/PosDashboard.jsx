@@ -2,7 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import {
   Store,
-  DollarSign,
+  IndianRupee,
   ShoppingCart,
   CreditCard,
   RotateCcw,
@@ -160,7 +160,7 @@ export const PosDashboard = () => {
           change="+12.4%"
           isPositive={true}
           changeLabel="vs yesterday"
-          icon={DollarSign}
+          icon={IndianRupee}
           iconColor="text-teal-600"
           iconBg="bg-teal-50"
         />

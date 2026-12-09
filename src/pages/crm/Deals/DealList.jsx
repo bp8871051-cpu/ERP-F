@@ -11,7 +11,7 @@ import {
   RefreshCw,
   Building2,
   TrendingUp,
-  DollarSign,
+  IndianRupee,
   ChevronLeft,
   ChevronRight,
   ShoppingCart,

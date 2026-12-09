@@ -4,7 +4,7 @@ import {
   TrendingUp,
   Users,
   Calendar,
-  DollarSign,
+  IndianRupee,
   Download,
   Printer,
   Filter,

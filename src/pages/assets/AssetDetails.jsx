@@ -3,7 +3,7 @@ import { useParams, useNavigate } from 'react-router-dom';
 import {
   ArrowLeft,
   Boxes,
-  DollarSign,
+  IndianRupee,
   TrendingDown,
   UserCheck,
   Wrench,

@@ -3,7 +3,7 @@ import { useParams, useNavigate } from 'react-router-dom';
 import {
   Tag,
   Calendar,
-  DollarSign,
+  IndianRupee,
   TrendingUp,
   Users,
   Send,

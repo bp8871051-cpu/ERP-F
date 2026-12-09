@@ -10,7 +10,7 @@ import {
   Printer,
   CreditCard,
   QrCode,
-  DollarSign,
+  IndianRupee,
   User,
   Package,
 } from 'lucide-react';

@@ -4,7 +4,7 @@ import {
   Plus,
   Search,
   Building,
-  DollarSign,
+  IndianRupee,
   Award,
   Layers,
   X,

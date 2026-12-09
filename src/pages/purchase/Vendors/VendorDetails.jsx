@@ -15,7 +15,7 @@ import {
   Clock,
   AlertTriangle,
   FileText,
-  DollarSign,
+  IndianRupee,
 } from 'lucide-react';
 import purchaseService from '../../../services/purchaseService';
 import Button from '../../../components/ui/Button';
@@ -70,7 +70,7 @@ export const VendorDetails = () => {
   const statCards = [
     { label: 'Total Purchases', val: `₹${Number(vendor.total_purchases || 0).toLocaleString('en-IN')}`, icon: ShoppingBag, color: 'text-indigo-600', bg: 'bg-indigo-50 dark:bg-indigo-950/40' },
     { label: 'Purchase Orders', val: vendor.total_orders || (vendor.purchase_orders?.length || 0), icon: FileText, color: 'text-blue-600', bg: 'bg-blue-50 dark:bg-blue-950/40' },
-    { label: 'Outstanding Payable', val: `₹${Number(vendor.outstanding_payable || 0).toLocaleString('en-IN')}`, icon: DollarSign, color: 'text-rose-600', bg: 'bg-rose-50 dark:bg-rose-950/40' },
+    { label: 'Outstanding Payable', val: `₹${Number(vendor.outstanding_payable || 0).toLocaleString('en-IN')}`, icon: IndianRupee, color: 'text-rose-600', bg: 'bg-rose-50 dark:bg-rose-950/40' },
     { label: 'Paid Disbursements', val: `₹${Number(vendor.paid_amount || 0).toLocaleString('en-IN')}`, icon: CheckCircle, color: 'text-emerald-600', bg: 'bg-emerald-50 dark:bg-emerald-950/40' },
   ];
 

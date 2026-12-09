@@ -1,10 +1,10 @@
-﻿import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import {
   X,
   FolderPlus,
   Calendar,
-  DollarSign,
+  IndianRupee,
   Users,
   CheckCircle,
   AlertCircle,
@@ -302,7 +302,7 @@ export const AddProjectModal = ({ isOpen, onClose, onSaved }) => {
 
                 <div>
                   <label className="block text-[11px] font-semibold text-slate-600 mb-1 flex items-center gap-1">
-                    <DollarSign className="w-3 h-3 text-slate-400" />
+                    <IndianRupee className="w-3 h-3 text-slate-400" />
                     Allocated Budget ($ USD)
                   </label>
                   <input
@@ -319,7 +319,7 @@ export const AddProjectModal = ({ isOpen, onClose, onSaved }) => {
 
                 <div>
                   <label className="block text-[11px] font-semibold text-slate-600 mb-1 flex items-center gap-1">
-                    <DollarSign className="w-3 h-3 text-slate-400" />
+                    <IndianRupee className="w-3 h-3 text-slate-400" />
                     Initial Spent ($ USD)
                   </label>
                   <input
@@ -405,7 +405,7 @@ export const AddProjectModal = ({ isOpen, onClose, onSaved }) => {
                 <option value="">Select Project Lead</option>
                 {meta.users.map((u) => (
                   <option key={u.id} value={u.id}>
-                    {u.name} — {u.role || 'Staff'} ({u.email})
+                    {u.name} � {u.role || 'Staff'} ({u.email})
                   </option>
                 ))}
               </select>

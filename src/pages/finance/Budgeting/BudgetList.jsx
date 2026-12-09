@@ -6,7 +6,7 @@ import {
   CheckCircle,
   Building,
   TrendingUp,
-  DollarSign,
+  IndianRupee,
   Calendar,
   X,
   Check,

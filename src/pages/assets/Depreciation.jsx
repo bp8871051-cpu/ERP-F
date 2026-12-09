@@ -7,7 +7,7 @@ import {
   Download,
   Printer,
   Calendar,
-  DollarSign,
+  IndianRupee,
   ShieldCheck,
   CheckCircle,
   AlertCircle,

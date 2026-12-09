@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import {
-  DollarSign,
+  IndianRupee,
   TrendingUp,
   CreditCard,
   Building2,
@@ -141,7 +141,7 @@ export const FinanceDashboard = () => {
           value={`$${Number(metrics.netProfit || 0).toLocaleString(undefined, { minimumFractionDigits: 2 })}`}
           change="+18.5% Margin"
           trend="up"
-          icon={DollarSign}
+          icon={IndianRupee}
         />
         <StatCard
           title="Accounts Receivable"

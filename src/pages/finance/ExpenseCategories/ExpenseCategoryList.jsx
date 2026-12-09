@@ -3,7 +3,7 @@ import {
   FolderTree,
   Plus,
   Search,
-  DollarSign,
+  IndianRupee,
   Tag,
   Layers,
   ChevronRight,

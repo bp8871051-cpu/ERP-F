@@ -5,7 +5,7 @@ import {
   Building,
   Boxes,
   ShoppingCart,
-  DollarSign,
+  IndianRupee,
   AlertTriangle,
   LifeBuoy,
   CreditCard,
@@ -176,7 +176,7 @@ export const MainDashboard = () => {
           value={`$${metrics.totalRevenue.toLocaleString()}`}
           change="+8.6%"
           isPositive={true}
-          icon={DollarSign}
+          icon={IndianRupee}
           iconColor="text-teal-600"
           iconBg="bg-teal-50"
         />

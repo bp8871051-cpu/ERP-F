@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { 
-  Plus, Search, Filter, Calendar, DollarSign, Clock, CheckCircle, 
+  Plus, Search, Filter, Calendar, IndianRupee, Clock, CheckCircle, 
   XCircle, AlertCircle, Eye, Trash2, ArrowUpRight, Building2, User, 
   Briefcase, CheckSquare, Layers, FileText, ChevronRight
 } from 'lucide-react';
@@ -247,7 +247,7 @@ export default function AdvanceManagement() {
         <div>
           <div className="flex items-center gap-2">
             <span className="p-2 bg-emerald-50 text-emerald-600 rounded-xl">
-              <DollarSign className="w-6 h-6" />
+              <IndianRupee className="w-6 h-6" />
             </span>
             <div>
               <h1 className="text-2xl font-bold text-slate-900 tracking-tight">Advance Management</h1>

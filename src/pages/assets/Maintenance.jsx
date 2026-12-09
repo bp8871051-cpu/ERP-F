@@ -9,7 +9,7 @@ import {
   AlertCircle,
   Clock,
   Calendar,
-  DollarSign,
+  IndianRupee,
   User,
   Building2,
   Boxes,

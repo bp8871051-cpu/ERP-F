@@ -3,7 +3,7 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { 
   Users, Search, Filter, Plus, Calendar, AlertTriangle, 
   CheckCircle, XCircle, ArrowUpRight, ArrowDownRight, RefreshCw,
-  Clock, X, DollarSign, Layers, ChevronRight, FileText, AlertCircle,
+  Clock, X, IndianRupee, Layers, ChevronRight, FileText, AlertCircle,
   TrendingUp, CreditCard, ShieldCheck, UserCheck
 } from 'lucide-react';
 import membershipService from '../../services/membershipService';
@@ -644,7 +644,7 @@ export default function MembershipMembers() {
                   </div>
                   <div className="flex justify-between">
                     <span className="text-slate-500">Current Rate:</span>
-                    <span className="font-bold text-slate-800">${selectedMember.plan?.price || 0} / {selectedMember.billing_cycle}</span>
+                    <span className="font-bold text-slate-800">?{selectedMember.plan?.price || 0} / {selectedMember.billing_cycle}</span>
                   </div>
                 </div>
 
@@ -680,7 +680,7 @@ export default function MembershipMembers() {
                     </div>
                     <div className="flex justify-between text-slate-600">
                       <span>Prorated Cost for New Plan:</span>
-                      <span className="font-semibold text-slate-900">${prorataData.new_plan_charge || 0}</span>
+                      <span className="font-semibold text-slate-900">?{prorataData.new_plan_charge || 0}</span>
                     </div>
                     <div className="flex justify-between text-slate-600">
                       <span>Days Remaining in Period:</span>
@@ -688,7 +688,7 @@ export default function MembershipMembers() {
                     </div>
                     <div className="flex justify-between text-indigo-950 font-bold border-t border-indigo-200/60 pt-1 text-sm">
                       <span>Net Difference to Pay:</span>
-                      <span>${prorataData.net_difference || 0}</span>
+                      <span>?{prorataData.net_difference || 0}</span>
                     </div>
                   </div>
                 )}

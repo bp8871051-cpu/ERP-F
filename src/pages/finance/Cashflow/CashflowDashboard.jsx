@@ -4,7 +4,7 @@ import {
   TrendingUp,
   ArrowUpRight,
   ArrowDownLeft,
-  DollarSign,
+  IndianRupee,
   Plus,
   Landmark,
   CreditCard,

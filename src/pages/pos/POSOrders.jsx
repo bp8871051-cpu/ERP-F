@@ -11,7 +11,7 @@ import {
   XCircle,
   Download,
   Calendar,
-  DollarSign,
+  IndianRupee,
   ShoppingCart,
   User,
   CheckCircle2,

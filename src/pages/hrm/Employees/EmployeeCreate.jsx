@@ -1,4 +1,4 @@
-﻿import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect } from 'react';
 import { useNavigate, Link, useParams } from 'react-router-dom';
 import {
   ArrowLeft,
@@ -7,7 +7,7 @@ import {
   Phone,
   Building,
   Briefcase,
-  DollarSign,
+  IndianRupee,
   Shield,
   Key,
   Lock,
@@ -853,7 +853,7 @@ export const EmployeeCreate = () => {
         <div className="bg-white rounded-2xl border border-slate-200 shadow-xs p-6 space-y-4">
           <div className="flex items-center gap-2.5 border-b border-slate-100 pb-3">
             <div className="p-2 bg-emerald-50 text-emerald-600 rounded-xl">
-              <DollarSign className="w-5 h-5" />
+              <IndianRupee className="w-5 h-5" />
             </div>
             <div>
               <h2 className="text-sm font-bold text-slate-900">Compensation &amp; Direct Deposit Bank Details</h2>
@@ -864,7 +864,7 @@ export const EmployeeCreate = () => {
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 text-xs">
             <div>
               <label className="block font-semibold text-slate-700 mb-1">
-                Monthly Gross / CTC (₹) <span className="text-rose-500">*</span>
+                Monthly Gross / CTC (?) <span className="text-rose-500">*</span>
               </label>
               <input
                 type="number"

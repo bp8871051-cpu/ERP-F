@@ -7,7 +7,7 @@ import {
   Phone,
   Building,
   Briefcase,
-  DollarSign,
+  IndianRupee,
   Calendar,
   Clock,
   Shield,
@@ -119,7 +119,7 @@ export const EmployeeDetails = () => {
           { id: 'overview', label: 'Overview & Bio', icon: User },
           { id: 'attendance', label: 'Attendance Telemetry', icon: Clock },
           { id: 'leave', label: 'Leave History', icon: Calendar },
-          { id: 'payroll', label: 'Payroll & Compensation', icon: DollarSign },
+          { id: 'payroll', label: 'Payroll & Compensation', icon: IndianRupee },
           { id: 'documents', label: 'Documents & IDs', icon: FileText },
         ].map((tab) => {
           const Icon = tab.icon;

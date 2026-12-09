@@ -6,7 +6,7 @@ import {
   Search,
   Filter,
   Calendar,
-  DollarSign,
+  IndianRupee,
   ChevronRight,
   CheckCircle,
   Clock,

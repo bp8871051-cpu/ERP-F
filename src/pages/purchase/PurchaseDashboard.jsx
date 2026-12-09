@@ -16,7 +16,7 @@ import {
   Calendar,
   Building2,
   FileText,
-  DollarSign,
+  IndianRupee,
 } from 'lucide-react';
 import {
   AreaChart,
@@ -75,7 +75,7 @@ export const PurchaseDashboard = () => {
     { label: "This Month's Purchases", val: `₹${Number(data?.this_month_purchases || 0).toLocaleString('en-IN')}`, icon: TrendingUp, color: 'text-emerald-600', bg: 'bg-emerald-50 dark:bg-emerald-950/40' },
     { label: 'Pending POs', val: data?.pending_purchase_orders || 0, icon: Clock, color: 'text-amber-600', bg: 'bg-amber-50 dark:bg-amber-950/40' },
     { label: 'Pending Receipts', val: data?.pending_receipts || 0, icon: Truck, color: 'text-blue-600', bg: 'bg-blue-50 dark:bg-blue-950/40' },
-    { label: 'Total Payables', val: `₹${Number(data?.total_payables || 0).toLocaleString('en-IN')}`, icon: DollarSign, color: 'text-rose-600', bg: 'bg-rose-50 dark:bg-rose-950/40' },
+    { label: 'Total Payables', val: `₹${Number(data?.total_payables || 0).toLocaleString('en-IN')}`, icon: IndianRupee, color: 'text-rose-600', bg: 'bg-rose-50 dark:bg-rose-950/40' },
     { label: 'Overdue Payables', val: `₹${Number(data?.overdue_payables || 0).toLocaleString('en-IN')}`, icon: AlertTriangle, color: 'text-orange-600', bg: 'bg-orange-50 dark:bg-orange-950/40' },
     { label: 'Purchase Returns', val: data?.purchase_returns || 0, icon: RotateCcw, color: 'text-purple-600', bg: 'bg-purple-50 dark:bg-purple-950/40' },
     { label: 'Active Vendors', val: data?.active_vendors || 0, icon: Users, color: 'text-teal-600', bg: 'bg-teal-50 dark:bg-teal-950/40' },
