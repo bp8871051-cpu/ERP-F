@@ -258,10 +258,10 @@ export default function GeneralSettings() {
               <SearchableSelect
                 options={[
                   { value: 'USD', label: 'USD ($) - US Dollar' },
-                  { value: 'EUR', label: 'EUR (�) - Euro' },
-                  { value: 'GBP', label: 'GBP (�) - British Pound' },
-                  { value: 'INR', label: 'INR (?) - Indian Rupee' },
-                  { value: 'AED', label: 'AED (?.?) - UAE Dirham' },
+                  { value: 'EUR', label: 'EUR (€) - Euro' },
+                  { value: 'GBP', label: 'GBP (£) - British Pound' },
+                  { value: 'INR', label: 'INR (₹) - Indian Rupee' },
+                  { value: 'AED', label: 'AED (د.إ) - UAE Dirham' },
                 ]}
                 value={form.currency}
                 onChange={(val) => setForm({ ...form, currency: val })}

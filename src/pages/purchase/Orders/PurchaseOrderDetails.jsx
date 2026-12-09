@@ -143,7 +143,7 @@ export const PurchaseOrderDetails = () => {
               </Badge>
             </div>
             <p className="text-xs text-slate-500 mt-0.5">
-              PO Date: {order.po_date || 'N/A'} � Expected Delivery: {order.expected_delivery_date || 'Standard SLA'}
+              PO Date: {order.po_date || 'N/A'} • Expected Delivery: {order.expected_delivery_date || 'Standard SLA'}
             </p>
           </div>
         </div>
@@ -202,7 +202,7 @@ export const PurchaseOrderDetails = () => {
                     : 'bg-slate-100 text-slate-400'
                 }`}
               >
-                {st.completed ? '?' : idx + 1}
+                {st.completed ? '✓' : idx + 1}
               </div>
               <span className={`text-xs font-medium ${st.active || st.completed ? 'text-slate-900 dark:text-white' : 'text-slate-400'}`}>
                 {st.label}
@@ -270,9 +270,9 @@ export const PurchaseOrderDetails = () => {
                 <th className="py-3 px-3 w-10">#</th>
                 <th className="py-3 px-3">Item Description</th>
                 <th className="py-3 px-3 text-right w-20">Qty</th>
-                <th className="py-3 px-3 text-right w-28">Cost Rate (?)</th>
+                <th className="py-3 px-3 text-right w-28">Cost Rate (₹)</th>
                 <th className="py-3 px-3 text-right w-20">Tax %</th>
-                <th className="py-3 px-3 text-right w-32">Total (?)</th>
+                <th className="py-3 px-3 text-right w-32">Total (₹)</th>
               </tr>
             </thead>
             <tbody className="divide-y divide-slate-100 dark:divide-slate-800">
@@ -285,11 +285,11 @@ export const PurchaseOrderDetails = () => {
                   </td>
                   <td className="py-3 px-3 text-right font-medium">{it.quantity}</td>
                   <td className="py-3 px-3 text-right">
-                    ?{Number(it.unit_cost || it.unit_price || 0).toLocaleString('en-IN', { minimumFractionDigits: 2 })}
+                    ₹{Number(it.unit_cost || it.unit_price || 0).toLocaleString('en-IN', { minimumFractionDigits: 2 })}
                   </td>
                   <td className="py-3 px-3 text-right">{Number(it.tax || 0)}%</td>
                   <td className="py-3 px-3 text-right font-bold text-slate-900 dark:text-white">
-                    ?{Number(it.subtotal || (it.quantity * (it.unit_cost || it.unit_price)) || 0).toLocaleString('en-IN', { minimumFractionDigits: 2 })}
+                    ₹{Number(it.subtotal || (it.quantity * (it.unit_cost || it.unit_price)) || 0).toLocaleString('en-IN', { minimumFractionDigits: 2 })}
                   </td>
                 </tr>
               ))}
@@ -303,19 +303,19 @@ export const PurchaseOrderDetails = () => {
             <div className="flex justify-between text-slate-500">
               <span>Subtotal:</span>
               <span className="font-medium text-slate-900 dark:text-white">
-                ?{Number(order.subtotal || 0).toLocaleString('en-IN', { minimumFractionDigits: 2 })}
+                ₹{Number(order.subtotal || 0).toLocaleString('en-IN', { minimumFractionDigits: 2 })}
               </span>
             </div>
             <div className="flex justify-between text-slate-500">
               <span>Tax (GST):</span>
               <span className="font-medium text-slate-900 dark:text-white">
-                ?{Number(order.tax || 0).toLocaleString('en-IN', { minimumFractionDigits: 2 })}
+                ₹{Number(order.tax || 0).toLocaleString('en-IN', { minimumFractionDigits: 2 })}
               </span>
             </div>
             <div className="pt-2 border-t flex justify-between font-black text-sm text-slate-900 dark:text-white">
               <span>Grand Total:</span>
               <span className="text-indigo-600">
-                ?{Number(order.grand_total || order.total || 0).toLocaleString('en-IN', { minimumFractionDigits: 2 })}
+                ₹{Number(order.grand_total || order.total || 0).toLocaleString('en-IN', { minimumFractionDigits: 2 })}
               </span>
             </div>
           </div>

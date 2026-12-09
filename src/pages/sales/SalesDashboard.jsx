@@ -230,7 +230,7 @@ export const SalesDashboard = () => {
                   <span className="w-2.5 h-2.5 rounded-full" style={{ backgroundColor: COLORS[i % COLORS.length] }} />
                   <span className="truncate max-w-[140px]">{cat.name}</span>
                 </span>
-                <span className="font-semibold">?{Number(cat.value).toLocaleString()}</span>
+                <span className="font-semibold">₹{Number(cat.value).toLocaleString()}</span>
               </div>
             ))}
           </div>
@@ -388,7 +388,7 @@ export const SalesDashboard = () => {
                   <p className="text-[11px] text-slate-400">SKU: {p.sku || 'N/A'}</p>
                 </div>
                 <div className="text-right shrink-0">
-                  <p className="font-bold text-slate-900 dark:text-slate-100">?{Number(p.revenue).toLocaleString()}</p>
+                  <p className="font-bold text-slate-900 dark:text-slate-100">₹{Number(p.revenue).toLocaleString()}</p>
                   <p className="text-[11px] text-teal-600 font-medium">{p.quantity} units sold</p>
                 </div>
               </div>
@@ -414,7 +414,7 @@ export const SalesDashboard = () => {
                   <p className="text-[11px] text-slate-400">{cust.company}</p>
                 </div>
                 <div className="text-right shrink-0">
-                  <p className="font-bold text-slate-900 dark:text-slate-100">?{Number(cust.revenue).toLocaleString()}</p>
+                  <p className="font-bold text-slate-900 dark:text-slate-100">₹{Number(cust.revenue).toLocaleString()}</p>
                   <p className="text-[11px] text-slate-500 font-medium">{cust.orders} Orders Placed</p>
                 </div>
               </div>

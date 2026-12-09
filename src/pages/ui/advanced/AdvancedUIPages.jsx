@@ -356,7 +356,7 @@ export const RangeSliderPage = () => {
           <div className="space-y-3">
             <div className="flex justify-between text-xs font-semibold text-slate-800">
               <span>Stepped Target:</span>
-              <span className="text-teal-600 font-bold text-sm">?{stepVal},000</span>
+              <span className="text-teal-600 font-bold text-sm">₹{stepVal},000</span>
             </div>
             <input
               type="range"

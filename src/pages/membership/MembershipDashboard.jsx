@@ -115,7 +115,7 @@ export default function MembershipDashboard() {
             <span>Monthly Recurring (MRR)</span>
             <span className="p-1.5 bg-emerald-50 text-emerald-600 rounded-lg"><IndianRupee className="w-4 h-4" /></span>
           </div>
-          <div className="text-2xl font-bold text-slate-900">?{Number(stats.mrr || 0).toLocaleString()}</div>
+          <div className="text-2xl font-bold text-slate-900">₹{Number(stats.mrr || 0).toLocaleString()}</div>
           <div className="text-[11px] text-emerald-600 font-medium flex items-center gap-1">
             <ArrowUpRight className="w-3 h-3" /> +14.2% from last month
           </div>

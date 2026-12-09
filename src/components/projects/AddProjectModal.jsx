@@ -405,7 +405,7 @@ export const AddProjectModal = ({ isOpen, onClose, onSaved }) => {
                 <option value="">Select Project Lead</option>
                 {meta.users.map((u) => (
                   <option key={u.id} value={u.id}>
-                    {u.name} — {u.role || 'Staff'} ({u.email})
+                    {u.name} â€” {u.role || 'Staff'} ({u.email})
                   </option>
                 ))}
               </select>

@@ -601,7 +601,7 @@ export const DataTablePage = () => {
               </div>
               <div className="flex justify-between py-1 border-b border-slate-50">
                 <span className="text-slate-500">Salary:</span>
-                <span className="font-semibold text-slate-800">?{Number(viewModalRecord.salary).toLocaleString()}</span>
+                <span className="font-semibold text-slate-800">₹{Number(viewModalRecord.salary).toLocaleString()}</span>
               </div>
               <div className="flex justify-between py-1 border-b border-slate-50">
                 <span className="text-slate-500">Status:</span>

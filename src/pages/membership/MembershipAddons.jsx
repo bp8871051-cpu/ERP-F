@@ -160,7 +160,7 @@ export default function MembershipAddons() {
 
                 <div className="p-3 bg-slate-50 rounded-xl flex items-baseline justify-between">
                   <div>
-                    <span className="text-2xl font-black text-slate-900">?{addon.price}</span>
+                    <span className="text-2xl font-black text-slate-900">₹{addon.price}</span>
                     <span className="text-xs text-slate-500"> / {addon.billing_cycle || 'monthly'}</span>
                   </div>
                   <span className="text-[11px] text-slate-500">
