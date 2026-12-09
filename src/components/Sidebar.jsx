@@ -544,12 +544,12 @@ export const Sidebar = ({ isCollapsed, setIsCollapsed }) => {
         <div className="h-16 flex items-center justify-between px-3.5 border-b border-slate-700/60 shrink-0">
           <NavLink to={getRoleDashboardPath()} className="flex items-center gap-3">
             <div className={`w-9 h-9 rounded-lg flex items-center justify-center text-white font-bold text-lg shadow-sm shrink-0 ${currentCompany?.id === 2 ? 'bg-indigo-600' : 'bg-teal-600'}`}>
-              {currentCompany?.name ? currentCompany.name.charAt(0).toUpperCase() : 'G'}
+              G
             </div>
             {showText && (
               <div className="flex flex-col min-w-0">
                 <span className="font-bold text-base tracking-wide text-white flex items-center gap-1.5 truncate">
-                  {currentCompany?.name ? (currentCompany.name.includes('Apex') ? 'Apex ERP' : currentCompany.name) : 'GCPS ERP'}
+                  GCPS
                   <span className={`text-[10px] font-semibold uppercase px-1.5 py-0.5 rounded border ${currentCompany?.id === 2 ? 'bg-indigo-500/20 text-indigo-300 border-indigo-500/30' : 'bg-teal-500/20 text-teal-300 border-teal-500/30'}`}>
                     PRO
                   </span>
