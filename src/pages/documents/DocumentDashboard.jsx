@@ -94,29 +94,11 @@ export const DocumentDashboard = () => {
     uploaded_this_month: 0,
   };
 
-  const byTypeData = (data?.by_type || [
-    { type: 'PDF', count: 48 },
-    { type: 'DOCX', count: 24 },
-    { type: 'XLSX', count: 32 },
-    { type: 'Images', count: 18 },
-    { type: 'Other', count: 12 },
-  ]).map((t) => ({ name: t.type, value: Number(t.count) }));
+  const byTypeData = (data?.by_type || []).map((t) => ({ name: t.type, value: Number(t.count) }));
 
-  const byDepartmentData = (data?.by_department || [
-    { department: 'HR', count: 28 },
-    { department: 'Finance', count: 36 },
-    { department: 'Legal', count: 19 },
-    { department: 'Operations', count: 22 },
-    { department: 'Sales', count: 15 },
-  ]).map((d) => ({ name: d.department, count: Number(d.count) }));
+  const byDepartmentData = (data?.by_department || []).map((d) => ({ name: d.department, count: Number(d.count) }));
 
-  const uploadTrend = data?.upload_trend || [
-    { month: 'May', uploads: 14, approved: 12 },
-    { month: 'Jun', uploads: 22, approved: 19 },
-    { month: 'Jul', uploads: 18, approved: 17 },
-    { month: 'Aug', uploads: 31, approved: 26 },
-    { month: 'Sep', uploads: 29, approved: 24 },
-  ];
+  const uploadTrend = data?.upload_trend || [];
 
   return (
     <div className="space-y-6">
@@ -212,7 +194,7 @@ export const DocumentDashboard = () => {
             <span className="text-[10px] font-semibold text-slate-500 uppercase tracking-wider">Storage</span>
             <HardDrive className="w-3.5 h-3.5 text-slate-500" />
           </div>
-          <p className="text-lg font-bold text-slate-800 mt-1">{Number(s.storage_used_mb || 48.5).toFixed(1)} MB</p>
+          <p className="text-lg font-bold text-slate-800 mt-1">{Number(s.storage_used_mb || 0).toFixed(1)} MB</p>
           <span className="text-[10px] text-slate-400">Disk capacity used</span>
         </Card>
 
