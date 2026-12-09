@@ -152,7 +152,7 @@ export const DocumentDashboard = () => {
       </div>
 
       {/* 8 KPI Executive Cards */}
-      <div className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-8 gap-3">
+      <div className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-4 gap-4">
         <Card className="p-3 bg-white border border-slate-200">
           <div className="flex items-center justify-between">
             <span className="text-[10px] font-semibold text-slate-500 uppercase tracking-wider">Total Files</span>
