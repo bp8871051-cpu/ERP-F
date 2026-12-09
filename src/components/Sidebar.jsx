@@ -7,7 +7,7 @@ import {
   Boxes,
   Briefcase,
   Store,
-  DollarSign,
+  IndianRupee,
   TrendingUp,
   Truck,
   FolderKanban,
@@ -300,7 +300,7 @@ export const Sidebar = ({ isCollapsed, setIsCollapsed }) => {
     { name: 'Inventory Dashboard', path: '/app/inventory', icon: Boxes, perm: 'inventory.view' },
     { name: 'CRM Dashboard', path: '/app/crm', icon: Briefcase, perm: 'crm.view' },
     { name: 'POS Dashboard', path: '/app/pos', icon: Store, perm: 'pos.view' },
-    { name: 'Finance Dashboard', path: '/app/finance', icon: DollarSign, perm: 'finance.view' },
+    { name: 'Finance Dashboard', path: '/app/finance', icon: IndianRupee, perm: 'finance.view' },
     { name: 'Sales Dashboard', path: '/app/sales', icon: TrendingUp, perm: 'sales.view' },
     { name: 'Procurement Dashboard', path: '/app/procurement', icon: Truck, perm: 'procurement.view' },
     { name: 'Project Dashboard', path: '/app/projects', icon: FolderKanban, perm: 'projects.view' },
@@ -314,7 +314,7 @@ export const Sidebar = ({ isCollapsed, setIsCollapsed }) => {
     { name: 'To Do', path: '/app/applications/todo', icon: CheckSquare },
     { name: 'Leave Application', path: '/app/hrm/leave', icon: CalendarIcon },
     { name: 'Unavailable Users', path: '/app/hrm/unavailable-users', icon: UserX },
-    { name: 'Advance Management', path: '/app/finance/advances', icon: DollarSign },
+    { name: 'Advance Management', path: '/app/finance/advances', icon: IndianRupee },
   ];
 
   const inventoryItems = [
@@ -368,10 +368,10 @@ export const Sidebar = ({ isCollapsed, setIsCollapsed }) => {
   ];
 
   const financeItems = [
-    { name: 'Finance Dashboard', path: '/app/finance', icon: DollarSign, end: true },
+    { name: 'Finance Dashboard', path: '/app/finance', icon: IndianRupee, end: true },
     { name: 'Expenses', path: '/app/finance/expenses', icon: Receipt },
     { name: 'Site Expenses', path: '/app/finance/site-expenses', icon: MapPin },
-    { name: 'Advance Management', path: '/app/finance/advances', icon: DollarSign },
+    { name: 'Advance Management', path: '/app/finance/advances', icon: IndianRupee },
     { name: 'Expense Category', path: '/app/finance/expense-categories', icon: Layers },
     { name: 'Payments', path: '/app/finance/payments', icon: CreditCard },
     { name: 'Cashflow', path: '/app/finance/cashflow', icon: Wallet },
