@@ -338,7 +338,7 @@ export default function QualityControlDashboard() {
         </div>
 
         {/* Top Actions */}
-        <div className="flex items-center gap-2.5 flex-wrap">
+        <div className="flex items-center gap-2.5 flex-nowrap shrink-0 whitespace-nowrap">
           <button
             onClick={() => fetchDashboard(true)}
             disabled={refreshing}
