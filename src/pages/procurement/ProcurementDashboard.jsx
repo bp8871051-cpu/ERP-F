@@ -101,7 +101,7 @@ export const ProcurementDashboard = () => {
         />
         <StatCard
           title="Total Procurement"
-          value={`$${metrics.totalProcurement.toLocaleString()}`}
+          value={`₹${metrics.totalProcurement.toLocaleString()}`}
           change="+6.8%"
           isPositive={true}
           changeLabel="MoM"
@@ -127,7 +127,7 @@ export const ProcurementDashboard = () => {
         />
         <StatCard
           title="Total Purchase Value"
-          value={`$${metrics.purchaseValue.toLocaleString()}`}
+          value={`₹${metrics.purchaseValue.toLocaleString()}`}
           change="All Warehouses"
           isPositive={true}
           icon={PackageCheck}
@@ -147,7 +147,7 @@ export const ProcurementDashboard = () => {
             data={purchaseTrend}
             dataKeyX="month"
             series={[{ key: 'amount', name: 'Purchase Spend ($)', color: '#0F8B7A' }]}
-            formatY={(v) => `$${(v / 1000).toFixed(0)}k`}
+            formatY={(v) => `₹${(v / 1000).toFixed(0)}k`}
           />
         </Card>
 

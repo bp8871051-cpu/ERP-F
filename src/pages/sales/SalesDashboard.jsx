@@ -109,21 +109,21 @@ export const SalesDashboard = () => {
       <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 lg:grid-cols-4 xl:grid-cols-4 gap-4">
         <StatCard
           title="Total Sales"
-          value={`$${Number(cards.totalSales || 0).toLocaleString(undefined, { minimumFractionDigits: 0, maximumFractionDigits: 0 })}`}
+          value={`₹${Number(cards.totalSales || 0).toLocaleString(undefined, { minimumFractionDigits: 0, maximumFractionDigits: 0 })}`}
           change="+18.4%"
           isPositive={true}
           icon={IndianRupee}
         />
         <StatCard
           title="Today's Sales"
-          value={`$${Number(cards.todaySales || 0).toLocaleString(undefined, { minimumFractionDigits: 0, maximumFractionDigits: 0 })}`}
+          value={`₹${Number(cards.todaySales || 0).toLocaleString(undefined, { minimumFractionDigits: 0, maximumFractionDigits: 0 })}`}
           change="Real-time"
           isPositive={true}
           icon={TrendingUp}
         />
         <StatCard
           title="This Month"
-          value={`$${Number(cards.monthSales || 0).toLocaleString(undefined, { minimumFractionDigits: 0, maximumFractionDigits: 0 })}`}
+          value={`₹${Number(cards.monthSales || 0).toLocaleString(undefined, { minimumFractionDigits: 0, maximumFractionDigits: 0 })}`}
           change="+12.1%"
           isPositive={true}
           icon={Receipt}
@@ -151,14 +151,14 @@ export const SalesDashboard = () => {
         />
         <StatCard
           title="Total Receivable"
-          value={`$${Number(cards.totalReceivable || 0).toLocaleString(undefined, { minimumFractionDigits: 0, maximumFractionDigits: 0 })}`}
+          value={`₹${Number(cards.totalReceivable || 0).toLocaleString(undefined, { minimumFractionDigits: 0, maximumFractionDigits: 0 })}`}
           change="Outstanding"
           isPositive={false}
           icon={IndianRupee}
         />
         <StatCard
           title="Refunds"
-          value={`$${Number(cards.totalRefunds || 0).toLocaleString(undefined, { minimumFractionDigits: 0, maximumFractionDigits: 0 })}`}
+          value={`₹${Number(cards.totalRefunds || 0).toLocaleString(undefined, { minimumFractionDigits: 0, maximumFractionDigits: 0 })}`}
           change="Processed"
           isPositive={false}
           icon={RotateCcw}
@@ -192,9 +192,9 @@ export const SalesDashboard = () => {
                 </defs>
                 <CartesianGrid strokeDasharray="3 3" stroke="#e2e8f0" opacity={0.6} />
                 <XAxis dataKey="month" stroke="#94a3b8" fontSize={11} />
-                <YAxis stroke="#94a3b8" fontSize={11} tickFormatter={(val) => `$${val / 1000}k`} />
+                <YAxis stroke="#94a3b8" fontSize={11} tickFormatter={(val) => `₹${val / 1000}k`} />
                 <Tooltip
-                  formatter={(val) => [`$${Number(val).toLocaleString()}`, '']}
+                  formatter={(val) => [`₹${Number(val).toLocaleString()}`, '']}
                   contentStyle={{ backgroundColor: '#1e293b', border: 'none', borderRadius: '8px', color: '#fff', fontSize: '12px' }}
                 />
                 <Legend wrapperStyle={{ fontSize: '12px', paddingTop: '10px' }} />
@@ -218,7 +218,7 @@ export const SalesDashboard = () => {
                       <Cell key={`cell-${index}`} fill={COLORS[index % COLORS.length]} />
                     ))}
                   </Pie>
-                  <Tooltip formatter={(val) => `$${Number(val).toLocaleString()}`} />
+                  <Tooltip formatter={(val) => `₹${Number(val).toLocaleString()}`} />
                 </PieChart>
               </ResponsiveContainer>
             </div>
@@ -254,8 +254,8 @@ export const SalesDashboard = () => {
               <BarChart data={salesByCustomer} margin={{ top: 10, right: 10, left: 0, bottom: 25 }}>
                 <CartesianGrid strokeDasharray="3 3" stroke="#e2e8f0" opacity={0.6} />
                 <XAxis dataKey="name" stroke="#94a3b8" fontSize={10} angle={-15} textAnchor="end" />
-                <YAxis stroke="#94a3b8" fontSize={11} tickFormatter={(val) => `$${val / 1000}k`} />
-                <Tooltip formatter={(val) => [`$${Number(val).toLocaleString()}`, 'Revenue']} />
+                <YAxis stroke="#94a3b8" fontSize={11} tickFormatter={(val) => `₹${val / 1000}k`} />
+                <Tooltip formatter={(val) => [`₹${Number(val).toLocaleString()}`, 'Revenue']} />
                 <Bar dataKey="value" fill="#0F8B7A" radius={[4, 4, 0, 0]} />
               </BarChart>
             </ResponsiveContainer>

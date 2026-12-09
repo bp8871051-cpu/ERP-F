@@ -173,7 +173,7 @@ export const HrmDashboard = () => {
         />
         <StatCard
           title="Monthly Payroll"
-          value={`$${metrics.monthlyPayroll.toLocaleString()}`}
+          value={`₹${metrics.monthlyPayroll.toLocaleString()}`}
           change={metrics.momGrowth}
           isPositive={true}
           changeLabel="MoM"
@@ -273,7 +273,7 @@ export const HrmDashboard = () => {
             series={[
               { key: 'payroll', name: 'Total Disbursements ($)', color: '#1E293B' },
             ]}
-            formatY={(v) => `$${(v / 1000).toFixed(0)}k`}
+            formatY={(v) => `₹${(v / 1000).toFixed(0)}k`}
           />
         </Card>
       </div>

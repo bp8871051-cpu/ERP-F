@@ -118,7 +118,7 @@ export const CustomerDetails = () => {
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
         <StatCard
           title="Total Lifetime Sales"
-          value={`$${totalSales.toLocaleString(undefined, { minimumFractionDigits: 2 })}`}
+          value={`₹${totalSales.toLocaleString(undefined, { minimumFractionDigits: 2 })}`}
           icon={IndianRupee}
         />
         <StatCard
@@ -128,14 +128,14 @@ export const CustomerDetails = () => {
         />
         <StatCard
           title="Outstanding Receivable"
-          value={`$${outstanding.toLocaleString(undefined, { minimumFractionDigits: 2 })}`}
+          value={`₹${outstanding.toLocaleString(undefined, { minimumFractionDigits: 2 })}`}
           change="Pending Balance"
           isPositive={false}
           icon={AlertCircle}
         />
         <StatCard
           title="Total Amount Settled"
-          value={`$${paidAmount.toLocaleString(undefined, { minimumFractionDigits: 2 })}`}
+          value={`₹${paidAmount.toLocaleString(undefined, { minimumFractionDigits: 2 })}`}
           isPositive={true}
           icon={CheckCircle}
         />

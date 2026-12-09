@@ -124,35 +124,35 @@ export const FinanceDashboard = () => {
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
         <StatCard
           title="Total Revenue"
-          value={`$${Number(metrics.totalRevenue || 0).toLocaleString(undefined, { minimumFractionDigits: 2 })}`}
+          value={`₹${Number(metrics.totalRevenue || 0).toLocaleString(undefined, { minimumFractionDigits: 2 })}`}
           change="+14.2% MoM"
           trend="up"
           icon={TrendingUp}
         />
         <StatCard
           title="Total Expenses"
-          value={`$${Number(metrics.totalExpenses || 0).toLocaleString(undefined, { minimumFractionDigits: 2 })}`}
+          value={`₹${Number(metrics.totalExpenses || 0).toLocaleString(undefined, { minimumFractionDigits: 2 })}`}
           change="-3.1% MoM"
           trend="down"
           icon={ArrowDownRight}
         />
         <StatCard
           title="Net Profit"
-          value={`$${Number(metrics.netProfit || 0).toLocaleString(undefined, { minimumFractionDigits: 2 })}`}
+          value={`₹${Number(metrics.netProfit || 0).toLocaleString(undefined, { minimumFractionDigits: 2 })}`}
           change="+18.5% Margin"
           trend="up"
           icon={IndianRupee}
         />
         <StatCard
           title="Accounts Receivable"
-          value={`$${Number(metrics.accountsReceivable || 0).toLocaleString(undefined, { minimumFractionDigits: 2 })}`}
+          value={`₹${Number(metrics.accountsReceivable || 0).toLocaleString(undefined, { minimumFractionDigits: 2 })}`}
           change="Unpaid Invoices"
           trend="neutral"
           icon={CreditCard}
         />
         <StatCard
           title="Accounts Payable"
-          value={`$${Number(metrics.accountsPayable || 0).toLocaleString(undefined, { minimumFractionDigits: 2 })}`}
+          value={`₹${Number(metrics.accountsPayable || 0).toLocaleString(undefined, { minimumFractionDigits: 2 })}`}
           change="Vendor Liabilities"
           trend="down"
           icon={Building2}
@@ -233,8 +233,8 @@ export const FinanceDashboard = () => {
                   </defs>
                   <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="#E2E8F0" />
                   <XAxis dataKey="month" stroke="#64748B" fontSize={11} tickLine={false} />
-                  <YAxis stroke="#64748B" fontSize={11} tickLine={false} tickFormatter={(val) => `$${val / 1000}k`} />
-                  <Tooltip formatter={(value) => [`$${Number(value).toLocaleString()}`, '']} />
+                  <YAxis stroke="#64748B" fontSize={11} tickLine={false} tickFormatter={(val) => `₹${val / 1000}k`} />
+                  <Tooltip formatter={(value) => [`₹${Number(value).toLocaleString()}`, '']} />
                   <Legend />
                   <Area type="monotone" dataKey="revenue" name="Revenue" stroke="#0F8B7A" strokeWidth={2.5} fillOpacity={1} fill="url(#colorRev)" />
                   <Area type="monotone" dataKey="expenses" name="Expenses" stroke="#EF4444" strokeWidth={2} fillOpacity={1} fill="url(#colorExp)" />
@@ -265,7 +265,7 @@ export const FinanceDashboard = () => {
                     </Pie>
                     <Tooltip
                       formatter={(val, name) => [
-                        `$${Number(val).toLocaleString()} (${totalExpenseSum > 0 ? ((val / totalExpenseSum) * 100).toFixed(1) : 0}%)`,
+                        `₹${Number(val).toLocaleString()} (${totalExpenseSum > 0 ? ((val / totalExpenseSum) * 100).toFixed(1) : 0}%)`,
                         name,
                       ]}
                       contentStyle={{
@@ -329,8 +329,8 @@ export const FinanceDashboard = () => {
               <BarChart data={charts.cashflowTrend || []}>
                 <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="#E2E8F0" />
                 <XAxis dataKey="month" stroke="#64748B" fontSize={11} tickLine={false} />
-                <YAxis stroke="#64748B" fontSize={11} tickLine={false} tickFormatter={(val) => `$${val / 1000}k`} />
-                <Tooltip formatter={(val) => [`$${Number(val).toLocaleString()}`, '']} />
+                <YAxis stroke="#64748B" fontSize={11} tickLine={false} tickFormatter={(val) => `₹${val / 1000}k`} />
+                <Tooltip formatter={(val) => [`₹${Number(val).toLocaleString()}`, '']} />
                 <Legend />
                 <Bar dataKey="inflow" name="Cash In" fill="#0F8B7A" radius={[4, 4, 0, 0]} />
                 <Bar dataKey="outflow" name="Cash Out" fill="#F59E0B" radius={[4, 4, 0, 0]} />
@@ -345,8 +345,8 @@ export const FinanceDashboard = () => {
               <LineChart data={charts.receivableTrend || []}>
                 <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="#E2E8F0" />
                 <XAxis dataKey="month" stroke="#64748B" fontSize={11} tickLine={false} />
-                <YAxis stroke="#64748B" fontSize={11} tickLine={false} tickFormatter={(val) => `$${val / 1000}k`} />
-                <Tooltip formatter={(val) => [`$${Number(val).toLocaleString()}`, '']} />
+                <YAxis stroke="#64748B" fontSize={11} tickLine={false} tickFormatter={(val) => `₹${val / 1000}k`} />
+                <Tooltip formatter={(val) => [`₹${Number(val).toLocaleString()}`, '']} />
                 <Legend />
                 <Line type="monotone" dataKey="amount" name="Customer Receivables" stroke="#2563EB" strokeWidth={2.5} dot={{ r: 3 }} />
               </LineChart>

@@ -18,7 +18,7 @@ export const TrendAreaChart = ({
     { key: 'expenses', name: 'Expenses', color: '#1E293B' },
   ],
   height = 280,
-  formatY = (val) => `$${val >= 1000 ? (val / 1000).toFixed(0) + 'k' : val}`,
+  formatY = (val) => `₹${val >= 1000 ? (val / 1000).toFixed(0) + 'k' : val}`,
 }) => {
   return (
     <div style={{ width: '100%', height }} className="select-none">
@@ -56,7 +56,7 @@ export const TrendAreaChart = ({
               fontSize: '12px',
             }}
             formatter={(value, name) => [
-              typeof value === 'number' && value > 100 ? `$${value.toLocaleString()}` : value,
+              typeof value === 'number' && value > 100 ? `₹${value.toLocaleString()}` : value,
               name,
             ]}
           />

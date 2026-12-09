@@ -236,7 +236,7 @@ export const ProjectDashboard = () => {
             { key: 'budget', name: 'Allocated Budget ($)', color: '#1E293B' },
             { key: 'spent', name: 'Actual Burned ($)', color: '#0F8B7A' },
           ]}
-          formatY={(v) => `$${(v / 1000).toFixed(0)}k`}
+          formatY={(v) => `₹${(v / 1000).toFixed(0)}k`}
         />
       </Card>
 

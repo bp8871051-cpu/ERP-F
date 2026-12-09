@@ -189,8 +189,8 @@ export default function MembershipDashboard() {
                 </defs>
                 <CartesianGrid strokeDasharray="3 3" stroke="#F1F5F9" />
                 <XAxis dataKey="month" stroke="#94A3B8" fontSize={11} />
-                <YAxis stroke="#94A3B8" fontSize={11} tickFormatter={(v) => `$${v}`} />
-                <Tooltip formatter={(value) => [`$${Number(value).toLocaleString()}`, '']} />
+                <YAxis stroke="#94A3B8" fontSize={11} tickFormatter={(v) => `₹${v}`} />
+                <Tooltip formatter={(value) => [`₹${Number(value).toLocaleString()}`, '']} />
                 <Legend iconType="circle" wrapperStyle={{ fontSize: '11px', paddingTop: '10px' }} />
                 <Area type="monotone" dataKey="revenue" name="Gross Revenue" stroke="#4F46E5" strokeWidth={2} fillOpacity={1} fill="url(#colorRev)" />
                 <Area type="monotone" dataKey="mrr" name="MRR" stroke="#10B981" strokeWidth={2} fillOpacity={1} fill="url(#colorMrr)" />

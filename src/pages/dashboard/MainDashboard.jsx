@@ -173,7 +173,7 @@ export const MainDashboard = () => {
         />
         <StatCard
           title="Total Revenue"
-          value={`$${metrics.totalRevenue.toLocaleString()}`}
+          value={`₹${metrics.totalRevenue.toLocaleString()}`}
           change="+8.6%"
           isPositive={true}
           icon={IndianRupee}
@@ -182,7 +182,7 @@ export const MainDashboard = () => {
         />
         <StatCard
           title="Pending Receivables"
-          value={`$${metrics.pendingPayments.toLocaleString()}`}
+          value={`₹${metrics.pendingPayments.toLocaleString()}`}
           change="3 Overdue"
           isPositive={false}
           icon={CreditCard}
@@ -292,7 +292,7 @@ export const MainDashboard = () => {
           data={expenseCategories}
           dataKeyX="category"
           bars={[{ key: 'amount', name: 'Amount ($)', color: '#1E293B' }]}
-          formatY={(v) => `$${(v / 1000).toFixed(0)}k`}
+          formatY={(v) => `₹${(v / 1000).toFixed(0)}k`}
         />
       </Card>
 
