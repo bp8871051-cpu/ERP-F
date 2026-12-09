@@ -1,4 +1,4 @@
-﻿import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect } from 'react';
 import { NavLink, useLocation, useNavigate } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
 import {
@@ -544,7 +544,7 @@ export const Sidebar = ({ isCollapsed, setIsCollapsed }) => {
         <div className="h-16 flex items-center justify-between px-3.5 border-b border-slate-700/60 shrink-0">
           <NavLink to={getRoleDashboardPath()} className="flex items-center gap-3">
             <div className={`w-9 h-9 rounded-lg flex items-center justify-center text-white font-bold text-lg shadow-sm shrink-0 ${currentCompany?.id === 2 ? 'bg-indigo-600' : 'bg-teal-600'}`}>
-              {currentCompany?.name ? currentCompany.name.charAt(0).toUpperCase() : 'F'}
+              {currentCompany?.name ? currentCompany.name.charAt(0).toUpperCase() : 'G'}
             </div>
             {showText && (
               <div className="flex flex-col min-w-0">
