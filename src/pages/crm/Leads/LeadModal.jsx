@@ -1190,7 +1190,7 @@ export const LeadModal = ({ isOpen, onClose, onSuccess, lead = null }) => {
                   </label>
                 )}
               </div>
-
+            </div>
 
             {/* Other Documents Dynamic Section */}
             <div className="p-3 bg-slate-50 border border-slate-200 rounded-xl space-y-2 mt-2">
