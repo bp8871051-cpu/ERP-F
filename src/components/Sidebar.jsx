@@ -616,9 +616,9 @@ export const Sidebar = ({ isCollapsed, setIsCollapsed }) => {
                 {showText && <span className="truncate">Dashboard</span>}
               </div>
               {showText && (
-                <ChevronDown
+                <ChevronRight
                   className={`w-3.5 h-3.5 text-slate-400 transition-transform duration-200 shrink-0 ${
-                    isDashboardOpen ? 'transform rotate-180 text-teal-400' : ''
+                    isDashboardOpen ? 'transform rotate-90 text-teal-400' : ''
                   }`}
                 />
               )}
@@ -672,9 +672,9 @@ export const Sidebar = ({ isCollapsed, setIsCollapsed }) => {
                 {showText && <span className="truncate">Applications</span>}
               </div>
               {showText && (
-                <ChevronDown
+                <ChevronRight
                   className={`w-3.5 h-3.5 text-slate-400 transition-transform duration-200 shrink-0 ${
-                    isAppsOpen ? 'transform rotate-180 text-teal-400' : ''
+                    isAppsOpen ? 'transform rotate-90 text-teal-400' : ''
                   }`}
                 />
               )}
@@ -768,9 +768,9 @@ export const Sidebar = ({ isCollapsed, setIsCollapsed }) => {
                     {showText && <span className="truncate">Stock</span>}
                   </div>
                   {showText && (
-                    <ChevronDown
+                    <ChevronRight
                       className={`w-3.5 h-3.5 text-slate-400 transition-transform duration-200 shrink-0 ${
-                        isStockOpen ? 'transform rotate-180 text-teal-400' : ''
+                        isStockOpen ? 'transform rotate-90 text-teal-400' : ''
                       }`}
                     />
                   )}
@@ -829,9 +829,9 @@ export const Sidebar = ({ isCollapsed, setIsCollapsed }) => {
                     onClick={toggleSalesOpen}
                     className="text-slate-400 hover:text-white p-0.5 rounded cursor-pointer"
                   >
-                    <ChevronDown
+                    <ChevronRight
                       className={`w-3.5 h-3.5 transition-transform duration-200 ${
-                        isSalesOpen ? 'transform rotate-180 text-teal-400' : ''
+                        isSalesOpen ? 'transform rotate-90 text-teal-400' : ''
                       }`}
                     />
                   </button>
@@ -885,9 +885,9 @@ export const Sidebar = ({ isCollapsed, setIsCollapsed }) => {
                     onClick={toggleCrmOpen}
                     className="text-slate-400 hover:text-white p-0.5 rounded cursor-pointer"
                   >
-                    <ChevronDown
+                    <ChevronRight
                       className={`w-3.5 h-3.5 transition-transform duration-200 ${
-                        isCrmOpen ? 'transform rotate-180 text-teal-400' : ''
+                        isCrmOpen ? 'transform rotate-90 text-teal-400' : ''
                       }`}
                     />
                   </button>
@@ -941,9 +941,9 @@ export const Sidebar = ({ isCollapsed, setIsCollapsed }) => {
                     onClick={togglePurchaseOpen}
                     className="text-slate-400 hover:text-white p-0.5 rounded cursor-pointer"
                   >
-                    <ChevronDown
+                    <ChevronRight
                       className={`w-3.5 h-3.5 transition-transform duration-200 ${
-                        isPurchaseOpen ? 'transform rotate-180 text-teal-400' : ''
+                        isPurchaseOpen ? 'transform rotate-90 text-teal-400' : ''
                       }`}
                     />
                   </button>
@@ -997,9 +997,9 @@ export const Sidebar = ({ isCollapsed, setIsCollapsed }) => {
                     onClick={toggleFinanceOpen}
                     className="text-slate-400 hover:text-white p-0.5 rounded cursor-pointer"
                   >
-                    <ChevronDown
+                    <ChevronRight
                       className={`w-3.5 h-3.5 transition-transform duration-200 ${
-                        isFinanceOpen ? 'transform rotate-180 text-teal-400' : ''
+                        isFinanceOpen ? 'transform rotate-90 text-teal-400' : ''
                       }`}
                     />
                   </button>
@@ -1055,9 +1055,9 @@ export const Sidebar = ({ isCollapsed, setIsCollapsed }) => {
                     onClick={toggleHrmOpen}
                     className="text-slate-400 hover:text-white p-0.5 rounded cursor-pointer"
                   >
-                    <ChevronDown
+                    <ChevronRight
                       className={`w-3.5 h-3.5 transition-transform duration-200 ${
-                        isHrmOpen ? 'transform rotate-180 text-teal-400' : ''
+                        isHrmOpen ? 'transform rotate-90 text-teal-400' : ''
                       }`}
                     />
                   </button>
@@ -1113,9 +1113,9 @@ export const Sidebar = ({ isCollapsed, setIsCollapsed }) => {
                     onClick={togglePosOpen}
                     className="text-slate-400 hover:text-white p-0.5 rounded cursor-pointer"
                   >
-                    <ChevronDown
+                    <ChevronRight
                       className={`w-3.5 h-3.5 transition-transform duration-200 ${
-                        isPosOpen ? 'transform rotate-180 text-teal-400' : ''
+                        isPosOpen ? 'transform rotate-90 text-teal-400' : ''
                       }`}
                     />
                   </button>
@@ -1169,9 +1169,9 @@ export const Sidebar = ({ isCollapsed, setIsCollapsed }) => {
                     onClick={toggleAssetsOpen}
                     className="text-slate-400 hover:text-white p-0.5 rounded cursor-pointer"
                   >
-                    <ChevronDown
+                    <ChevronRight
                       className={`w-3.5 h-3.5 transition-transform duration-200 ${
-                        isAssetsOpen ? 'transform rotate-180 text-teal-400' : ''
+                        isAssetsOpen ? 'transform rotate-90 text-teal-400' : ''
                       }`}
                     />
                   </button>
@@ -1225,9 +1225,9 @@ export const Sidebar = ({ isCollapsed, setIsCollapsed }) => {
                     onClick={toggleDocumentsOpen}
                     className="text-slate-400 hover:text-white p-0.5 rounded cursor-pointer"
                   >
-                    <ChevronDown
+                    <ChevronRight
                       className={`w-3.5 h-3.5 transition-transform duration-200 ${
-                        isDocumentsOpen ? 'transform rotate-180 text-teal-400' : ''
+                        isDocumentsOpen ? 'transform rotate-90 text-teal-400' : ''
                       }`}
                     />
                   </button>
@@ -1281,9 +1281,9 @@ export const Sidebar = ({ isCollapsed, setIsCollapsed }) => {
                     onClick={toggleSupportOpen}
                     className="text-slate-400 hover:text-white p-0.5 rounded cursor-pointer"
                   >
-                    <ChevronDown
+                    <ChevronRight
                       className={`w-3.5 h-3.5 transition-transform duration-200 ${
-                        isSupportOpen ? 'transform rotate-180 text-teal-400' : ''
+                        isSupportOpen ? 'transform rotate-90 text-teal-400' : ''
                       }`}
                     />
                   </button>
@@ -1337,9 +1337,9 @@ export const Sidebar = ({ isCollapsed, setIsCollapsed }) => {
                     onClick={toggleMembershipOpen}
                     className="text-slate-400 hover:text-white p-0.5 rounded cursor-pointer"
                   >
-                    <ChevronDown
+                    <ChevronRight
                       className={`w-3.5 h-3.5 transition-transform duration-200 ${
-                        isMembershipOpen ? 'transform rotate-180 text-teal-400' : ''
+                        isMembershipOpen ? 'transform rotate-90 text-teal-400' : ''
                       }`}
                     />
                   </button>
@@ -1393,9 +1393,9 @@ export const Sidebar = ({ isCollapsed, setIsCollapsed }) => {
                     onClick={toggleSystemOpen}
                     className="text-slate-400 hover:text-white p-0.5 rounded cursor-pointer"
                   >
-                    <ChevronDown
+                    <ChevronRight
                       className={`w-3.5 h-3.5 transition-transform duration-200 ${
-                        isSystemOpen ? 'transform rotate-180 text-teal-400' : ''
+                        isSystemOpen ? 'transform rotate-90 text-teal-400' : ''
                       }`}
                     />
                   </button>
@@ -1448,9 +1448,9 @@ export const Sidebar = ({ isCollapsed, setIsCollapsed }) => {
                           {showText && <span className="truncate">Settings</span>}
                         </div>
                         {showText && (
-                          <ChevronDown
+                          <ChevronRight
                             className={`w-3.5 h-3.5 text-slate-400 transition-transform duration-200 shrink-0 ${
-                              isSettingsOpen ? 'transform rotate-180 text-teal-400' : ''
+                              isSettingsOpen ? 'transform rotate-90 text-teal-400' : ''
                             }`}
                           />
                         )}

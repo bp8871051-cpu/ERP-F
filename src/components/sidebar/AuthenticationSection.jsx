@@ -150,9 +150,9 @@ export const AuthenticationSection = ({ showText = true }) => {
               {showText && <span className="truncate">Authentication</span>}
             </div>
             {showText && (
-              <ChevronDown
+              <ChevronRight
                 className={`w-3.5 h-3.5 text-slate-400 transition-transform duration-200 shrink-0 ${
-                  isAuthenticationOpen ? 'transform rotate-180 text-teal-400' : ''
+                  isAuthenticationOpen ? 'transform rotate-90 text-teal-400' : ''
                 }`}
               />
             )}
