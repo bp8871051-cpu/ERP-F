@@ -25,6 +25,7 @@ import QualityControlDashboard from '../pages/dashboards/QualityControlDashboard
 import ProjectEngineerDashboard from '../pages/dashboards/ProjectEngineerDashboard';
 import LicensingManagerDashboard from '../pages/dashboards/LicensingManagerDashboard';
 import FieldSalesDashboard from '../pages/dashboards/FieldSalesDashboard';
+import TelecallerDashboard from '../pages/dashboards/TelecallerDashboard';
 import TallySalesDashboard from '../pages/dashboards/TallySalesDashboard';
 
 // Enterprise Support Management Module Pages
@@ -470,6 +471,7 @@ export const AppRoutes = () => {
             ========================================= */}
         <Route path="crm" element={<PermissionRoute permission="crm.view"><CrmDashboard /></PermissionRoute>} />
         <Route path="crm/field-sales" element={<PermissionRoute permission="crm.view"><FieldSalesDashboard /></PermissionRoute>} />
+        <Route path="telecaller/dashboard" element={<PermissionRoute permission="crm.view"><TelecallerDashboard /></PermissionRoute>} />
         <Route path="crm/tally-sales" element={<PermissionRoute permission="crm.view"><TallySalesDashboard /></PermissionRoute>} />
         <Route path="crm/contacts" element={<PermissionRoute permission="crm.view"><ContactList /></PermissionRoute>} />
         <Route path="crm/contacts/:id" element={<PermissionRoute permission="crm.view"><ContactDetails /></PermissionRoute>} />

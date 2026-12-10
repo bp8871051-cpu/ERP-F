@@ -285,6 +285,8 @@ export const Sidebar = ({ isCollapsed, setIsCollapsed }) => {
         return '/app/project-engineer/dashboard';
       case 'Document Manager':
         return '/app/documents';
+      case 'Telecaller':
+        return '/app/telecaller/dashboard';
       default:
         return '/app/dashboard';
     }
@@ -586,7 +588,7 @@ export const Sidebar = ({ isCollapsed, setIsCollapsed }) => {
                 </p>
               )}
               {[
-                { name: 'Dashboard', path: '/app/dashboard', icon: LayoutDashboard },
+                { name: 'Dashboard', path: '/app/telecaller/dashboard', icon: LayoutDashboard },
                 { name: 'Assigned Leads', path: '/app/crm/leads?filter=assigned', icon: UserCheck },
                 { name: 'New Leads', path: '/app/crm/leads?filter=new', icon: UserPlus },
                 { name: 'Reassign Leads', path: '/app/crm/leads?filter=reassign', icon: ArrowRightLeft },
@@ -597,7 +599,7 @@ export const Sidebar = ({ isCollapsed, setIsCollapsed }) => {
                 { name: 'Profile / My Account', path: '/app/system/settings/general', icon: Settings },
               ].map((item) => {
                 const Icon = item.icon;
-                const isActive = location.pathname + location.search === item.path || (item.path === '/app/dashboard' && location.pathname === '/app/dashboard');
+                const isActive = location.pathname + location.search === item.path || (item.path === '/app/telecaller/dashboard' && location.pathname === '/app/telecaller/dashboard');
                 return (
                   <NavLink
                     key={item.name}
