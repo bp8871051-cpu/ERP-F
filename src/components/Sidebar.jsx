@@ -578,6 +578,45 @@ export const Sidebar = ({ isCollapsed, setIsCollapsed }) => {
 
         {/* Navigation Body */}
         <div className="flex-1 overflow-y-auto px-2.5 py-4 space-y-5">
+          {user?.role === 'Telecaller' ? (
+            <div className="space-y-1">
+              {showText && (
+                <p className="px-2.5 text-[11px] font-semibold text-slate-400 tracking-wider uppercase mb-1.5">
+                  Telecaller Menu
+                </p>
+              )}
+              {[
+                { name: 'Dashboard', path: '/app/dashboard', icon: LayoutDashboard },
+                { name: 'Assigned Leads', path: '/app/crm/leads?filter=assigned', icon: UserCheck },
+                { name: 'New Leads', path: '/app/crm/leads?filter=new', icon: UserPlus },
+                { name: 'Reassign Leads', path: '/app/crm/leads?filter=reassign', icon: ArrowRightLeft },
+                { name: 'Followup Leads', path: '/app/crm/leads?filter=followup', icon: Clock },
+                { name: 'Expense', path: '/app/finance/expenses', icon: Receipt },
+                { name: 'Advance Management', path: '/app/finance/advances', icon: IndianRupee },
+                { name: 'Leave Management', path: '/app/hrm/leave', icon: CalendarIcon },
+                { name: 'Profile / My Account', path: '/app/system/settings/general', icon: Settings },
+              ].map((item) => {
+                const Icon = item.icon;
+                const isActive = location.pathname + location.search === item.path || (item.path === '/app/dashboard' && location.pathname === '/app/dashboard');
+                return (
+                  <NavLink
+                    key={item.name}
+                    to={item.path}
+                    title={!showText ? item.name : ''}
+                    className={`flex items-center gap-3 px-2.5 py-2 rounded-lg text-xs font-medium transition-all ${
+                      isActive
+                        ? 'bg-teal-600 text-white font-semibold shadow-xs'
+                        : 'text-slate-300 hover:bg-slate-800 hover:text-white'
+                    } ${!showText ? 'justify-center' : ''}`}
+                  >
+                    <Icon className={`w-4 h-4 shrink-0 ${isActive ? 'text-white' : 'text-slate-400'}`} />
+                    {showText && <span className="truncate">{item.name}</span>}
+                  </NavLink>
+                );
+              })}
+            </div>
+          ) : (
+          <>
           {/* MAIN SECTION */}
           <div>
             {showText && (
@@ -1485,6 +1524,8 @@ export const Sidebar = ({ isCollapsed, setIsCollapsed }) => {
 
           {/* HELP SECTION */}
           <HelpSection showText={showText} />
+          </>
+          )}
         </div>
 
         {/* User Footer Profile */}
