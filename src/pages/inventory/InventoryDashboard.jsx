@@ -296,29 +296,6 @@ export const InventoryDashboard = () => {
     filters_meta = {},
   } = data || {};
 
-  const totalProductsCount = kpi?.total_products?.value || 0;
-
-  if (totalProductsCount === 0 && !loading && !search && warehouse === 'all') {
-    return (
-      <div className="max-w-xl mx-auto my-20 p-10 bg-white border border-slate-200 rounded-2xl shadow-sm text-center space-y-4">
-        <div className="w-16 h-16 mx-auto bg-slate-100 text-slate-600 rounded-2xl flex items-center justify-center">
-          <Package className="w-8 h-8 text-[#0F9D8A]" />
-        </div>
-        <h2 className="text-2xl font-bold text-[#172033]">No Inventory Data</h2>
-        <p className="text-sm text-[#64748B] max-w-md mx-auto">
-          Add your first product to start tracking inventory, stock movements, and warehouse capacity.
-        </p>
-        <button
-          onClick={() => setShowAddProductModal(true)}
-          className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#0F9D8A] hover:bg-[#0c7c6d] text-white font-semibold text-sm transition-all shadow-sm active:scale-98"
-        >
-          <Plus className="w-4 h-4" />
-          <span>+ Add Product</span>
-        </button>
-      </div>
-    );
-  }
-
   // Metadata for filter dropdowns
   const availableWarehouses = filters_meta?.warehouses || warehouse_overview || [];
   const availableCategories = filters_meta?.categories || category_inventory || [];
