@@ -82,19 +82,20 @@ export const LoginPage = () => {
   };
 
   const demoAccounts = [
+    { role: 'Super Admin', email: 'admin@gcpserp.com' },
+    { role: 'Telecaller', email: 'telecaller@gcpserp.com' },
     { role: 'Field Sales', email: 'fieldsales@gcpserp.com' },
-    { role: 'HR Manager', email: 'hr@gcpserp.com' },
-    { role: 'Purchase Manager', email: 'purchase@gcpserp.com' },
+    { role: 'Sales Manager', email: 'sales@gcpserp.com' },
+    { role: 'Project Manager', email: 'projectmgr@gcpserp.com' },
+    { role: 'Project Engineer', email: 'projecteng@gcpserp.com' },
+    { role: 'Quality Engineer', email: 'quality@gcpserp.com' },
     { role: 'Service Engineer', email: 'service@gcpserp.com' },
     { role: 'Store Executive', email: 'store@gcpserp.com' },
     { role: 'Licensing Manager', email: 'licensing@gcpserp.com' },
-    { role: 'Tally Sales', email: 'tallysales@gcpserp.com' },
-    { role: 'Sales Manager', email: 'sales@gcpserp.com' },
-    { role: 'Quantity Surveyor', email: 'qs@gcpserp.com' },
-    { role: 'Counter Engineer', email: 'counter@gcpserp.com' },
-    { role: 'Super Admin', email: 'admin@gcpserp.com' },
-    { role: 'Project Engineer', email: 'projecteng@gcpserp.com' },
-    { role: 'Project Manager', email: 'projectmgr@gcpserp.com' },
+    { role: 'Account Executive', email: 'accounts@gcpserp.com' },
+    { role: 'HR Manager', email: 'hr@gcpserp.com' },
+    { role: 'Document Verifier', email: 'documents@gcpserp.com' },
+    { role: 'Purchase Manager', email: 'purchase@gcpserp.com' },
   ];
 
   return (
