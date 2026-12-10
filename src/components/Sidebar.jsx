@@ -729,8 +729,7 @@ export const Sidebar = ({ isCollapsed, setIsCollapsed }) => {
                 className={`w-full flex items-center justify-between px-2.5 py-2 rounded-lg text-xs font-medium transition-all cursor-pointer text-slate-300 hover:bg-slate-800 hover:text-white ${!showText ? 'justify-center' : ''}`}
               >
                 <div className="flex items-center gap-3 min-w-0">
-                  <Boxes className="w-4 h-4 shrink-0 text-slate-400" />
-                  {showText && <span className="truncate">Inventory</span>}
+                  {showText && <span className="truncate font-semibold tracking-wider uppercase text-[11px] text-slate-400">Inventory</span>}
                 </div>
                 {showText && (
                   <ChevronRight
