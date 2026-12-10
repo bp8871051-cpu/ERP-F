@@ -471,8 +471,6 @@ export const LeadModal = ({ isOpen, onClose, onSuccess, lead = null }) => {
     if (!formData.documents?.bank_passbook) missing.push('Passbook / Cancel Cheque (પાસબુક અથવા કેન્સલ ચેક)');
     if (!formData.documents?.passport_photo) missing.push('Passport Size Photo (પાસપોર્ટ સાઇઝ ફોટો)');
     if (!formData.documents?.electricity_bill) missing.push('Electricity Bill');
-    if (!formData.documents?.pre_installation_photo) missing.push('Pre-installation Photo (ઇન્સ્ટોલેશન પહેલાંનો ફોટો)');
-    if (!formData.documents?.post_installation_photo) missing.push('Post-installation Photo (ઇન્સ્ટોલેશન પછીનો ફોટો)');
     return missing;
   };
 
@@ -868,13 +866,11 @@ export const LeadModal = ({ isOpen, onClose, onSuccess, lead = null }) => {
                   formData.documents?.bank_passbook,
                   formData.documents?.passport_photo,
                   formData.documents?.electricity_bill,
-                  formData.documents?.pre_installation_photo,
-                  formData.documents?.post_installation_photo,
                 ].filter(Boolean).length;
                 return (
                   <span
                     className={`inline-flex items-center gap-1 text-[11px] font-semibold px-2 py-0.5 rounded-full border ${
-                      uploadedCount === 7
+                      uploadedCount === 5
                         ? 'bg-emerald-50 text-emerald-700 border-emerald-200'
                         : 'bg-amber-50 text-amber-700 border-amber-200'
                     }`}
