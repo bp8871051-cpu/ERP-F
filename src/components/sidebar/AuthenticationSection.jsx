@@ -14,6 +14,7 @@ export const AuthenticationSection = ({ showText = true }) => {
   const location = useLocation();
 
   // Authentication main parent state (default expanded as required)
+  const [isPagesOpen, setIsPagesOpen] = useState(false);
   const [isAuthenticationOpen, setIsAuthenticationOpen] = useState(false);
 
   // Independent expand/collapse state for all 5 Authentication pages
@@ -122,12 +123,22 @@ export const AuthenticationSection = ({ showText = true }) => {
     <div>
       {/* PAGES SECTION HEADER */}
       {showText && (
-        <p className="px-2.5 text-[11px] font-semibold text-slate-400 tracking-wider uppercase mb-1.5 mt-3">
-          Pages
-        </p>
+        <button
+          type="button"
+          onClick={() => setIsPagesOpen((prev) => !prev)}
+          className="w-full flex items-center justify-between px-2.5 py-2 rounded-lg text-xs font-medium transition-all cursor-pointer text-slate-300 hover:bg-slate-800/70 hover:text-white mt-3"
+        >
+          <span className="truncate font-semibold tracking-wider uppercase text-[11px] text-slate-400">Pages</span>
+          <ChevronRight
+            className={`w-3.5 h-3.5 text-slate-400 transition-transform duration-200 shrink-0 ${
+              isPagesOpen ? 'transform rotate-90 text-teal-400' : ''
+            }`}
+          />
+        </button>
       )}
 
-      <div className="space-y-0.5">
+      {(!showText || isPagesOpen) && (
+      <div className="space-y-0.5 pl-2">
         {/* 1. AUTHENTICATION MAIN PARENT */}
         <div>
           <button
@@ -324,6 +335,7 @@ export const AuthenticationSection = ({ showText = true }) => {
           </AnimatePresence>
         </div>
       </div>
+      )}
     </div>
   );
 };
