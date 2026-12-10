@@ -14,7 +14,7 @@ export const AuthenticationSection = ({ showText = true }) => {
   const location = useLocation();
 
   // Authentication main parent state (default expanded as required)
-  const [isAuthenticationOpen, setIsAuthenticationOpen] = useState(true);
+  const [isAuthenticationOpen, setIsAuthenticationOpen] = useState(false);
 
   // Independent expand/collapse state for all 5 Authentication pages
   const [authExpanded, setAuthExpanded] = useState({
