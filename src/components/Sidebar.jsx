@@ -103,6 +103,7 @@ export const Sidebar = ({ isCollapsed, setIsCollapsed }) => {
 
   // Accordion state
   const [isDashboardOpen, setIsDashboardOpen] = useState(false);
+  const [isInventoryOpen, setIsInventoryOpen] = useState(false);
   const [isAppsOpen, setIsAppsOpen] = useState(() => {
     const saved = localStorage.getItem('erp_apps_open');
     return saved !== null ? JSON.parse(saved) : false;
@@ -721,15 +722,27 @@ export const Sidebar = ({ isCollapsed, setIsCollapsed }) => {
 
           {/* INVENTORY SECTION */}
           {(!hasPermission || hasPermission('inventory.view')) && (
-            <div>
-              {showText && (
-                <p className="px-2.5 text-[11px] font-semibold text-slate-400 tracking-wider uppercase mb-1.5 flex items-center justify-between">
-                  <span>Inventory</span>
-                </p>
-              )}
+            <div className="space-y-0.5">
+              <button
+                onClick={() => setIsInventoryOpen(!isInventoryOpen)}
+                title={!showText ? 'Inventory' : ''}
+                className={`w-full flex items-center justify-between px-2.5 py-2 rounded-lg text-xs font-medium transition-all cursor-pointer text-slate-300 hover:bg-slate-800 hover:text-white ${!showText ? 'justify-center' : ''}`}
+              >
+                <div className="flex items-center gap-3 min-w-0">
+                  <Boxes className="w-4 h-4 shrink-0 text-slate-400" />
+                  {showText && <span className="truncate">Inventory</span>}
+                </div>
+                {showText && (
+                  <ChevronRight
+                    className={`w-3.5 h-3.5 text-slate-400 transition-transform duration-200 shrink-0 ${
+                      isInventoryOpen ? 'transform rotate-90 text-teal-400' : ''
+                    }`}
+                  />
+                )}
+              </button>
 
-              {/* Inventory Direct Links */}
-              <div className="space-y-0.5">
+              {isInventoryOpen && showText && (
+              <div className="space-y-0.5 pl-3">
                 {inventoryItems.map((item) => {
                   const Icon = item.icon;
                   const isActive = item.end
@@ -814,6 +827,7 @@ export const Sidebar = ({ isCollapsed, setIsCollapsed }) => {
                   )}
                 </AnimatePresence>
               </div>
+              )}
             </div>
           )}
 
