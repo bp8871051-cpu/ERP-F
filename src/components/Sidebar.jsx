@@ -287,6 +287,8 @@ export const Sidebar = ({ isCollapsed, setIsCollapsed }) => {
         return '/app/documents';
       case 'Telecaller':
         return '/app/telecaller/dashboard';
+      case 'Field Sales':
+        return '/app/crm/field-sales';
       default:
         return '/app/dashboard';
     }
