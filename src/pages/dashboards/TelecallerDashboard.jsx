@@ -2,6 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { UserCheck, UserPlus, Clock, ArrowRightLeft, PhoneCall, RefreshCw } from 'lucide-react';
 import api from '../../services/api';
+import DashboardCalendar from '../../components/DashboardCalendar';
 
 const TelecallerDashboard = () => {
   const [stats, setStats] = useState({
@@ -83,6 +84,8 @@ const TelecallerDashboard = () => {
           );
         })}
       </div>
+
+      <DashboardCalendar />
     </div>
   );
 };
