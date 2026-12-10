@@ -102,62 +102,62 @@ export const Sidebar = ({ isCollapsed, setIsCollapsed }) => {
   } = useLayout();
 
   // Accordion state
-  const [isDashboardOpen, setIsDashboardOpen] = useState(true);
+  const [isDashboardOpen, setIsDashboardOpen] = useState(false);
   const [isAppsOpen, setIsAppsOpen] = useState(() => {
     const saved = localStorage.getItem('erp_apps_open');
-    return saved !== null ? JSON.parse(saved) : true;
+    return saved !== null ? JSON.parse(saved) : false;
   });
   const [isStockOpen, setIsStockOpen] = useState(() => {
     const saved = localStorage.getItem('erp_stock_open');
-    return saved !== null ? JSON.parse(saved) : true;
+    return saved !== null ? JSON.parse(saved) : false;
   });
   const [isSalesOpen, setIsSalesOpen] = useState(() => {
     const saved = localStorage.getItem('erp_sales_open');
-    return saved !== null ? JSON.parse(saved) : true;
+    return saved !== null ? JSON.parse(saved) : false;
   });
   const [isPurchaseOpen, setIsPurchaseOpen] = useState(() => {
     const saved = localStorage.getItem('erp_purchase_open');
-    return saved !== null ? JSON.parse(saved) : true;
+    return saved !== null ? JSON.parse(saved) : false;
   });
   const [isFinanceOpen, setIsFinanceOpen] = useState(() => {
     const saved = localStorage.getItem('erp_finance_open');
-    return saved !== null ? JSON.parse(saved) : true;
+    return saved !== null ? JSON.parse(saved) : false;
   });
   const [isHrmOpen, setIsHrmOpen] = useState(() => {
     const saved = localStorage.getItem('erp_hrm_open');
-    return saved !== null ? JSON.parse(saved) : true;
+    return saved !== null ? JSON.parse(saved) : false;
   });
   const [isCrmOpen, setIsCrmOpen] = useState(() => {
     const saved = localStorage.getItem('erp_crm_open');
-    return saved !== null ? JSON.parse(saved) : true;
+    return saved !== null ? JSON.parse(saved) : false;
   });
   const [isPosOpen, setIsPosOpen] = useState(() => {
     const saved = localStorage.getItem('erp_pos_open');
-    return saved !== null ? JSON.parse(saved) : true;
+    return saved !== null ? JSON.parse(saved) : false;
   });
   const [isAssetsOpen, setIsAssetsOpen] = useState(() => {
     const saved = localStorage.getItem('erp_assets_open');
-    return saved !== null ? JSON.parse(saved) : true;
+    return saved !== null ? JSON.parse(saved) : false;
   });
   const [isDocumentsOpen, setIsDocumentsOpen] = useState(() => {
     const saved = localStorage.getItem('erp_documents_open');
-    return saved !== null ? JSON.parse(saved) : true;
+    return saved !== null ? JSON.parse(saved) : false;
   });
   const [isSupportOpen, setIsSupportOpen] = useState(() => {
     const saved = localStorage.getItem('erp_support_open');
-    return saved !== null ? JSON.parse(saved) : true;
+    return saved !== null ? JSON.parse(saved) : false;
   });
   const [isMembershipOpen, setIsMembershipOpen] = useState(() => {
     const saved = localStorage.getItem('erp_membership_open');
-    return saved !== null ? JSON.parse(saved) : true;
+    return saved !== null ? JSON.parse(saved) : false;
   });
   const [isSystemOpen, setIsSystemOpen] = useState(() => {
     const saved = localStorage.getItem('erp_system_open');
-    return saved !== null ? JSON.parse(saved) : true;
+    return saved !== null ? JSON.parse(saved) : false;
   });
   const [isSettingsOpen, setIsSettingsOpen] = useState(() => {
     const saved = localStorage.getItem('erp_settings_open');
-    return saved !== null ? JSON.parse(saved) : true;
+    return saved !== null ? JSON.parse(saved) : false;
   });
 
   const toggleSupportOpen = () => {
@@ -302,7 +302,7 @@ export const Sidebar = ({ isCollapsed, setIsCollapsed }) => {
     { name: 'POS Dashboard', path: '/app/pos', icon: Store, perm: 'pos.view' },
     { name: 'Finance Dashboard', path: '/app/finance', icon: IndianRupee, perm: 'finance.view' },
     { name: 'Sales Dashboard', path: '/app/sales', icon: TrendingUp, perm: 'sales.view' },
-    { name: 'Procurement Dashboard', path: '/app/procurement', icon: Truck, perm: 'procurement.view' },
+    { name: 'Procurement Dashboard', path: '/app/purchase', icon: Truck, perm: 'procurement.view' },
     { name: 'Project Dashboard', path: '/app/projects', icon: FolderKanban, perm: 'projects.view' },
     { name: 'Support Dashboard', path: '/app/support', icon: LifeBuoy, perm: 'support.view' },
   ];
