@@ -795,7 +795,7 @@ export const LeadModal = ({ isOpen, onClose, onSuccess, lead = null }) => {
           <div className="space-y-3 pt-1">
             <h4 className="text-xs font-bold text-slate-800 flex items-center gap-1.5 uppercase tracking-wide border-b border-slate-100 pb-1.5">
               <Globe className="w-3.5 h-3.5 text-teal-600" />
-              <span>3. Lead Source (ક્યાંથી લીડ આવે છે)</span>
+              <span>3. Lead Source</span>
             </h4>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
