@@ -13,6 +13,7 @@ export const HelpSection = ({ showText = true }) => {
   const location = useLocation();
 
   // Discrete independent state for all nested levels
+  const [isHelpOpen, setIsHelpOpen] = useState(false);
   const [nestedExpanded, setNestedExpanded] = useState({
     multiLevel: false,
     multiLevel2: false,
@@ -69,12 +70,22 @@ export const HelpSection = ({ showText = true }) => {
     <div>
       {/* SECTION HEADER */}
       {showText && (
-        <p className="px-2.5 text-[11px] font-semibold text-slate-400 tracking-wider uppercase mb-1.5 mt-3">
-          HELP
-        </p>
+        <button
+          type="button"
+          onClick={() => setIsHelpOpen((prev) => !prev)}
+          className="w-full flex items-center justify-between px-2.5 py-2 rounded-lg text-xs font-medium transition-all cursor-pointer text-slate-300 hover:bg-slate-800/70 hover:text-white mt-3"
+        >
+          <span className="truncate font-semibold tracking-wider uppercase text-[11px] text-slate-400">HELP</span>
+          <ChevronRight
+            className={`w-3.5 h-3.5 text-slate-400 transition-transform duration-200 shrink-0 ${
+              isHelpOpen ? 'transform rotate-90 text-teal-400' : ''
+            }`}
+          />
+        </button>
       )}
 
-      <div className="space-y-0.5">
+      {(!showText || isHelpOpen) && (
+      <div className="space-y-0.5 pl-2">
         {/* ========================================================
             1. DOCUMENTATION (Level 1 - Direct Page)
             ======================================================== */}
@@ -358,6 +369,7 @@ export const HelpSection = ({ showText = true }) => {
           </AnimatePresence>
         </div>
       </div>
+      )}
     </div>
   );
 };

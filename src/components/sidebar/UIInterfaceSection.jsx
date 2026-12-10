@@ -16,6 +16,7 @@ export const UIInterfaceSection = ({ showText = true }) => {
   const location = useLocation();
 
   // Independent expand/collapse state for all 6 UI sections
+  const [isUiOpen, setIsUiOpen] = useState(false);
   const [uiExpanded, setUiExpanded] = useState({
     baseUI: false,
     advancedUI: false,
@@ -146,12 +147,22 @@ export const UIInterfaceSection = ({ showText = true }) => {
     <div>
       {/* SECTION HEADER */}
       {showText && (
-        <p className="px-2.5 text-[11px] font-semibold text-slate-400 tracking-wider uppercase mb-1.5 mt-3">
-          UI Interface
-        </p>
+        <button
+          type="button"
+          onClick={() => setIsUiOpen((prev) => !prev)}
+          className="w-full flex items-center justify-between px-2.5 py-2 rounded-lg text-xs font-medium transition-all cursor-pointer text-slate-300 hover:bg-slate-800/70 hover:text-white mt-3"
+        >
+          <span className="truncate font-semibold tracking-wider uppercase text-[11px] text-slate-400">UI Interface</span>
+          <ChevronRight
+            className={`w-3.5 h-3.5 text-slate-400 transition-transform duration-200 shrink-0 ${
+              isUiOpen ? 'transform rotate-90 text-teal-400' : ''
+            }`}
+          />
+        </button>
       )}
 
-      <div className="space-y-0.5">
+      {(!showText || isUiOpen) && (
+      <div className="space-y-0.5 pl-2">
         {sections.map((section) => {
           const Icon = section.icon;
           const isSectionActive = location.pathname.startsWith(section.routePrefix);
@@ -229,6 +240,7 @@ export const UIInterfaceSection = ({ showText = true }) => {
           );
         })}
       </div>
+      )}
     </div>
   );
 };
