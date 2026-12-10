@@ -266,8 +266,8 @@ export const LeadModal = ({ isOpen, onClose, onSuccess, lead = null }) => {
     const missingDocs = validateRequiredDocuments();
     if (missingDocs.length > 0) {
       alert(
-        'તમામ ૭ દસ્તાવેજો અપલોડ કરવા ફરજિયાત છે (All 7 documents are required before submitting to Admin):\n\n' +
-        'કૃપા કરીને નીચેના બાકી દસ્તાવેજો અપલોડ કરો:\n• ' +
+        'All required documents must be uploaded before submitting:\n\n' +
+        'Please upload the following missing documents:\n• ' +
         missingDocs.join('\n• ')
       );
       return;
@@ -470,7 +470,7 @@ export const LeadModal = ({ isOpen, onClose, onSuccess, lead = null }) => {
     if (!formData.documents?.aadhar_card) missing.push('Aadhaar Card (આધાર કાર્ડ)');
     if (!formData.documents?.bank_passbook) missing.push('Passbook / Cancel Cheque (પાસબુક અથવા કેન્સલ ચેક)');
     if (!formData.documents?.passport_photo) missing.push('Passport Size Photo (પાસપોર્ટ સાઇઝ ફોટો)');
-    if (!formData.documents?.electricity_bill) missing.push('Electricity Bill (લાઇટ બિલ / વીજળી બિલ)');
+    if (!formData.documents?.electricity_bill) missing.push('Electricity Bill');
     if (!formData.documents?.pre_installation_photo) missing.push('Pre-installation Photo (ઇન્સ્ટોલેશન પહેલાંનો ફોટો)');
     if (!formData.documents?.post_installation_photo) missing.push('Post-installation Photo (ઇન્સ્ટોલેશન પછીનો ફોટો)');
     return missing;
@@ -493,8 +493,8 @@ export const LeadModal = ({ isOpen, onClose, onSuccess, lead = null }) => {
     const missingDocs = validateRequiredDocuments();
     if (missingDocs.length > 0) {
       alert(
-        'તમામ ૬ દસ્તાવેજો અપલોડ કરવા ફરજિયાત છે (All 6 documents are required):\n\n' +
-        'કૃપા કરીને નીચેના બાકી દસ્તાવેજો અપલોડ કરો:\n• ' +
+        'All required documents must be uploaded:\n\n' +
+        'Please upload the following missing documents:\n• ' +
         missingDocs.join('\n• ')
       );
       return;
@@ -859,7 +859,7 @@ export const LeadModal = ({ isOpen, onClose, onSuccess, lead = null }) => {
             <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-1.5">
               <h4 className="text-xs font-bold text-slate-800 flex items-center gap-1.5 uppercase tracking-wide">
                 <FileText className="w-3.5 h-3.5 text-teal-600" />
-                <span>4. KYC Documents & Site Photos (તમામ ૭ દસ્તાવેજો ફરજિયાત છે)</span>
+                <span>4. KYC Documents</span>
               </h4>
               {(() => {
                 const uploadedCount = [
@@ -1136,7 +1136,7 @@ export const LeadModal = ({ isOpen, onClose, onSuccess, lead = null }) => {
                 <div className="flex items-center justify-between mb-2">
                   <span className="font-semibold text-slate-800 flex items-center gap-1.5 text-xs">
                     <Zap className="w-4 h-4 text-amber-600" />
-                    Electricity Bill (લાઇટ બિલ) <span className="text-rose-500 font-bold">*</span>
+                    Electricity Bill <span className="text-rose-500 font-bold">*</span>
                   </span>
                   {formData.documents?.electricity_bill ? (
                     <span className="inline-flex items-center gap-1 text-[10px] text-emerald-600 font-bold bg-emerald-50 px-1.5 py-0.5 rounded border border-emerald-200">
@@ -1191,134 +1191,14 @@ export const LeadModal = ({ isOpen, onClose, onSuccess, lead = null }) => {
                 )}
               </div>
 
-              {/* Slot 6: Pre-installation Photos */}
-              <div className="p-3 bg-slate-50/70 border border-slate-200 rounded-xl flex flex-col justify-between">
-                <div className="flex items-center justify-between mb-2">
-                  <span className="font-semibold text-slate-800 flex items-center gap-1.5 text-xs">
-                    <ImageIcon className="w-4 h-4 text-teal-600" />
-                    Pre-installation Photo <span className="text-rose-500 font-bold">*</span>
-                  </span>
-                  {formData.documents?.pre_installation_photo ? (
-                    <span className="inline-flex items-center gap-1 text-[10px] text-emerald-600 font-bold bg-emerald-50 px-1.5 py-0.5 rounded border border-emerald-200">
-                      <CheckCircle2 className="w-3 h-3" /> Uploaded
-                    </span>
-                  ) : (
-                    <span className="text-[10px] text-rose-500 font-medium bg-rose-50 px-1.5 py-0.5 rounded border border-rose-200">
-                      * Required
-                    </span>
-                  )}
-                </div>
 
-                {formData.documents?.pre_installation_photo ? (
-                  <div className="flex items-center justify-between p-2 bg-white rounded-lg border border-slate-200 text-[11px]">
-                    <div className="flex items-center gap-2 truncate">
-                      {formData.documents.pre_installation_photo.data?.startsWith('data:image') ? (
-                        <img
-                          src={formData.documents.pre_installation_photo.data}
-                          alt="Pre-installation preview"
-                          className="w-7 h-7 rounded object-cover border border-slate-200 shrink-0"
-                        />
-                      ) : (
-                        <ImageIcon className="w-4 h-4 text-teal-600 shrink-0" />
-                      )}
-                      <span className="font-medium text-slate-700 truncate">
-                        {formData.documents.pre_installation_photo.name}
-                      </span>
-                      <span className="text-[10px] text-slate-400 shrink-0">
-                        ({formData.documents.pre_installation_photo.size})
-                      </span>
-                    </div>
-                    <button
-                      type="button"
-                      onClick={() => handleRemoveDoc('pre_installation_photo')}
-                      className="p-1 text-rose-500 hover:text-rose-700 hover:bg-rose-50 rounded cursor-pointer"
-                      title="Remove document"
-                    >
-                      <Trash2 className="w-3.5 h-3.5" />
-                    </button>
-                  </div>
-                ) : (
-                  <label className="flex items-center justify-center gap-2 p-3 bg-white border border-dashed border-slate-300 rounded-lg cursor-pointer hover:border-teal-500 hover:bg-teal-50/20 transition-all text-[11px] text-slate-600">
-                    <Upload className="w-3.5 h-3.5 text-slate-400" />
-                    <span>Upload Pre-installation (JPG / PNG)</span>
-                    <input
-                      type="file"
-                      accept=".jpg,.jpeg,.png,.pdf"
-                      className="hidden"
-                      onChange={(e) => handleFileUpload('pre_installation_photo', e.target.files[0])}
-                    />
-                  </label>
-                )}
-              </div>
-
-              {/* Slot 7: Post-installation Photos */}
-              <div className="p-3 bg-slate-50/70 border border-slate-200 rounded-xl flex flex-col justify-between">
-                <div className="flex items-center justify-between mb-2">
-                  <span className="font-semibold text-slate-800 flex items-center gap-1.5 text-xs">
-                    <ImageIcon className="w-4 h-4 text-teal-600" />
-                    Post-installation Photo <span className="text-rose-500 font-bold">*</span>
-                  </span>
-                  {formData.documents?.post_installation_photo ? (
-                    <span className="inline-flex items-center gap-1 text-[10px] text-emerald-600 font-bold bg-emerald-50 px-1.5 py-0.5 rounded border border-emerald-200">
-                      <CheckCircle2 className="w-3 h-3" /> Uploaded
-                    </span>
-                  ) : (
-                    <span className="text-[10px] text-rose-500 font-medium bg-rose-50 px-1.5 py-0.5 rounded border border-rose-200">
-                      * Required
-                    </span>
-                  )}
-                </div>
-
-                {formData.documents?.post_installation_photo ? (
-                  <div className="flex items-center justify-between p-2 bg-white rounded-lg border border-slate-200 text-[11px]">
-                    <div className="flex items-center gap-2 truncate">
-                      {formData.documents.post_installation_photo.data?.startsWith('data:image') ? (
-                        <img
-                          src={formData.documents.post_installation_photo.data}
-                          alt="Post-installation preview"
-                          className="w-7 h-7 rounded object-cover border border-slate-200 shrink-0"
-                        />
-                      ) : (
-                        <ImageIcon className="w-4 h-4 text-teal-600 shrink-0" />
-                      )}
-                      <span className="font-medium text-slate-700 truncate">
-                        {formData.documents.post_installation_photo.name}
-                      </span>
-                      <span className="text-[10px] text-slate-400 shrink-0">
-                        ({formData.documents.post_installation_photo.size})
-                      </span>
-                    </div>
-                    <button
-                      type="button"
-                      onClick={() => handleRemoveDoc('post_installation_photo')}
-                      className="p-1 text-rose-500 hover:text-rose-700 hover:bg-rose-50 rounded cursor-pointer"
-                      title="Remove document"
-                    >
-                      <Trash2 className="w-3.5 h-3.5" />
-                    </button>
-                  </div>
-                ) : (
-                  <label className="flex items-center justify-center gap-2 p-3 bg-white border border-dashed border-slate-300 rounded-lg cursor-pointer hover:border-teal-500 hover:bg-teal-50/20 transition-all text-[11px] text-slate-600">
-                    <Upload className="w-3.5 h-3.5 text-slate-400" />
-                    <span>Upload Post-installation (JPG / PNG)</span>
-                    <input
-                      type="file"
-                      accept=".jpg,.jpeg,.png,.pdf"
-                      className="hidden"
-                      onChange={(e) => handleFileUpload('post_installation_photo', e.target.files[0])}
-                    />
-                  </label>
-                )}
-              </div>
-            </div>
-
-            {/* Other Documents (અન્ય દસ્તાવેજો) Dynamic Section */}
+            {/* Other Documents Dynamic Section */}
             <div className="p-3 bg-slate-50 border border-slate-200 rounded-xl space-y-2 mt-2">
               <div className="flex items-center justify-between">
                 <div>
                   <h5 className="text-xs font-bold text-slate-800 flex items-center gap-1.5">
                     <FilePlus className="w-4 h-4 text-teal-600" />
-                    <span>Other Documents / Attachments (અન્ય દસ્તાવેજો)</span>
+                    <span>Other Documents / Attachments</span>
                   </h5>
                   <p className="text-[10px] text-slate-500">
                     Add any additional documents like GST Certificate, Electricity Bill, Quotation, Site Survey, etc.
