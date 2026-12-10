@@ -1286,21 +1286,11 @@ export const Sidebar = ({ isCollapsed, setIsCollapsed }) => {
           {(!hasPermission || hasPermission('support.view')) && (
             <div>
               {showText ? (
-                <div className="flex items-center justify-between px-2.5 mb-1.5 mt-3">
-                  <span className="text-[11px] font-semibold text-slate-400 tracking-wider uppercase">
-                    Support
-                  </span>
-                  <button
-                    onClick={toggleSupportOpen}
-                    className="text-slate-400 hover:text-white p-0.5 rounded cursor-pointer"
-                  >
-                    <ChevronRight
+                <button type="button" onClick={toggleSupportOpen} className="w-full flex items-center justify-between px-2.5 py-1.5 mb-1 mt-3 rounded-lg hover:bg-slate-800/70 transition-colors cursor-pointer text-slate-400 hover:text-white"><span className="text-[11px] font-semibold tracking-wider uppercase">Support</span><ChevronRight
                       className={`w-3.5 h-3.5 transition-transform duration-200 ${
                         isSupportOpen ? 'transform rotate-90 text-teal-400' : ''
                       }`}
-                    />
-                  </button>
-                </div>
+                    /></button>
               ) : null}
 
               <AnimatePresence initial={false}>
@@ -1342,21 +1332,11 @@ export const Sidebar = ({ isCollapsed, setIsCollapsed }) => {
           {(!hasPermission || hasPermission('membership.view')) && (
             <div>
               {showText ? (
-                <div className="flex items-center justify-between px-2.5 mb-1.5 mt-3">
-                  <span className="text-[11px] font-semibold text-slate-400 tracking-wider uppercase">
-                    Membership
-                  </span>
-                  <button
-                    onClick={toggleMembershipOpen}
-                    className="text-slate-400 hover:text-white p-0.5 rounded cursor-pointer"
-                  >
-                    <ChevronRight
+                <button type="button" onClick={toggleMembershipOpen} className="w-full flex items-center justify-between px-2.5 py-1.5 mb-1 mt-3 rounded-lg hover:bg-slate-800/70 transition-colors cursor-pointer text-slate-400 hover:text-white"><span className="text-[11px] font-semibold tracking-wider uppercase">Membership</span><ChevronRight
                       className={`w-3.5 h-3.5 transition-transform duration-200 ${
                         isMembershipOpen ? 'transform rotate-90 text-teal-400' : ''
                       }`}
-                    />
-                  </button>
-                </div>
+                    /></button>
               ) : null}
 
               <AnimatePresence initial={false}>
@@ -1398,21 +1378,11 @@ export const Sidebar = ({ isCollapsed, setIsCollapsed }) => {
           {(!hasPermission || hasPermission('users.view')) && (
             <div>
               {showText ? (
-                <div className="flex items-center justify-between px-2.5 mb-1.5 mt-3">
-                  <span className="text-[11px] font-semibold text-slate-400 tracking-wider uppercase">
-                    System
-                  </span>
-                  <button
-                    onClick={toggleSystemOpen}
-                    className="text-slate-400 hover:text-white p-0.5 rounded cursor-pointer"
-                  >
-                    <ChevronRight
+                <button type="button" onClick={toggleSystemOpen} className="w-full flex items-center justify-between px-2.5 py-1.5 mb-1 mt-3 rounded-lg hover:bg-slate-800/70 transition-colors cursor-pointer text-slate-400 hover:text-white"><span className="text-[11px] font-semibold tracking-wider uppercase">System</span><ChevronRight
                       className={`w-3.5 h-3.5 transition-transform duration-200 ${
                         isSystemOpen ? 'transform rotate-90 text-teal-400' : ''
                       }`}
-                    />
-                  </button>
-                </div>
+                    /></button>
               ) : null}
 
               <AnimatePresence initial={false}>
