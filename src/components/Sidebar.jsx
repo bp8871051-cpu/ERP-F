@@ -918,7 +918,22 @@ export const Sidebar = ({ isCollapsed, setIsCollapsed }) => {
           )}
 
           {/* CRM SECTION */}
-          {(!hasPermission || hasPermission('crm.view')) && (
+          {user?.role === 'Quality Engineer' ? (
+            <div>
+              <NavLink
+                to="/app/crm/leads?filter=new"
+                title={!showText ? 'New Leads' : ''}
+                className={`flex items-center gap-3 px-2.5 py-2 rounded-lg text-xs font-medium transition-all ${
+                  location.pathname === '/app/crm/leads'
+                    ? 'bg-teal-600 text-white font-semibold shadow-xs'
+                    : 'text-slate-300 hover:bg-slate-800 hover:text-white'
+                } ${!showText ? 'justify-center' : ''}`}
+              >
+                <UserPlus className={`w-4 h-4 shrink-0 ${location.pathname === '/app/crm/leads' ? 'text-white' : 'text-slate-400'}`} />
+                {showText && <span className="truncate">New Leads</span>}
+              </NavLink>
+            </div>
+          ) : (!hasPermission || hasPermission('crm.view')) && (
             <div>
               {showText ? (
                 <button type="button" onClick={toggleCrmOpen} className="w-full flex items-center justify-between px-2.5 py-1.5 mb-1 mt-3 rounded-lg hover:bg-slate-800/70 transition-colors cursor-pointer text-slate-400 hover:text-white"><span className="text-[11px] font-semibold tracking-wider uppercase">CRM</span><ChevronRight
