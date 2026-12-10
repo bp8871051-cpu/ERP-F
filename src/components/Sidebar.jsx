@@ -873,21 +873,11 @@ export const Sidebar = ({ isCollapsed, setIsCollapsed }) => {
           {(!hasPermission || hasPermission('sales.view')) && (
             <div>
               {showText ? (
-                <div className="flex items-center justify-between px-2.5 mb-1.5">
-                  <span className="text-[11px] font-semibold text-slate-400 tracking-wider uppercase">
-                    Sales
-                  </span>
-                  <button
-                    onClick={toggleSalesOpen}
-                    className="text-slate-400 hover:text-white p-0.5 rounded cursor-pointer"
-                  >
-                    <ChevronRight
+                <button type="button" onClick={toggleSalesOpen} className="w-full flex items-center justify-between px-2.5 py-1.5 mb-1 mt-3 rounded-lg hover:bg-slate-800/70 transition-colors cursor-pointer text-slate-400 hover:text-white"><span className="text-[11px] font-semibold tracking-wider uppercase">Sales</span><ChevronRight
                       className={`w-3.5 h-3.5 transition-transform duration-200 ${
                         isSalesOpen ? 'transform rotate-90 text-teal-400' : ''
                       }`}
-                    />
-                  </button>
-                </div>
+                    /></button>
               ) : null}
 
               <AnimatePresence initial={false}>
@@ -929,21 +919,11 @@ export const Sidebar = ({ isCollapsed, setIsCollapsed }) => {
           {(!hasPermission || hasPermission('crm.view')) && (
             <div>
               {showText ? (
-                <div className="flex items-center justify-between px-2.5 mb-1.5">
-                  <span className="text-[11px] font-semibold text-slate-400 tracking-wider uppercase">
-                    CRM
-                  </span>
-                  <button
-                    onClick={toggleCrmOpen}
-                    className="text-slate-400 hover:text-white p-0.5 rounded cursor-pointer"
-                  >
-                    <ChevronRight
+                <button type="button" onClick={toggleCrmOpen} className="w-full flex items-center justify-between px-2.5 py-1.5 mb-1 mt-3 rounded-lg hover:bg-slate-800/70 transition-colors cursor-pointer text-slate-400 hover:text-white"><span className="text-[11px] font-semibold tracking-wider uppercase">CRM</span><ChevronRight
                       className={`w-3.5 h-3.5 transition-transform duration-200 ${
                         isCrmOpen ? 'transform rotate-90 text-teal-400' : ''
                       }`}
-                    />
-                  </button>
-                </div>
+                    /></button>
               ) : null}
 
               <AnimatePresence initial={false}>
@@ -985,21 +965,11 @@ export const Sidebar = ({ isCollapsed, setIsCollapsed }) => {
           {(!hasPermission || hasPermission('procurement.view')) && (
             <div>
               {showText ? (
-                <div className="flex items-center justify-between px-2.5 mb-1.5">
-                  <span className="text-[11px] font-semibold text-slate-400 tracking-wider uppercase">
-                    Purchase
-                  </span>
-                  <button
-                    onClick={togglePurchaseOpen}
-                    className="text-slate-400 hover:text-white p-0.5 rounded cursor-pointer"
-                  >
-                    <ChevronRight
+                <button type="button" onClick={togglePurchaseOpen} className="w-full flex items-center justify-between px-2.5 py-1.5 mb-1 mt-3 rounded-lg hover:bg-slate-800/70 transition-colors cursor-pointer text-slate-400 hover:text-white"><span className="text-[11px] font-semibold tracking-wider uppercase">Purchase</span><ChevronRight
                       className={`w-3.5 h-3.5 transition-transform duration-200 ${
                         isPurchaseOpen ? 'transform rotate-90 text-teal-400' : ''
                       }`}
-                    />
-                  </button>
-                </div>
+                    /></button>
               ) : null}
 
               <AnimatePresence initial={false}>
@@ -1041,21 +1011,11 @@ export const Sidebar = ({ isCollapsed, setIsCollapsed }) => {
           {(!hasPermission || hasPermission('finance.view')) && (
             <div>
               {showText ? (
-                <div className="flex items-center justify-between px-2.5 mb-1.5">
-                  <span className="text-[11px] font-semibold text-slate-400 tracking-wider uppercase">
-                    Finance
-                  </span>
-                  <button
-                    onClick={toggleFinanceOpen}
-                    className="text-slate-400 hover:text-white p-0.5 rounded cursor-pointer"
-                  >
-                    <ChevronRight
+                <button type="button" onClick={toggleFinanceOpen} className="w-full flex items-center justify-between px-2.5 py-1.5 mb-1 mt-3 rounded-lg hover:bg-slate-800/70 transition-colors cursor-pointer text-slate-400 hover:text-white"><span className="text-[11px] font-semibold tracking-wider uppercase">Finance</span><ChevronRight
                       className={`w-3.5 h-3.5 transition-transform duration-200 ${
                         isFinanceOpen ? 'transform rotate-90 text-teal-400' : ''
                       }`}
-                    />
-                  </button>
-                </div>
+                    /></button>
               ) : null}
 
               <AnimatePresence initial={false}>
@@ -1099,21 +1059,11 @@ export const Sidebar = ({ isCollapsed, setIsCollapsed }) => {
           {(!hasPermission || hasPermission('hrm.view')) && (
             <div>
               {showText ? (
-                <div className="flex items-center justify-between px-2.5 mb-1.5">
-                  <span className="text-[11px] font-semibold text-slate-400 tracking-wider uppercase">
-                    HRM
-                  </span>
-                  <button
-                    onClick={toggleHrmOpen}
-                    className="text-slate-400 hover:text-white p-0.5 rounded cursor-pointer"
-                  >
-                    <ChevronRight
+                <button type="button" onClick={toggleHrmOpen} className="w-full flex items-center justify-between px-2.5 py-1.5 mb-1 mt-3 rounded-lg hover:bg-slate-800/70 transition-colors cursor-pointer text-slate-400 hover:text-white"><span className="text-[11px] font-semibold tracking-wider uppercase">HRM</span><ChevronRight
                       className={`w-3.5 h-3.5 transition-transform duration-200 ${
                         isHrmOpen ? 'transform rotate-90 text-teal-400' : ''
                       }`}
-                    />
-                  </button>
-                </div>
+                    /></button>
               ) : null}
 
               <AnimatePresence initial={false}>
@@ -1157,21 +1107,11 @@ export const Sidebar = ({ isCollapsed, setIsCollapsed }) => {
           {(!hasPermission || hasPermission('pos.view')) && (
             <div>
               {showText ? (
-                <div className="flex items-center justify-between px-2.5 mb-1.5">
-                  <span className="text-[11px] font-semibold text-slate-400 tracking-wider uppercase">
-                    POS
-                  </span>
-                  <button
-                    onClick={togglePosOpen}
-                    className="text-slate-400 hover:text-white p-0.5 rounded cursor-pointer"
-                  >
-                    <ChevronRight
+                <button type="button" onClick={togglePosOpen} className="w-full flex items-center justify-between px-2.5 py-1.5 mb-1 mt-3 rounded-lg hover:bg-slate-800/70 transition-colors cursor-pointer text-slate-400 hover:text-white"><span className="text-[11px] font-semibold tracking-wider uppercase">POS</span><ChevronRight
                       className={`w-3.5 h-3.5 transition-transform duration-200 ${
                         isPosOpen ? 'transform rotate-90 text-teal-400' : ''
                       }`}
-                    />
-                  </button>
-                </div>
+                    /></button>
               ) : null}
 
               <AnimatePresence initial={false}>
@@ -1213,21 +1153,11 @@ export const Sidebar = ({ isCollapsed, setIsCollapsed }) => {
           {(!hasPermission || hasPermission('assets.view')) && (
             <div>
               {showText ? (
-                <div className="flex items-center justify-between px-2.5 mb-1.5">
-                  <span className="text-[11px] font-semibold text-slate-400 tracking-wider uppercase">
-                    Assets
-                  </span>
-                  <button
-                    onClick={toggleAssetsOpen}
-                    className="text-slate-400 hover:text-white p-0.5 rounded cursor-pointer"
-                  >
-                    <ChevronRight
+                <button type="button" onClick={toggleAssetsOpen} className="w-full flex items-center justify-between px-2.5 py-1.5 mb-1 mt-3 rounded-lg hover:bg-slate-800/70 transition-colors cursor-pointer text-slate-400 hover:text-white"><span className="text-[11px] font-semibold tracking-wider uppercase">Assets</span><ChevronRight
                       className={`w-3.5 h-3.5 transition-transform duration-200 ${
                         isAssetsOpen ? 'transform rotate-90 text-teal-400' : ''
                       }`}
-                    />
-                  </button>
-                </div>
+                    /></button>
               ) : null}
 
               <AnimatePresence initial={false}>
@@ -1269,21 +1199,11 @@ export const Sidebar = ({ isCollapsed, setIsCollapsed }) => {
           {(!hasPermission || hasPermission('documents.view')) && (
             <div>
               {showText ? (
-                <div className="flex items-center justify-between px-2.5 mb-1.5">
-                  <span className="text-[11px] font-semibold text-slate-400 tracking-wider uppercase">
-                    Documents
-                  </span>
-                  <button
-                    onClick={toggleDocumentsOpen}
-                    className="text-slate-400 hover:text-white p-0.5 rounded cursor-pointer"
-                  >
-                    <ChevronRight
+                <button type="button" onClick={toggleDocumentsOpen} className="w-full flex items-center justify-between px-2.5 py-1.5 mb-1 mt-3 rounded-lg hover:bg-slate-800/70 transition-colors cursor-pointer text-slate-400 hover:text-white"><span className="text-[11px] font-semibold tracking-wider uppercase">Documents</span><ChevronRight
                       className={`w-3.5 h-3.5 transition-transform duration-200 ${
                         isDocumentsOpen ? 'transform rotate-90 text-teal-400' : ''
                       }`}
-                    />
-                  </button>
-                </div>
+                    /></button>
               ) : null}
 
               <AnimatePresence initial={false}>
