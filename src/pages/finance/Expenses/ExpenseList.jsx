@@ -134,7 +134,7 @@ export const ExpenseList = () => {
   };
 
   // Filtered by client-side search term
-  const filteredExpenses = expenses.filter((item) => {
+  const filteredExpenses = (Array.isArray(expenses) ? expenses : []).filter((item) => {
     const q = searchTerm.toLowerCase();
     const expNum = item.expense_number?.toLowerCase() || '';
     const desc = item.description?.toLowerCase() || '';
