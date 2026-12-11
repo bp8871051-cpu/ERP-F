@@ -305,7 +305,7 @@ export const Sidebar = ({ isCollapsed, setIsCollapsed }) => {
     { name: 'Inventory Dashboard', path: '/app/inventory', icon: Boxes, perm: 'inventory.view' },
     { name: 'CRM Dashboard', path: '/app/crm', icon: Briefcase, perm: 'crm.view' },
     { name: 'POS Dashboard', path: '/app/pos', icon: Store, perm: 'pos.view' },
-    { name: 'Finance Dashboard', path: '/app/finance', icon: IndianRupee, perm: 'finance.view' },
+    { name: 'Account Dashboard', path: '/app/finance', icon: IndianRupee, perm: 'finance.view' },
     { name: 'Sales Dashboard', path: '/app/sales', icon: TrendingUp, perm: 'sales.view' },
     { name: 'Procurement Dashboard', path: '/app/purchase', icon: Truck, perm: 'procurement.view' },
     { name: 'Project Dashboard', path: '/app/projects', icon: FolderKanban, perm: 'projects.view' },
@@ -373,7 +373,7 @@ export const Sidebar = ({ isCollapsed, setIsCollapsed }) => {
   ];
 
   const financeItems = [
-    { name: 'Finance Dashboard', path: '/app/finance', icon: IndianRupee, end: true },
+    { name: 'Account Dashboard', path: '/app/finance', icon: IndianRupee, end: true },
     { name: 'Expenses', path: '/app/finance/expenses', icon: Receipt },
     { name: 'Site Expenses', path: '/app/finance/site-expenses', icon: MapPin },
     { name: 'Advance Management', path: '/app/finance/advances', icon: IndianRupee },
@@ -1030,7 +1030,7 @@ export const Sidebar = ({ isCollapsed, setIsCollapsed }) => {
           {(!hasPermission || hasPermission('finance.view')) && (
             <div>
               {showText ? (
-                <button type="button" onClick={toggleFinanceOpen} className="w-full flex items-center justify-between px-2.5 py-1.5 mb-1 mt-3 rounded-lg hover:bg-slate-800/70 transition-colors cursor-pointer text-slate-400 hover:text-white"><span className="text-[11px] font-semibold tracking-wider uppercase">Finance</span><ChevronRight
+                <button type="button" onClick={toggleFinanceOpen} className="w-full flex items-center justify-between px-2.5 py-1.5 mb-1 mt-3 rounded-lg hover:bg-slate-800/70 transition-colors cursor-pointer text-slate-400 hover:text-white"><span className="text-[11px] font-semibold tracking-wider uppercase">Account</span><ChevronRight
                       className={`w-3.5 h-3.5 transition-transform duration-200 ${
                         isFinanceOpen ? 'transform rotate-90 text-teal-400' : ''
                       }`}
