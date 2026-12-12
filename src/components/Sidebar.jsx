@@ -341,8 +341,6 @@ export const Sidebar = ({ isCollapsed, setIsCollapsed }) => {
   const salesItems = [
     { name: 'Customers', path: '/app/sales/customers', icon: Users },
     { name: 'Sales Orders', path: '/app/sales/orders', icon: ShoppingCart },
-    { name: 'Recurring Invoices', path: '/app/sales/recurring-invoices', icon: RefreshCw },
-    { name: 'Invoice Templates', path: '/app/sales/invoice-templates', icon: LayoutTemplate },
     { name: 'Credit Notes', path: '/app/sales/credit-notes', icon: Receipt },
     { name: 'Sales Quotes', path: '/app/sales/quotes', icon: FileSpreadsheet },
     { name: 'Cash Sales', path: '/app/sales/cash-sales', icon: Banknote },
@@ -373,6 +371,8 @@ export const Sidebar = ({ isCollapsed, setIsCollapsed }) => {
 
   const financeItems = [
     { name: 'Account Dashboard', path: '/app/finance', icon: IndianRupee, end: true },
+    { name: 'Recurring Invoices', path: '/app/sales/recurring-invoices', icon: RefreshCw },
+    { name: 'Invoice Templates', path: '/app/sales/invoice-templates', icon: LayoutTemplate },
     { name: 'Expenses', path: '/app/finance/expenses', icon: Receipt },
     { name: 'Site Expenses', path: '/app/finance/site-expenses', icon: MapPin },
     { name: 'Advance Management', path: '/app/finance/advances', icon: IndianRupee },
