@@ -349,9 +349,6 @@ export const Sidebar = ({ isCollapsed, setIsCollapsed }) => {
     { name: 'Refunds', path: '/app/sales/refunds', icon: RotateCcw },
     { name: 'Delivery Notes', path: '/app/sales/delivery-notes', icon: Truck },
     { name: 'Sales Analytics', path: '/app/sales/analytics', icon: BarChart3 },
-  ];
-
-  const crmItems = [
     { name: 'Field Sales Dashboard', path: '/app/crm/field-sales', icon: Navigation },
     { name: 'Tally Sales Dashboard', path: '/app/crm/tally-sales', icon: FileSpreadsheet },
     { name: 'Contacts', path: '/app/crm/contacts', icon: Users },
@@ -363,6 +360,8 @@ export const Sidebar = ({ isCollapsed, setIsCollapsed }) => {
     { name: 'Customer Feedback', path: '/app/crm/customer-feedback', icon: MessageSquare },
     { name: 'Customer Analytics', path: '/app/crm/customer-analytics', icon: BarChart3 },
   ];
+
+  const crmItems = [];
 
   const purchaseItems = [
     { name: 'Purchases', path: '/app/purchase/purchases', icon: ShoppingBag },
@@ -877,7 +876,7 @@ export const Sidebar = ({ isCollapsed, setIsCollapsed }) => {
           {(!hasPermission || hasPermission('sales.view')) && (
             <div>
               {showText ? (
-                <button type="button" onClick={toggleSalesOpen} className="w-full flex items-center justify-between px-2.5 py-1.5 mb-1 mt-3 rounded-lg hover:bg-slate-800/70 transition-colors cursor-pointer text-slate-400 hover:text-white"><span className="text-[11px] font-semibold tracking-wider uppercase">Sales</span><ChevronRight
+                <button type="button" onClick={toggleSalesOpen} className="w-full flex items-center justify-between px-2.5 py-1.5 mb-1 mt-3 rounded-lg hover:bg-slate-800/70 transition-colors cursor-pointer text-slate-400 hover:text-white"><span className="text-[11px] font-semibold tracking-wider uppercase">Sales &amp; CRM</span><ChevronRight
                       className={`w-3.5 h-3.5 transition-transform duration-200 ${
                         isSalesOpen ? 'transform rotate-90 text-teal-400' : ''
                       }`}
@@ -920,7 +919,7 @@ export const Sidebar = ({ isCollapsed, setIsCollapsed }) => {
           )}
 
           {/* CRM SECTION */}
-          {user?.role === 'Quality Engineer' ? (
+          {user?.role === 'Quality Engineer' && (
             <div>
               <NavLink
                 to="/app/crm/leads"
@@ -935,7 +934,8 @@ export const Sidebar = ({ isCollapsed, setIsCollapsed }) => {
                 {showText && <span className="truncate">Leads</span>}
               </NavLink>
             </div>
-          ) : (!hasPermission || hasPermission('crm.view')) && (
+          )}
+          {false && (
             <div>
               {showText ? (
                 <button type="button" onClick={toggleCrmOpen} className="w-full flex items-center justify-between px-2.5 py-1.5 mb-1 mt-3 rounded-lg hover:bg-slate-800/70 transition-colors cursor-pointer text-slate-400 hover:text-white"><span className="text-[11px] font-semibold tracking-wider uppercase">CRM</span><ChevronRight
