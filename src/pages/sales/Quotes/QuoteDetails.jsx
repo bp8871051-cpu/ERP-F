@@ -205,7 +205,7 @@ export const QuoteDetails = () => {
                 <th className="py-3 px-3 text-right w-20">Qty</th>
                 <th className="py-3 px-3 text-right w-28">Rate (₹)</th>
                 <th className="py-3 px-3 text-right w-20">Disc %</th>
-                <th className="py-3 px-3 text-right w-24">Tax (₹)</th>
+                <th className="py-3 px-3 text-right w-32">Tax</th>
                 <th className="py-3 px-3 text-right w-32">Total (₹)</th>
               </tr>
             </thead>
@@ -221,7 +221,14 @@ export const QuoteDetails = () => {
                     ₹{Number(it.unit_price ?? it.price ?? 0).toLocaleString('en-IN', { minimumFractionDigits: 2 })}
                   </td>
                   <td className="py-3 px-3 text-right text-emerald-600">{Number(it.discount || 0)}%</td>
-                  <td className="py-3 px-3 text-right">₹{Number(it.tax || 0).toLocaleString('en-IN', { minimumFractionDigits: 2 })}</td>
+                  <td className="py-3 px-3 text-right">
+                    {(() => {
+                      const base = (Number(it.quantity) || 0) * (Number(it.unit_price ?? it.price ?? 0));
+                      const taxAmt = Number(it.tax || 0);
+                      const pct = base > 0 ? Math.round((taxAmt / base) * 10000) / 100 : 0;
+                      return `${pct}% (₹${taxAmt.toLocaleString('en-IN', { minimumFractionDigits: 2 })})`;
+                    })()}
+                  </td>
                   <td className="py-3 px-3 text-right font-bold text-slate-900 dark:text-white">
                     ₹{Number(it.subtotal || 0).toLocaleString('en-IN', { minimumFractionDigits: 2 })}
                   </td>
