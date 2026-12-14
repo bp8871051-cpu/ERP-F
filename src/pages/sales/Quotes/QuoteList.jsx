@@ -16,6 +16,7 @@ import {
   Layers,
 } from 'lucide-react';
 import salesService from '../../../services/salesService';
+import api from '../../../services/api';
 import Button from '../../../components/ui/Button';
 import Card from '../../../components/ui/Card';
 import Badge from '../../../components/ui/Badge';
@@ -319,7 +320,7 @@ export const QuoteList = () => {
                           onClick={async () => {
                             if (!window.confirm(`Delete quotation ${q.quote_number}?`)) return;
                             try {
-                              await salesService.deleteQuote(q.id);
+                              await api.delete(`/sales/quotes/${q.id}`);
                               fetchQuotes();
                             } catch (err) {
                               alert(err.response?.data?.message || 'Unable to delete quotation.');
