@@ -97,8 +97,11 @@ export const QuoteCreate = () => {
       newItems[index] = {
         ...newItems[index],
         product_id: prod.id,
+        hsn_code: prod.hsn_code || prod.sku || prod.product_code || '',
+        unit: prod.unit?.short_name || prod.unit?.name || '',
         price,
-        subtotal: price * (newItems[index].quantity || 1),
+        tax: Number(prod.tax_rate || 0),
+        subtotal: price * (newItems[index].quantity || 1) * (1 + (Number(prod.tax_rate || 0) / 100)),
       };
     } else {
       newItems[index].product_id = prodId;
