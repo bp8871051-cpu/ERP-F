@@ -335,7 +335,9 @@ export const QuoteCreate = () => {
             <table className="w-full text-left text-sm text-slate-600 dark:text-slate-300">
               <thead className="bg-slate-50 dark:bg-slate-800/80 text-xs uppercase font-semibold text-slate-500 dark:text-slate-400">
                 <tr>
-                  <th className="px-3 py-2.5 min-w-[240px]">Product *</th>
+                  <th className="px-3 py-2.5 min-w-[200px]">Description / Product *</th>
+                  <th className="px-3 py-2.5 w-28">HSN Code</th>
+                  <th className="px-3 py-2.5 w-24">Unit</th>
                   <th className="px-3 py-2.5 w-24 text-right">Qty *</th>
                   <th className="px-3 py-2.5 w-32 text-right">Offered Rate (₹) *</th>
                   <th className="px-3 py-2.5 w-24 text-right">Disc %</th>
@@ -359,6 +361,24 @@ export const QuoteCreate = () => {
                         value={String(it.product_id)}
                         onChange={(val) => handleProductChange(idx, val)}
                         placeholder="Select a Product"
+                      />
+                    </td>
+                    <td className="px-3 py-2">
+                      <input
+                        type="text"
+                        placeholder="HSN"
+                        value={it.hsn_code || ''}
+                        onChange={(e) => handleItemPropertyChange(idx, 'hsn_code', e.target.value)}
+                        className="w-full px-2 py-1.5 text-xs rounded border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-white"
+                      />
+                    </td>
+                    <td className="px-3 py-2">
+                      <input
+                        type="text"
+                        placeholder="Kw / No's"
+                        value={it.unit || ''}
+                        onChange={(e) => handleItemPropertyChange(idx, 'unit', e.target.value)}
+                        className="w-full px-2 py-1.5 text-xs rounded border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-white"
                       />
                     </td>
                     <td className="px-3 py-2 text-right">
