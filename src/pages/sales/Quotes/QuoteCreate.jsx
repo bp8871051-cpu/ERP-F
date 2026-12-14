@@ -12,6 +12,7 @@ import {
 } from 'lucide-react';
 import salesService from '../../../services/salesService';
 import api from '../../../services/api';
+import { useAuth } from '../../../context/AuthContext';
 import productService from '../../../services/productService';
 import Button from '../../../components/ui/Button';
 import Card from '../../../components/ui/Card';
@@ -20,6 +21,7 @@ import SearchableSelect from '../../../components/ui/SearchableSelect';
 export const QuoteCreate = () => {
   const navigate = useNavigate();
 
+  const { user } = useAuth();
   const [customers, setCustomers] = useState([]);
   const [productsList, setProductsList] = useState([]);
   const [submitting, setSubmitting] = useState(false);
@@ -55,7 +57,10 @@ export const QuoteCreate = () => {
         productService.getProducts({ per_page: 150 }).catch(() => ({ data: [] })),
       ]);
 
-      const custData = custRes.data?.data?.data || custRes.data?.data || custRes.data || [];
+      let custData = custRes.data?.data?.data || custRes.data?.data || custRes.data || [];
+      if (user && !['Super Admin', 'Sales Manager'].includes(user.role)) {
+        custData = custData.filter((l) => Number(l.assigned_to) === Number(user.id));
+      }
       setCustomers(custData);
       if (custData.length > 0) setCustomerId(custData[0].id);
 
