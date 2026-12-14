@@ -289,19 +289,7 @@ export const AddProductModal = ({
                 <IndianRupee className="w-3.5 h-3.5 text-teal-600" /> Pricing & Tax
               </h4>
               <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-                <div>
-                  <label className="block text-xs font-semibold text-slate-700 mb-1">Purchase / Cost Price</label>
-                  <input
-                    type="number"
-                    step="0.01"
-                    min="0"
-                    name="purchase_price"
-                    value={formData.purchase_price}
-                    onChange={handleChange}
-                    placeholder="0.00"
-                    className="w-full text-xs px-3 py-2 border border-slate-200 rounded-lg focus:outline-teal-600"
-                  />
-                </div>
+
 
                 <div>
                   <label className="block text-xs font-semibold text-slate-700 mb-1">
