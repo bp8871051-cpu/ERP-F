@@ -303,7 +303,7 @@ export const Topbar = ({ isCollapsed, setIsCollapsed }) => {
                     No notifications right now
                   </div>
                 ) : (
-                  notifications.map((n) => {
+                  (Array.isArray(notifications) ? notifications : []).map((n) => {
                     const isRead = !!n.is_read;
                     return (
                       <div
