@@ -594,6 +594,7 @@ export const Sidebar = ({ isCollapsed, setIsCollapsed }) => {
                 { name: 'New Leads', path: '/app/crm/leads?filter=new', icon: UserPlus },
                 { name: 'Reassign Leads', path: '/app/crm/leads?filter=reassign', icon: ArrowRightLeft },
                 { name: 'Followup Leads', path: '/app/crm/leads?filter=followup', icon: Clock },
+                { name: 'Quotations', path: '/app/sales/quotes', icon: FileSpreadsheet },
                 { name: 'Expense', path: '/app/finance/expenses', icon: Receipt },
                 { name: 'Advance Management', path: '/app/finance/advances', icon: IndianRupee },
                 { name: 'Leave Management', path: '/app/hrm/leave', icon: CalendarIcon },
