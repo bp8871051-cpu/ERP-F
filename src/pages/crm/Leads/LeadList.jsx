@@ -128,7 +128,7 @@ export const LeadList = () => {
 
   useEffect(() => {
     fetchLeads();
-  }, [search, status, leadSourceId, page]);
+  }, [search, status, leadSourceId, page, filterParam]);
 
   const loadLeadSources = async () => {
     try {
