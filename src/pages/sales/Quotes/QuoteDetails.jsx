@@ -1,4 +1,4 @@
-﻿import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
 import {
   ArrowLeft,
@@ -205,7 +205,7 @@ export const QuoteDetails = () => {
                 <th className="py-3 px-3 text-right w-20">Qty</th>
                 <th className="py-3 px-3 text-right w-28">Rate (₹)</th>
                 <th className="py-3 px-3 text-right w-20">Disc %</th>
-                <th className="py-3 px-3 text-right w-20">Tax %</th>
+                <th className="py-3 px-3 text-right w-24">Tax (₹)</th>
                 <th className="py-3 px-3 text-right w-32">Total (₹)</th>
               </tr>
             </thead>
@@ -218,10 +218,10 @@ export const QuoteDetails = () => {
                   </td>
                   <td className="py-3 px-3 text-right">{it.quantity}</td>
                   <td className="py-3 px-3 text-right">
-                    ₹{Number(it.price || 0).toLocaleString('en-IN', { minimumFractionDigits: 2 })}
+                    ₹{Number(it.unit_price ?? it.price ?? 0).toLocaleString('en-IN', { minimumFractionDigits: 2 })}
                   </td>
                   <td className="py-3 px-3 text-right text-emerald-600">{Number(it.discount || 0)}%</td>
-                  <td className="py-3 px-3 text-right">{Number(it.tax || 0)}%</td>
+                  <td className="py-3 px-3 text-right">₹{Number(it.tax || 0).toLocaleString('en-IN', { minimumFractionDigits: 2 })}</td>
                   <td className="py-3 px-3 text-right font-bold text-slate-900 dark:text-white">
                     ₹{Number(it.subtotal || 0).toLocaleString('en-IN', { minimumFractionDigits: 2 })}
                   </td>
