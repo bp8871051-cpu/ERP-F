@@ -328,7 +328,6 @@ export const Sidebar = ({ isCollapsed, setIsCollapsed }) => {
     { name: 'Brands', path: '/app/inventory/brands', icon: Award },
     { name: 'Units', path: '/app/inventory/units', icon: Scale },
     { name: 'Inventory', path: '/app/inventory/stock', icon: Boxes },
-    { name: 'Suppliers', path: '/app/inventory/suppliers', icon: Truck },
     { name: 'Warehouse', path: '/app/inventory/warehouses', icon: WarehouseIcon },
   ];
 
