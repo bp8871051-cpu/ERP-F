@@ -1348,24 +1348,6 @@ export const LeadModal = ({ isOpen, onClose, onSuccess, lead = null }) => {
             </div>
 
             <div>
-              <label className="font-semibold text-slate-700 block mb-1">Initial Status</label>
-              <SearchableSelect
-                options={[
-                  { value: 'interested', label: 'Interested' },
-                  { value: 'partially_interested', label: 'Partially Interested' },
-                  { value: 'not_interested', label: 'Not Interested' },
-                  { value: 'out_of_area', label: 'Out of Area' },
-                  { value: 'already_installed', label: 'Already Installed' },
-                  { value: 'not_answered', label: 'Not Answered' },
-                ]}
-                value={formData.status}
-                onChange={(val) => setFormData({ ...formData, status: val })}
-                placeholder="Initial Status"
-                searchable={false}
-              />
-            </div>
-
-            <div>
               <label className="font-semibold text-slate-700 block mb-1">Lead Stage</label>
               <SearchableSelect
                 options={[
