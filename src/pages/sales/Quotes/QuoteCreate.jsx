@@ -32,6 +32,17 @@ export const QuoteCreate = () => {
   const [quoteDate, setQuoteDate] = useState(new Date().toISOString().slice(0, 10));
   const [validUntil, setValidUntil] = useState('');
   const [notes, setNotes] = useState('');
+  const [subject, setSubject] = useState('');
+  const [termsAndConditions, setTermsAndConditions] = useState("1. GST is inclusive in the rate quoted for Hybrid Energy Storage System.\n2. Material will be dispatch 7 days from the date of 100% Payment Received.\n3. Scope of Work:\na) Supply of Material.\nb) Transportation and Loading / Unloading\nc) Installation & Commissioning with all Accessories");
+  const [benefits, setBenefits] = useState("1) 5 Year's Hybrid Inverter on-site warranty*.\n2) 10 Year's OR 6000 Cycle Battery Packs warranty*.\n3) 1 Year's Comprehensive maintenance of solar system.\n4) Wifi-stick/GPRS/LAN/Bluetooth for data monitoring system.");
+  const [paymentTerms, setPaymentTerms] = useState("1) Advance at the time of work order:- 30% (NON-REFUNDABLE)\n2) At the time of dispatch:- 100% (Balance Amount)\n3) All payment should be done in favour of \"Greenclean Power Solution\" only\n\nBank Details:\nCompany Name: Greenclean Power Solution\nBank Name: ICICI BANK | A/C: 777705170720 | IFSC: ICIC0007619 | Branch: SAYAJIPURA");
+  const [bosItems, setBosItems] = useState([
+    { item: 'Hybrid Inverter', make: 'DEYE / CELLCRONICS / ENERTECH', qty: '1' },
+    { item: 'LFP Battery Pack Sets', make: 'TERRAVOLT / ENERTECH', qty: '1' },
+    { item: 'Mounting Structure (IF APPLICABLE)', make: 'HDGI (60 Micron) Box Pipe OR C-Channel', qty: 'As per design' },
+    { item: 'Cables', make: 'Reputed Make', qty: 'As per design' },
+    { item: 'Other Accessories', make: 'ISI APPROVED', qty: 'As per design' },
+  ]);
   const [terms, setTerms] = useState('Quotation valid for 30 calendar days from the date of issue.');
 
   // Items
@@ -259,6 +270,19 @@ export const QuoteCreate = () => {
                 value={String(customerId)}
                 onChange={(val) => setCustomerId(val)}
                 placeholder="Select Customer"
+              />
+            </div>
+
+            <div className="md:col-span-3">
+              <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1.5">
+                Subject
+              </label>
+              <input
+                type="text"
+                value={subject}
+                onChange={(e) => setSubject(e.target.value)}
+                placeholder="e.g. Quotation for Supply of 20 KW Hybrid Inverter with 40.96 KWH LFP Battery Packs."
+                className="w-full px-3 py-2 text-xs rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-slate-100 focus:outline-hidden focus:ring-2 focus:ring-teal-500/20"
               />
             </div>
 
