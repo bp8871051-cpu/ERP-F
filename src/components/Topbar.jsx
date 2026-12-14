@@ -276,7 +276,7 @@ export const Topbar = ({ isCollapsed, setIsCollapsed }) => {
           </button>
 
           {isNotificationsOpen && (
-            <div className="absolute right-0 mt-2 w-88 max-w-[90vw] bg-white border border-slate-200 rounded-xl shadow-2xl p-3 z-50">
+            <div className="absolute right-0 mt-2 w-80 sm:w-96 max-w-[90vw] bg-white border border-slate-200 rounded-xl shadow-2xl p-3 z-50">
               <div className="flex items-center justify-between pb-2 border-b border-slate-100">
                 <div className="flex items-center gap-2">
                   <span className="text-xs font-bold text-slate-800">ERP Notifications</span>
