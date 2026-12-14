@@ -636,7 +636,7 @@ export const LeadModal = ({ isOpen, onClose, onSuccess, lead = null }) => {
                   <div className="flex-1">
                     <div className="flex items-center justify-between">
                       <h5 className="font-bold text-rose-800 text-xs flex items-center gap-1.5">
-                        <span>⚠️ Already Lead Exists! (આ લીડ પહેલેથી CRM માં હાજર છે)</span>
+                        <span>⚠️ Already Lead Exists!</span>
                       </h5>
                       <span className="text-[10px] px-2 py-0.5 rounded-full font-bold bg-rose-200 text-rose-800 uppercase tracking-wider">
                         Duplicate Match
@@ -655,7 +655,7 @@ export const LeadModal = ({ isOpen, onClose, onSuccess, lead = null }) => {
                     </div>
 
                     <p className="text-[11px] text-rose-700 mt-2 font-medium">
-                      ⚠️ સીધી લીડ એડ નહીં થાય. જો આ ડુપ્લીકેટ લીડ એડ કરવી હોય તો નીચે કારણ લખીને <strong>Admin ને Request Send</strong> કરો. Admin approve કરશે પછી જ આ લીડ એડ થશે.
+                      ⚠️ Direct lead creation is blocked. To add this duplicate lead, enter a reason below and send an approval request to Admin / Sales Manager.
                     </p>
 
                     <div className="mt-2.5">
