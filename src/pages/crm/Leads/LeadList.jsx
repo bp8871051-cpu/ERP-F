@@ -445,7 +445,7 @@ export const LeadList = () => {
         ) : (
           <>
             <div className="overflow-x-auto min-h-[460px] pb-24">
-              <table className="w-full min-w-[1100px] text-left text-xs text-slate-600">
+              <table className="w-full min-w-[1100px] text-left text-xs text-slate-600 border-collapse [&_th]:border [&_td]:border [&_th]:border-slate-200 [&_td]:border-slate-200">
                 <thead className="bg-slate-50 text-slate-700 font-semibold border-b border-slate-200 uppercase tracking-wider text-[10px]">
                   <tr>
                     <th className="py-3 px-4 min-w-[130px] whitespace-nowrap">Lead Name</th>
