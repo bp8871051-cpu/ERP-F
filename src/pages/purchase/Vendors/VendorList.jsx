@@ -209,7 +209,7 @@ export const VendorList = () => {
           </div>
         ) : (
           <div className="overflow-x-auto">
-            <table className="w-full text-left text-sm text-slate-600 dark:text-slate-300">
+            <table className="w-full text-left text-xs text-slate-600 dark:text-slate-300 border-collapse [&_th]:border [&_td]:border [&_th]:border-slate-200 [&_td]:border-slate-200">
               <thead className="bg-slate-50 dark:bg-slate-800 text-xs uppercase font-semibold text-slate-500">
                 <tr>
                   <th className="px-5 py-3.5">Vendor Code</th>
