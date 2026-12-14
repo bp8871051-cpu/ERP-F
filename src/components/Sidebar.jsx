@@ -919,7 +919,7 @@ export const Sidebar = ({ isCollapsed, setIsCollapsed }) => {
           )}
 
           {/* CRM SECTION */}
-          {user?.role === 'Quality Engineer' && (
+          {!['Super Admin', 'Sales Manager', 'Field Sales', 'Telecaller'].includes(user?.role) && (
             <div>
               <NavLink
                 to="/app/crm/leads"
