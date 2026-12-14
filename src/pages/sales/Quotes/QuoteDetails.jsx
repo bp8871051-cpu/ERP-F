@@ -158,125 +158,128 @@ export const QuoteDetails = () => {
       </div>
 
       {/* Printable Quotation Sheet */}
-      <Card className="p-8 sm:p-12 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm rounded-2xl print:border-none print:shadow-none print:p-0">
-        <div className="flex justify-between items-start border-b border-slate-200 dark:border-slate-800 pb-8">
-          <div>
-            <div className="flex items-center gap-2 mb-2">
-              <div className="w-9 h-9 rounded-lg bg-teal-600 text-white font-black flex items-center justify-center text-lg">
-                G
-              </div>
-              <span className="text-xl font-bold text-slate-900 dark:text-white">GREENCLEAN POWER SOLUTION</span>
-            </div>
-            <p className="text-xs text-slate-500">Corporate Tower, Phase II, Tech Park</p>
-            <p className="text-xs text-slate-500">Ahmedabad, Gujarat - 380015, India</p>
-          </div>
-
-          <div className="text-right">
-            <h2 className="text-xl font-black text-slate-900 dark:text-white uppercase tracking-wider">
-              COMMERCIAL PROPOSAL
-            </h2>
-            <p className="text-sm font-bold text-indigo-600 dark:text-indigo-400 mt-1">{quote.quote_number}</p>
-            <p className="text-xs text-slate-500 mt-2">
-              Date: <span className="font-semibold">{quote.quote_date || 'N/A'}</span>
-            </p>
-            <p className="text-xs text-slate-500">
-              Valid Until: <span className="font-semibold text-amber-600">{quote.valid_until || 'N/A'}</span>
-            </p>
+            <div id="printable-quote" className="bg-white border-2 border-slate-800 shadow-sm overflow-hidden text-slate-900 print:border-2 print:shadow-none">
+        <div className="border-b-2 border-slate-800 p-4 text-center">
+          <h1 className="text-2xl font-black tracking-wide text-slate-900">GREENCLEAN POWER SOLUTION</h1>
+          <p className="text-xs font-bold text-slate-800 mt-0.5">FF-54 SIDDHESHWAR HALLMARK, AJWA ROAD, VADODARA-390019 (GUJ)</p>
+          <div className="flex flex-wrap justify-center gap-x-6 gap-y-0.5 text-[11px] font-semibold text-slate-700 mt-1">
+            <span>CONTACT NO:- 757-4031-782</span>
+            <span>GST NO:- 24AAVFG4170G1Z8</span>
+            <span>Website:- www.greencleanpower.in</span>
+            <span>Email id:- info@greencleanpower.in</span>
           </div>
         </div>
 
-        {/* Client details */}
-        <div className="my-8 p-4 rounded-xl bg-slate-50 dark:bg-slate-800/40 border border-slate-100 dark:border-slate-800 text-xs">
-          <span className="text-[11px] uppercase font-bold text-slate-400 block mb-1">Prepared For:</span>
-          <p className="text-sm font-bold text-slate-900 dark:text-white">{quote.customer?.name || 'Prospective Customer'}</p>
-          {quote.customer?.company_name && (
-            <p className="font-medium text-slate-700 dark:text-slate-200">{quote.customer.company_name}</p>
-          )}
-          <p className="text-slate-500 mt-1">{quote.customer?.email || '—'} • {quote.customer?.phone || '—'}</p>
+        <div className="bg-[#162A5C] text-white text-center py-1.5 font-bold text-sm tracking-widest uppercase border-b-2 border-slate-800">
+          QUOTATION
         </div>
 
-        {/* Line Items */}
-        <div className="overflow-x-auto my-6">
-          <table className="w-full text-left text-xs text-slate-600 dark:text-slate-300 border-collapse">
+        <div className="p-4 space-y-2 text-xs border-b border-slate-800">
+          <div className="flex justify-between font-bold">
+            <span>Quotation No. : {quote.quote_number}</span>
+            <span>Date : {quote.quote_date ? new Date(quote.quote_date).toLocaleDateString('en-GB') : ''}</span>
+          </div>
+          <div className="pt-2 space-y-1">
+            <p className="font-semibold">To,</p>
+            <p className="font-bold text-sm">{quote.customer?.company_name || quote.customer?.name || 'Customer'}</p>
+            {quote.customer?.address && <p><span className="font-bold">Add.:-</span> {quote.customer.address}</p>}
+            <p><span className="font-bold">CONTACT PERSON:</span> {quote.customer?.name || 'N/A'}</p>
+            <p><span className="font-bold">CONTACT NO.:</span> {quote.customer?.phone || 'N/A'}</p>
+            {quote.subject && <p className="pt-1"><span className="font-bold">Subject :-</span> {quote.subject}</p>}
+            <p className="pt-2 italic">Dear Sir, We acknowledge with thanks to receipt of your inquiry; we are very pleased to offer you our best prices as per standard rates:</p>
+          </div>
+        </div>
+
+        <div className="overflow-x-auto">
+          <table className="w-full text-xs border-collapse border-b border-slate-800">
             <thead>
-              <tr className="bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 uppercase font-bold">
-                <th className="py-3 px-3 w-10">#</th>
-                <th className="py-3 px-3">Product Description</th>
-                <th className="py-3 px-3 text-right w-20">Qty</th>
-                <th className="py-3 px-3 text-right w-28">Rate (₹)</th>
-                <th className="py-3 px-3 text-right w-20">Disc %</th>
-                <th className="py-3 px-3 text-right w-20">Tax %</th>
-                <th className="py-3 px-3 text-right w-32">Total (₹)</th>
+              <tr className="bg-[#162A5C] text-white text-center">
+                <th className="border border-slate-700 px-2 py-2">Sr No.</th>
+                <th className="border border-slate-700 px-2 py-2 text-left">Description of Work</th>
+                <th className="border border-slate-700 px-2 py-2">HSN Code</th>
+                <th className="border border-slate-700 px-2 py-2">Unit</th>
+                <th className="border border-slate-700 px-2 py-2 text-right">Qty</th>
+                <th className="border border-slate-700 px-2 py-2 text-right">Rate</th>
+                <th className="border border-slate-700 px-2 py-2 text-right">Taxable Amount</th>
+                <th className="border border-slate-700 px-2 py-2 text-right">Tax</th>
+                <th className="border border-slate-700 px-2 py-2 text-right">Tax Amount</th>
+                <th className="border border-slate-700 px-2 py-2 text-right">Total</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-slate-100 dark:divide-slate-800">
-              {(quote.items || []).map((it, idx) => (
-                <tr key={it.id || idx}>
-                  <td className="py-3 px-3 text-slate-400">{idx + 1}</td>
-                  <td className="py-3 px-3 font-semibold text-slate-900 dark:text-white">
-                    {it.product?.name || 'Proposed Product'}
-                  </td>
-                  <td className="py-3 px-3 text-right">{it.quantity}</td>
-                  <td className="py-3 px-3 text-right">
-                    ₹{Number(it.unit_price ?? it.price ?? 0).toLocaleString('en-IN', { minimumFractionDigits: 2 })}
-                  </td>
-                  <td className="py-3 px-3 text-right text-emerald-600">{Number(it.discount || 0)}%</td>
-                  <td className="py-3 px-3 text-right">
-                    {(() => {
-                      const base = (Number(it.quantity) || 0) * (Number(it.unit_price ?? it.price ?? 0));
-                      const taxAmt = Number(it.tax || 0);
-                      const pct = base > 0 ? Math.round((taxAmt / base) * 10000) / 100 : 0;
-                      return `${pct}%`;
-                    })()}
-                  </td>
-                  <td className="py-3 px-3 text-right font-bold text-slate-900 dark:text-white">
-                    ₹{Number(it.subtotal || 0).toLocaleString('en-IN', { minimumFractionDigits: 2 })}
-                  </td>
-                </tr>
-              ))}
+            <tbody>
+              {(quote.items || []).map((it, idx) => {
+                const qty = Number(it.quantity) || 0;
+                const rate = Number(it.unit_price ?? it.price ?? 0);
+                const taxable = qty * rate;
+                const taxAmt = Number(it.tax || 0);
+                const taxPct = taxable > 0 ? Math.round((taxAmt / taxable) * 10000) / 100 : 0;
+                return (
+                  <tr key={it.id || idx} className="text-slate-900">
+                    <td className="border border-slate-800 px-2 py-2 text-center font-bold">{idx + 1}</td>
+                    <td className="border border-slate-800 px-2 py-2 font-medium">{it.description || it.product?.name || 'Item'}</td>
+                    <td className="border border-slate-800 px-2 py-2 text-center">{it.hsn_code || it.product?.sku || '-'}</td>
+                    <td className="border border-slate-800 px-2 py-2 text-center">{it.unit || it.product?.unit?.short_name || '-'}</td>
+                    <td className="border border-slate-800 px-2 py-2 text-right">{qty.toFixed(1)}</td>
+                    <td className="border border-slate-800 px-2 py-2 text-right">{rate.toLocaleString('en-IN')}</td>
+                    <td className="border border-slate-800 px-2 py-2 text-right">{taxable.toLocaleString('en-IN')}</td>
+                    <td className="border border-slate-800 px-2 py-2 text-right">{taxPct}%</td>
+                    <td className="border border-slate-800 px-2 py-2 text-right">{taxAmt.toLocaleString('en-IN', { minimumFractionDigits: 2 })}</td>
+                    <td className="border border-slate-800 px-2 py-2 text-right font-bold">{Number(it.subtotal || 0).toLocaleString('en-IN', { minimumFractionDigits: 2 })}</td>
+                  </tr>
+                );
+              })}
+              <tr>
+                <td colSpan={9} className="border border-slate-800 px-3 py-1.5 text-right font-bold">Grand Total</td>
+                <td className="border border-slate-800 px-2 py-1.5 text-right font-bold">{Number(Number(quote.subtotal || 0) + Number(quote.tax || 0)).toLocaleString('en-IN', { minimumFractionDigits: 2 })}</td>
+              </tr>
+              <tr>
+                <td colSpan={9} className="border border-slate-800 px-3 py-1.5 text-right font-bold">Discount / Round Off</td>
+                <td className="border border-slate-800 px-2 py-1.5 text-right font-bold">{Number(quote.discount || 0).toLocaleString('en-IN', { minimumFractionDigits: 2 })}</td>
+              </tr>
+              <tr>
+                <td colSpan={9} className="border border-slate-800 px-3 py-1.5 text-right font-bold">Total Payable Amount</td>
+                <td className="border border-slate-800 px-2 py-1.5 text-right font-bold">{Number(quote.grand_total || 0).toLocaleString('en-IN', { minimumFractionDigits: 2 })}</td>
+              </tr>
             </tbody>
           </table>
         </div>
 
-        {/* Totals & Terms */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-8 pt-4 border-t border-slate-200 dark:border-slate-800">
-          <div className="text-xs space-y-2 text-slate-600 dark:text-slate-400">
-            {quote.notes && (
-              <div>
-                <span className="font-bold uppercase text-[11px] text-slate-700 dark:text-slate-300">Proposal Notes:</span>
-                <p className="mt-1">{quote.notes}</p>
-              </div>
-            )}
-            {quote.terms && (
-              <div>
-                <span className="font-bold uppercase text-[11px] text-slate-700 dark:text-slate-300">Terms:</span>
-                <p className="mt-1">{quote.terms}</p>
-              </div>
-            )}
-          </div>
+        <div className="bg-[#162A5C] text-white text-center py-1 font-bold text-xs underline">Terms &amp; Conditions:</div>
+        <div className="p-3 text-xs whitespace-pre-line border-b border-slate-800">
+          {quote.terms_and_conditions || quote.terms || "1. GST is inclusive in the rate quoted.\n2. Material will be dispatched 7 days from 100% payment received."}
+        </div>
 
-          <div className="space-y-2 text-xs">
-            <div className="flex justify-between text-slate-600 dark:text-slate-400">
-              <span>Subtotal:</span>
-              <span className="font-medium text-slate-900 dark:text-white">
-                ₹{Number(quote.subtotal || 0).toLocaleString('en-IN', { minimumFractionDigits: 2 })}
-              </span>
-            </div>
-            <div className="flex justify-between text-slate-600 dark:text-slate-400">
-              <span>Estimated Tax:</span>
-              <span className="font-medium text-slate-900 dark:text-white">
-                ₹{Number(quote.tax || 0).toLocaleString('en-IN', { minimumFractionDigits: 2 })}
-              </span>
-            </div>
-            <div className="pt-2 border-t border-slate-200 dark:border-slate-700 flex justify-between text-base font-black text-slate-900 dark:text-white">
-              <span>Quotation Total:</span>
-              <span className="text-indigo-600 dark:text-indigo-400">
-                ₹{Number(quote.grand_total || 0).toLocaleString('en-IN', { minimumFractionDigits: 2 })}
-              </span>
-            </div>
+        <div className="bg-[#162A5C] text-white text-center py-1 font-bold text-xs underline">Benefits:</div>
+        <div className="p-3 text-xs whitespace-pre-line border-b border-slate-800">
+          {quote.benefits || "1) 5 Year's Hybrid Inverter on-site warranty*.\n2) 10 Year's OR 6000 Cycle Battery Packs warranty*.\n3) 1 Year's Comprehensive maintenance of solar system."}
+        </div>
+
+        <div className="bg-[#162A5C] text-white text-center py-1 font-bold text-xs underline">Payment Terms &amp; Bank Details:</div>
+        <div className="grid grid-cols-1 md:grid-cols-2 border-b border-slate-800 text-xs">
+          <div className="p-3 border-b md:border-b-0 md:border-r border-slate-800 whitespace-pre-line">
+            {quote.payment_terms || "1) Advance at the time of work order:- 30% (NON-REFUNDABLE)\n2) At the time of dispatch:- 100% (Balance Amount)\n3) All payment should be done in favour of \"Greenclean Power Solution\" only"}
+          </div>
+          <div className="p-3 space-y-0.5 font-semibold">
+            <p>Company Name:- Greenclean Power Solution</p>
+            <p>Bank Name:- ICICI BANK</p>
+            <p>Account No.:- 777705170720</p>
+            <p>IFSC:- ICIC0007619</p>
+            <p>Branch:- SAYAJIPURA</p>
           </div>
         </div>
-      </Card>
+
+        <div className="p-3 flex flex-col sm:flex-row justify-between items-start sm:items-end gap-3">
+          <div className="bg-amber-300/80 border border-slate-800 px-3 py-1.5 text-[11px] font-semibold space-y-0.5">
+            <p>Note:- Any Disputes are Subject to Vadodara Jurisdiction.</p>
+            <p>* Any differences will be paid as actual by consumer</p>
+            <p>* All warranty terms are respective to OEM Terms &amp; Condition</p>
+          </div>
+          <div className="bg-[#162A5C] text-white px-6 py-2 text-center font-bold text-xs">
+            <p>Your's Sincerely</p>
+            <p>GreenClean Power Solution</p>
+          </div>
+        </div>
+      </div>
     </div>
   );
 };
