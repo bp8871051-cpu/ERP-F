@@ -101,8 +101,6 @@ export const UnitList = () => {
                 <th className="p-3">Unit Name</th>
                 <th className="p-3">Symbol</th>
                 <th className="p-3">Short Code</th>
-                <th className="p-3">Unit Type</th>
-                <th className="p-3 text-right">Conversion Factor</th>
                 <th className="p-3 text-right">Linked Products</th>
                 <th className="p-3">Status</th>
                 <th className="p-3 text-center">Actions</th>
@@ -127,10 +125,6 @@ export const UnitList = () => {
                     <td className="p-3 font-semibold text-slate-900">{u.name}</td>
                     <td className="p-3 font-mono font-bold text-teal-700">{u.short_name}</td>
                     <td className="p-3 font-mono text-slate-500 uppercase">{u.short_code || u.short_name}</td>
-                    <td className="p-3 text-slate-600 capitalize">{u.unit_type || 'quantity'}</td>
-                    <td className="p-3 text-right font-mono font-medium text-slate-800">
-                      {Number(u.conversion_factor || 1).toFixed(4)}
-                    </td>
                     <td className="p-3 text-right font-bold text-slate-800">
                       {u.products_count ?? 0}
                     </td>
