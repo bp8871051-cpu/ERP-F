@@ -1310,18 +1310,7 @@ export const LeadModal = ({ isOpen, onClose, onSuccess, lead = null }) => {
             </div>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-              <div>
-                <label className="font-semibold text-slate-700 block mb-1">Marketing Campaign</label>
-                <SearchableSelect
-                  options={[
-                    { value: '', label: '-- No Direct Campaign --' },
-                    ...campaigns.map((c) => ({ value: String(c.id), label: c.name })),
-                  ]}
-                  value={String(formData.campaign_id)}
-                  onChange={(val) => setFormData({ ...formData, campaign_id: val })}
-                  placeholder="-- No Direct Campaign --"
-                />
-              </div>
+
 
               <div>
                 <label className="font-semibold text-slate-700 block mb-1">Company Size</label>
