@@ -454,7 +454,7 @@ export const LeadList = () => {
                     <th className="py-3 px-4 min-w-[90px] whitespace-nowrap">Source</th>
                     <th className="py-3 px-4 min-w-[80px] whitespace-nowrap">Score</th>
                     <th className="py-3 px-4 min-w-[85px] whitespace-nowrap">Status</th>
-                    <th className="py-3 px-4 min-w-[270px] whitespace-nowrap">Assigned To</th>
+                    <th className="py-3 px-4 min-w-[270px] whitespace-nowrap">{filterParam === 'new' ? 'Created By' : 'Assigned To'}</th>
                     <th className="py-3 px-4 min-w-[95px] whitespace-nowrap">Created Date</th>
                     <th className="py-3 px-4 text-right min-w-[130px] whitespace-nowrap sticky right-0 bg-slate-50 z-20 shadow-[-4px_0_6px_-2px_rgba(0,0,0,0.05)]">Actions</th>
                   </tr>
@@ -630,7 +630,7 @@ export const LeadList = () => {
                               <div className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl bg-amber-50 border border-amber-200/90 text-amber-900 shadow-2xs w-fit">
                                 <AlertCircle className="w-3.5 h-3.5 text-amber-500 shrink-0" />
                                 <span className="font-bold text-xs text-amber-900 whitespace-nowrap">
-                                  Not Assigned
+                                  {filterParam === 'new' ? (l.owner?.name || 'System') : 'Not Assigned'}
                                 </span>
                               </div>
 
