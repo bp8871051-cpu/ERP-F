@@ -131,38 +131,6 @@ export const UnitModal = ({ isOpen, onClose, onSaved, unit = null }) => {
               </div>
             </div>
 
-            <div className="grid grid-cols-2 gap-3">
-              <div>
-                <label className="block text-xs font-semibold text-slate-700 mb-1">Unit Type</label>
-                <SearchableSelect
-                  options={[
-                    { value: 'quantity', label: 'Quantity / Pieces' },
-                    { value: 'pack', label: 'Packaging / Pack' },
-                    { value: 'weight', label: 'Weight (Mass)' },
-                    { value: 'volume', label: 'Volume (Liquid)' },
-                    { value: 'length', label: 'Length / Linear' }
-                  ]}
-                  value={unitType}
-                  onChange={(val) => setUnitType(val)}
-                  placeholder="Select Unit Type"
-                  searchable={false}
-                />
-              </div>
-
-              <div>
-                <label className="block text-xs font-semibold text-slate-700 mb-1">Conversion Factor</label>
-                <input
-                  type="number"
-                  step="0.0001"
-                  min="0.0001"
-                  value={conversionFactor}
-                  onChange={(e) => setConversionFactor(e.target.value)}
-                  placeholder="1.0000"
-                  className="w-full text-xs px-3 py-2 border border-slate-200 rounded-lg focus:outline-teal-600"
-                />
-              </div>
-            </div>
-
             <div>
               <label className="block text-xs font-semibold text-slate-700 mb-1">Status</label>
               <SearchableSelect
