@@ -1292,12 +1292,19 @@ export const LeadModal = ({ isOpen, onClose, onSuccess, lead = null }) => {
 
               <div>
                 <label className="font-semibold text-slate-700 block mb-1">Industry</label>
-                <input
-                  type="text"
-                  placeholder="Technology, Manufacturing, Retail..."
-                  value={formData.industry}
-                  onChange={(e) => setFormData({ ...formData, industry: e.target.value })}
-                  className="w-full px-3 py-2 rounded-lg border border-slate-300 focus:ring-2 focus:ring-teal-500/20 focus:border-teal-500 focus:outline-hidden text-xs"
+                <SearchableSelect
+                  options={[
+                    { value: 'Residential', label: 'Residential' },
+                    { value: 'Commercial', label: 'Commercial' },
+                    { value: 'Industrial', label: 'Industrial' },
+                    { value: 'Agricultural', label: 'Agricultural' },
+                    { value: 'Government', label: 'Government' },
+                    { value: 'Education', label: 'Education' },
+                  ]}
+                  value={formData.industry || ''}
+                  onChange={(val) => setFormData({ ...formData, industry: val })}
+                  placeholder="Select Industry"
+                  searchable={false}
                 />
               </div>
             </div>
@@ -1390,6 +1397,22 @@ export const LeadModal = ({ isOpen, onClose, onSuccess, lead = null }) => {
                 value={formData.lead_stage || 'quotation_sent'}
                 onChange={(val) => setFormData({ ...formData, lead_stage: val })}
                 placeholder="Select Lead Stage"
+                searchable={false}
+              />
+            </div>
+
+            <div>
+              <label className="font-semibold text-slate-700 block mb-1">Priority</label>
+              <SearchableSelect
+                options={[
+                  { value: 'low', label: 'Low' },
+                  { value: 'medium', label: 'Medium' },
+                  { value: 'high', label: 'High' },
+                  { value: 'urgent', label: 'Urgent' },
+                ]}
+                value={formData.priority || 'low'}
+                onChange={(val) => setFormData({ ...formData, priority: val })}
+                placeholder="Select Priority"
                 searchable={false}
               />
             </div>
