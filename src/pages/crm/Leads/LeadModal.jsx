@@ -880,7 +880,7 @@ export const LeadModal = ({ isOpen, onClose, onSuccess, lead = null }) => {
                     ) : (
                       <AlertCircle className="w-3.5 h-3.5 text-amber-600" />
                     )}
-                    {uploadedCount} / 7 Required Uploaded
+                    {uploadedCount} / 5 Required Uploaded
                   </span>
                 );
               })()}
