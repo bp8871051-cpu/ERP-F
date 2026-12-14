@@ -1379,6 +1379,22 @@ export const LeadModal = ({ isOpen, onClose, onSuccess, lead = null }) => {
             </div>
 
             <div>
+              <label className="font-semibold text-slate-700 block mb-1">Lead Stage</label>
+              <SearchableSelect
+                options={[
+                  { value: 'quotation_sent', label: 'Quotation Sent' },
+                  { value: 'site_survey', label: 'Site Survey' },
+                  { value: 'follow_up', label: 'Follow Up' },
+                  { value: 'converted_lead', label: 'Converted Lead' },
+                ]}
+                value={formData.lead_stage || 'quotation_sent'}
+                onChange={(val) => setFormData({ ...formData, lead_stage: val })}
+                placeholder="Select Lead Stage"
+                searchable={false}
+              />
+            </div>
+
+            <div>
               <label className="font-semibold text-slate-700 block mb-1">Notes & Requirements</label>
               <textarea
                 rows={3}
