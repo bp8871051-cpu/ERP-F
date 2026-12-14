@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { useNavigate, useSearchParams } from 'react-router-dom';
 import {
   Target,
   Plus,
@@ -41,6 +41,8 @@ import LeadConvertModal from './LeadConvertModal';
 
 export const LeadList = () => {
   const navigate = useNavigate();
+  const [searchParams] = useSearchParams();
+  const filterParam = searchParams.get('filter');
   const { user } = useAuth();
   const isSuperAdmin = user?.role === 'Super Admin' || user?.is_super_admin === true;
   const isSalesManager = user?.is_sales_manager || 
@@ -148,7 +150,17 @@ export const LeadList = () => {
         per_page: 15,
       });
       const payload = res;
-      setLeads(payload.data || payload || []);
+      let list = Array.isArray(payload.data) ? payload.data : (Array.isArray(payload) ? payload : []);
+      if (filterParam === 'assigned') {
+        list = list.filter((l) => Number(l.assigned_to) === Number(user?.id));
+      } else if (filterParam === 'new') {
+        list = list.filter((l) => !l.assigned_to);
+      } else if (filterParam === 'followup') {
+        list = list.filter((l) => l.next_follow_up_date || l.status === 'follow_up');
+      } else if (filterParam === 'reassign') {
+        list = list.filter((l) => l.status === 'reassign_requested');
+      }
+      setLeads(list);
       setMeta({
         current_page: payload.meta?.current_page || payload.current_page || 1,
         last_page: payload.meta?.last_page || payload.last_page || 1,
