@@ -7,6 +7,7 @@ import {
   Filter,
   Download,
   Eye,
+  Trash2,
   CheckCircle,
   ArrowRight,
   RefreshCw,
@@ -313,6 +314,21 @@ export const QuoteList = () => {
                           className="p-1.5 text-slate-500 hover:text-slate-800 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800 rounded-lg transition-colors"
                         >
                           <Eye className="w-4 h-4" />
+                        </button>
+                        <button
+                          onClick={async () => {
+                            if (!window.confirm(`Delete quotation ${q.quote_number}?`)) return;
+                            try {
+                              await salesService.deleteQuote(q.id);
+                              fetchQuotes();
+                            } catch (err) {
+                              alert(err.response?.data?.message || 'Unable to delete quotation.');
+                            }
+                          }}
+                          title="Delete Quotation"
+                          className="p-1.5 text-slate-400 hover:text-rose-600 hover:bg-rose-50 rounded-lg transition-colors cursor-pointer"
+                        >
+                          <Trash2 className="w-4 h-4" />
                         </button>
                       </div>
                     </td>
