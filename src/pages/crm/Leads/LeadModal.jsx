@@ -1312,16 +1312,7 @@ export const LeadModal = ({ isOpen, onClose, onSuccess, lead = null }) => {
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
 
 
-              <div>
-                <label className="font-semibold text-slate-700 block mb-1">Company Size</label>
-                <input
-                  type="text"
-                  placeholder="e.g. 50-200 employees"
-                  value={formData.company_size}
-                  onChange={(e) => setFormData({ ...formData, company_size: e.target.value })}
-                  className="w-full px-3 py-2 rounded-lg border border-slate-300 focus:ring-2 focus:ring-teal-500/20 focus:border-teal-500 focus:outline-hidden text-xs"
-                />
-              </div>
+
             </div>
 
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 p-3 bg-slate-50/70 rounded-xl border border-slate-100">
