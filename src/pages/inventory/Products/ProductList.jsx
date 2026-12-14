@@ -417,6 +417,15 @@ export const ProductList = () => {
                           >
                             <Edit className="w-4 h-4" />
                           </button>
+                          {Number(p.total_stock ?? p.stock ?? 0) <= 0 && (
+                            <button
+                              title="Create Purchase Order"
+                              onClick={() => navigate(`/app/purchase/orders/create?product_id=${p.id}`)}
+                              className="px-2 py-0.5 text-[10px] font-semibold bg-teal-50 text-teal-700 hover:bg-teal-100 border border-teal-200 rounded transition-colors cursor-pointer"
+                            >
+                              + PO
+                            </button>
+                          )}
                           <button
                             title="Delete"
                             onClick={() => setDeletingProduct(p)}
