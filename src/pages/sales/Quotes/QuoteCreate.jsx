@@ -11,6 +11,7 @@ import {
   AlertCircle,
 } from 'lucide-react';
 import salesService from '../../../services/salesService';
+import api from '../../../services/api';
 import productService from '../../../services/productService';
 import Button from '../../../components/ui/Button';
 import Card from '../../../components/ui/Card';
@@ -50,7 +51,7 @@ export const QuoteCreate = () => {
   const loadPrerequisites = async () => {
     try {
       const [custRes, prodRes] = await Promise.all([
-        salesService.getCustomers({ per_page: 100 }),
+        api.get('/crm/leads', { params: { per_page: 100 } }),
         productService.getProducts({ per_page: 150 }).catch(() => ({ data: [] })),
       ]);
 
