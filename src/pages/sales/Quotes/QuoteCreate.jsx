@@ -32,6 +32,7 @@ export const QuoteCreate = () => {
   const [quoteDate, setQuoteDate] = useState(new Date().toISOString().slice(0, 10));
   const [validUntil, setValidUntil] = useState('');
   const [notes, setNotes] = useState('');
+  const [overallDiscount, setOverallDiscount] = useState(0);
   const [subject, setSubject] = useState('');
   const [termsAndConditions, setTermsAndConditions] = useState("1. GST is inclusive in the rate quoted for Hybrid Energy Storage System.\n2. Material will be dispatch 7 days from the date of 100% Payment Received.\n3. Scope of Work:\na) Supply of Material.\nb) Transportation and Loading / Unloading\nc) Installation & Commissioning with all Accessories");
   const [benefits, setBenefits] = useState("1) 5 Year's Hybrid Inverter on-site warranty*.\n2) 10 Year's OR 6000 Cycle Battery Packs warranty*.\n3) 1 Year's Comprehensive maintenance of solar system.\n4) Wifi-stick/GPRS/LAN/Bluetooth for data monitoring system.");
@@ -111,13 +112,13 @@ export const QuoteCreate = () => {
 
     const qty = Number(newItems[index].quantity) || 0;
     const price = Number(newItems[index].price) || 0;
-    const disc = Number(newItems[index].discount) || 0;
     const tax = Number(newItems[index].tax) || 0;
 
-    const base = qty * price;
-    const lineDiscount = (base * disc) / 100;
-    const lineTax = ((base - lineDiscount) * tax) / 100;
-    newItems[index].subtotal = Math.max(0, base - lineDiscount + lineTax);
+    const taxableAmount = qty * price;
+    const taxAmount = (taxableAmount * tax) / 100;
+    newItems[index].taxable_amount = taxableAmount;
+    newItems[index].tax_amount = taxAmount;
+    newItems[index].subtotal = Math.max(0, taxableAmount + taxAmount);
 
     setItems(newItems);
   };
@@ -339,10 +340,11 @@ export const QuoteCreate = () => {
                   <th className="px-3 py-2.5 w-28">HSN Code</th>
                   <th className="px-3 py-2.5 w-24">Unit</th>
                   <th className="px-3 py-2.5 w-24 text-right">Qty *</th>
-                  <th className="px-3 py-2.5 w-32 text-right">Offered Rate (₹) *</th>
-                  <th className="px-3 py-2.5 w-24 text-right">Disc %</th>
+                  <th className="px-3 py-2.5 w-32 text-right">Rate (₹) *</th>
+                  <th className="px-3 py-2.5 w-32 text-right">Taxable Amt (₹)</th>
                   <th className="px-3 py-2.5 w-24 text-right">Tax %</th>
-                  <th className="px-3 py-2.5 w-32 text-right">Subtotal (₹)</th>
+                  <th className="px-3 py-2.5 w-28 text-right">Tax Amt (₹)</th>
+                  <th className="px-3 py-2.5 w-32 text-right">Total (₹)</th>
                   <th className="px-3 py-2.5 w-12 text-center"></th>
                 </tr>
               </thead>
@@ -402,16 +404,8 @@ export const QuoteCreate = () => {
                         className="w-full px-2 py-1.5 text-xs text-right rounded border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-white"
                       />
                     </td>
-                    <td className="px-3 py-2 text-right">
-                      <input
-                        type="number"
-                        step="0.1"
-                        min="0"
-                        max="100"
-                        value={it.discount}
-                        onChange={(e) => handleItemPropertyChange(idx, 'discount', e.target.value)}
-                        className="w-full px-2 py-1.5 text-xs text-right rounded border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-white"
-                      />
+                    <td className="px-3 py-2 text-right font-medium text-slate-700 dark:text-slate-300 text-xs">
+                      ₹{Number((Number(it.quantity) || 0) * (Number(it.price) || 0)).toLocaleString('en-IN', { minimumFractionDigits: 2 })}
                     </td>
                     <td className="px-3 py-2 text-right">
                       <input
@@ -423,6 +417,9 @@ export const QuoteCreate = () => {
                         onChange={(e) => handleItemPropertyChange(idx, 'tax', e.target.value)}
                         className="w-full px-2 py-1.5 text-xs text-right rounded border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-white"
                       />
+                    </td>
+                    <td className="px-3 py-2 text-right font-medium text-slate-700 dark:text-slate-300 text-xs">
+                      ₹{Number((((Number(it.quantity) || 0) * (Number(it.price) || 0)) * (Number(it.tax) || 0)) / 100).toLocaleString('en-IN', { minimumFractionDigits: 2 })}
                     </td>
                     <td className="px-3 py-2 text-right font-medium text-slate-900 dark:text-white text-xs">
                       ₹{Number(it.subtotal || 0).toLocaleString('en-IN', { minimumFractionDigits: 2 })}
