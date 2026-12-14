@@ -264,7 +264,7 @@ export const DuplicateLeads = () => {
         </Card>
       ) : (
         <div className="space-y-4">
-          {filteredRequests.map((req) => {
+          {(Array.isArray(filteredRequests) ? filteredRequests : []).map((req) => {
             const proposed = req.lead_data || {};
             const existing = req.existing_lead || {};
             const isPending = req.status === 'pending';
