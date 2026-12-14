@@ -33,7 +33,7 @@ export const DuplicateLeads = () => {
   const { user } = useAuth();
   const isSuperAdmin = user?.role === 'Super Admin' || user?.is_super_admin === true;
   const isManager = user?.is_manager || user?.role?.toLowerCase().includes('manager') || isSuperAdmin;
-  const canApprove = isSuperAdmin || isManager;
+  const canApprove = ['Super Admin', 'Sales Manager'].includes(user?.role);
 
   const [requests, setRequests] = useState([]);
   const [loading, setLoading] = useState(true);
@@ -325,7 +325,7 @@ export const DuplicateLeads = () => {
                     <div className="flex items-center justify-between border-b border-slate-200 pb-1.5">
                       <span className="text-[11px] font-bold text-slate-700 flex items-center gap-1.5">
                         <Building2 className="w-3.5 h-3.5 text-slate-500" />
-                        Existing CRM Lead (હાજર લીડ)
+                        Existing CRM Lead
                       </span>
                       {existing.id && (
                         <button
@@ -365,7 +365,7 @@ export const DuplicateLeads = () => {
                     <div className="flex items-center justify-between border-b border-teal-200 pb-1.5">
                       <span className="text-[11px] font-bold text-teal-900 flex items-center gap-1.5">
                         <Send className="w-3.5 h-3.5 text-teal-600" />
-                        Proposed New Lead (નવી લીડ વિગતો)
+                        Proposed New Lead
                       </span>
                       <span className="text-[10px] px-2 py-0.5 rounded font-bold bg-teal-100 text-teal-800">
                         {proposed.lead_source_name || 'Website'}
