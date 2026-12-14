@@ -80,7 +80,7 @@ export const LeadModal = ({ isOpen, onClose, onSuccess, lead = null }) => {
   const { user } = useAuth();
   const isSuperAdmin = user?.role === 'Super Admin' || user?.is_super_admin === true;
   const isManager = user?.is_manager || user?.role?.toLowerCase().includes('manager') || isSuperAdmin;
-  const canAssignLead = isManager;
+  const canAssignLead = ['Super Admin', 'Sales Manager'].includes(user?.role);
   const hasContactAccess = !lead || lead.has_contact_access !== false;
 
   const [formData, setFormData] = useState({
