@@ -494,9 +494,22 @@ export const LeadList = () => {
                               </span>
                             )}
                             {l.has_contact_access === false && (
-                              <span className="inline-flex items-center gap-1 text-[9px] text-amber-600 font-medium">
-                                <Lock className="w-2.5 h-2.5" /> Protected
-                              </span>
+                              <button
+                                type="button"
+                                onClick={async (e) => {
+                                  e.stopPropagation();
+                                  try {
+                                    await api.post(`/crm/leads/${l.id}/claim`);
+                                    fetchLeads();
+                                  } catch (err) {
+                                    alert(err.response?.data?.message || 'Unable to claim lead.');
+                                  }
+                                }}
+                                title="Click to claim this lead and reveal contact details"
+                                className="inline-flex items-center gap-1 text-[10px] text-amber-700 bg-amber-50 hover:bg-amber-100 border border-amber-200 px-1.5 py-0.5 rounded font-semibold cursor-pointer transition-colors"
+                              >
+                                <Lock className="w-2.5 h-2.5" /> Claim &amp; Reveal
+                              </button>
                             )}
                           </div>
                         </td>
