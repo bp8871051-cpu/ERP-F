@@ -162,10 +162,10 @@ export const QuoteDetails = () => {
         <div className="flex justify-between items-start border-b border-slate-200 dark:border-slate-800 pb-8">
           <div>
             <div className="flex items-center gap-2 mb-2">
-              <div className="w-9 h-9 rounded-lg bg-indigo-600 text-white font-black flex items-center justify-center text-lg">
-                F
+              <div className="w-9 h-9 rounded-lg bg-teal-600 text-white font-black flex items-center justify-center text-lg">
+                G
               </div>
-              <span className="text-xl font-bold text-slate-900 dark:text-white">GCPS ENTERPRISE</span>
+              <span className="text-xl font-bold text-slate-900 dark:text-white">GREENCLEAN POWER SOLUTION</span>
             </div>
             <p className="text-xs text-slate-500">Corporate Tower, Phase II, Tech Park</p>
             <p className="text-xs text-slate-500">Ahmedabad, Gujarat - 380015, India</p>
