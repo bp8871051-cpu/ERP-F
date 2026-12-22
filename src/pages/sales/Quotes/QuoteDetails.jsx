@@ -159,15 +159,19 @@ export const QuoteDetails = () => {
 
       {/* Printable Quotation Sheet */}
             <div id="printable-quote" className="bg-white border-2 border-slate-800 shadow-sm overflow-hidden text-slate-900 print:border-2 print:shadow-none">
-        <div className="border-b-2 border-slate-800 p-4 text-center">
-          <h1 className="text-2xl font-black tracking-wide text-slate-900">GREENCLEAN POWER SOLUTION</h1>
-          <p className="text-xs font-bold text-slate-800 mt-0.5">FF-54 SIDDHESHWAR HALLMARK, AJWA ROAD, VADODARA-390019 (GUJ)</p>
-          <div className="flex flex-wrap justify-center gap-x-6 gap-y-0.5 text-[11px] font-semibold text-slate-700 mt-1">
-            <span>CONTACT NO:- 757-4031-782</span>
-            <span>GST NO:- 24AAVFG4170G1Z8</span>
-            <span>Website:- www.greencleanpower.in</span>
-            <span>Email id:- info@greencleanpower.in</span>
+        <div className="border-b-2 border-slate-800 p-4 flex items-center justify-between gap-4">
+          <img src="/logos/green_clean_logo.png" alt="GreenClean Logo" className="h-16 object-contain shrink-0" />
+          <div className="text-center flex-1">
+            <h1 className="text-2xl font-black tracking-wide text-slate-900">GREENCLEAN POWER SOLUTION</h1>
+            <p className="text-xs font-bold text-slate-800 mt-0.5">FF-54 SIDDHESHWAR HALLMARK, AJWA ROAD, VADODARA-390019 (GUJ)</p>
+            <div className="flex flex-wrap justify-center gap-x-6 gap-y-0.5 text-[11px] font-semibold text-slate-700 mt-1">
+              <span>CONTACT NO:- 757-4031-782</span>
+              <span>GST NO:- 24AAVFG4170G1Z8</span>
+              <span>Website:- www.greencleanpower.in</span>
+              <span>Email id:- info@greencleanpower.in</span>
+            </div>
           </div>
+          <img src="/logos/map_logo.png" alt="Trusted Solar EPC" className="h-16 object-contain shrink-0" />
         </div>
 
         <div className="bg-[#162A5C] text-white text-center py-1.5 font-bold text-sm tracking-widest uppercase border-b-2 border-slate-800">
@@ -278,6 +282,11 @@ export const QuoteDetails = () => {
             <p>Your's Sincerely</p>
             <p>GreenClean Power Solution</p>
           </div>
+        </div>
+        <div className="px-4 py-3 border-t border-slate-200 flex flex-wrap items-center justify-center gap-5 bg-slate-50/50">
+          {['adani.png', 'waaree.png', 'deye.png', 'havells.png', 'sungrow.png', 'pahal.png', 'vsole.png', 'xwatt.png', 'jpwpltmax.png'].map((logo) => (
+            <img key={logo} src={`/logos/${logo}`} alt={logo} className="h-7 object-contain" />
+          ))}
         </div>
       </div>
     </div>
