@@ -387,6 +387,13 @@ export const QuoteCreate = () => {
                         onChange={(val) => handleProductChange(idx, val)}
                         placeholder="Select a Product"
                       />
+                      <input
+                        type="text"
+                        placeholder="Item description (optional)..."
+                        value={it.description || ''}
+                        onChange={(e) => handleItemPropertyChange(idx, 'description', e.target.value)}
+                        className="mt-1.5 w-full px-2 py-1 text-xs rounded border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200"
+                      />
                     </td>
                     <td className="px-3 py-2">
                       <input
