@@ -504,9 +504,16 @@ export const QuoteCreate = () => {
                 <span>Subtotal</span>
                 <span>₹{calculatedSubtotal.toLocaleString('en-IN', { minimumFractionDigits: 2 })}</span>
               </div>
-              <div className="flex justify-between text-xs text-slate-600 dark:text-slate-300">
-                <span>Discount</span>
-                <span className="text-emerald-600">-₹{calculatedDiscount.toLocaleString('en-IN', { minimumFractionDigits: 2 })}</span>
+              <div className="flex items-center justify-between text-xs text-slate-600 dark:text-slate-300">
+                <span>Discount / Round Off (₹)</span>
+                <input
+                  type="number"
+                  min="0"
+                  step="0.01"
+                  value={overallDiscount}
+                  onChange={(e) => setOverallDiscount(e.target.value)}
+                  className="w-28 px-2 py-1 text-right text-xs rounded border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-emerald-600 font-semibold"
+                />
               </div>
               <div className="flex justify-between text-xs text-slate-600 dark:text-slate-300">
                 <span>Estimated Tax (GST)</span>
@@ -515,7 +522,7 @@ export const QuoteCreate = () => {
               <div className="pt-2 border-t border-slate-200 dark:border-slate-700 flex justify-between text-sm font-bold text-slate-900 dark:text-white">
                 <span>Total Quotation Value</span>
                 <span className="text-indigo-600 dark:text-indigo-400">
-                  ₹{grandTotal.toLocaleString('en-IN', { minimumFractionDigits: 2 })}
+                  ₹{Math.max(0, grandTotal - Number(overallDiscount || 0)).toLocaleString('en-IN', { minimumFractionDigits: 2 })}
                 </span>
               </div>
             </div>
