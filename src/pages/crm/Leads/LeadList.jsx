@@ -467,8 +467,24 @@ export const LeadList = () => {
                       </td>
                     </tr>
                   ) : (
-                    leads.map((l) => (
-                      <tr key={l.id} className="hover:bg-slate-50/80 transition-colors group">
+                    leads.map((l) => {
+                      const hasFollowUp = Boolean(l.next_follow_up_date || l.status === 'follow_up');
+                      const followUpDateStr = l.next_follow_up_date
+                        ? new Date(l.next_follow_up_date).toLocaleDateString('en-GB', {
+                            day: '2-digit',
+                            month: '2-digit',
+                            year: '2-digit',
+                          })
+                        : null;
+                      return (
+                      <tr
+                        key={l.id}
+                        className={`transition-colors group ${
+                          hasFollowUp
+                            ? 'bg-amber-50/70 hover:bg-amber-100/70 border-l-4 border-l-amber-500'
+                            : 'hover:bg-slate-50/80'
+                        }`}
+                      >
                         <td className="py-3 px-4 font-semibold text-slate-900">
                           <button
                             onClick={() => navigate(`/app/crm/leads/${l.id}`)}
@@ -476,6 +492,11 @@ export const LeadList = () => {
                           >
                             {l.name}
                           </button>
+                          {hasFollowUp && (
+                            <span className="ml-2 inline-flex items-center px-1.5 py-0.5 rounded text-[10px] font-bold bg-amber-100 text-amber-800 border border-amber-300">
+                              {followUpDateStr ? `Follow-up: ${followUpDateStr}` : 'Follow-up Due'}
+                            </span>
+                          )}
                           {l.job_title && (
                             <span className="block text-[10px] text-slate-400 font-normal">
                               {l.job_title}
@@ -741,7 +762,8 @@ export const LeadList = () => {
                           </div>
                         </td>
                       </tr>
-                    ))
+                      );
+                    })
                   )}
                 </tbody>
               </table>
