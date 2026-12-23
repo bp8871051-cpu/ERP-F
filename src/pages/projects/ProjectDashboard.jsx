@@ -339,6 +339,42 @@ export const ProjectDashboard = () => {
                       </button>
                     </div>
                   )}
+                  <div className="flex flex-wrap items-center gap-2 pt-1 text-[10px]">
+                    <span className="font-semibold text-slate-500">Quality:</span>
+                    <select
+                      value={p.quality_status || 'pending'}
+                      onChange={async (e) => {
+                        try {
+                          await api.post(`/projects/${p.id}/quality`, { quality_status: e.target.value });
+                          window.location.reload();
+                        } catch (err) {
+                          alert(err.response?.data?.message || 'Failed to update quality');
+                        }
+                      }}
+                      className="px-1.5 py-0.5 border border-slate-200 rounded bg-white text-slate-700"
+                    >
+                      <option value="pending">Pending</option>
+                      <option value="passed">Passed</option>
+                      <option value="failed">Failed</option>
+                    </select>
+                    <span className="font-semibold text-slate-500 ml-2">Service:</span>
+                    <select
+                      value={p.service_status || 'pending'}
+                      onChange={async (e) => {
+                        try {
+                          await api.post(`/projects/${p.id}/service`, { service_status: e.target.value });
+                          window.location.reload();
+                        } catch (err) {
+                          alert(err.response?.data?.message || 'Failed to update service');
+                        }
+                      }}
+                      className="px-1.5 py-0.5 border border-slate-200 rounded bg-white text-slate-700"
+                    >
+                      <option value="pending">Pending</option>
+                      <option value="scheduled">Scheduled</option>
+                      <option value="completed">Completed</option>
+                    </select>
+                  </div>
                   <div className="flex items-center justify-between text-[10px] text-slate-400">
                     <span className="truncate max-w-[120px]">Client: {p.client}</span>
                     <span>Spent: {p.spent} / {p.budget}</span>
