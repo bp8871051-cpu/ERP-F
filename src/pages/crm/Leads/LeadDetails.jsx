@@ -891,6 +891,56 @@ export const LeadDetails = () => {
 
           {/* KYC Documents & Site Photos Card (Embedded in Overview) */}
           {renderDocumentsCard()}
+
+          {/* Project Coordinator: Verify Documents & Open Project */}
+          <Card title="Project Coordinator — Document Verification & Open Project">
+            {lead.application_number ? (
+              <div className="flex items-center justify-between bg-emerald-50 border border-emerald-200 rounded-lg p-3">
+                <div>
+                  <p className="text-xs font-bold text-emerald-800">
+                    Documents Verified &amp; Project Opened
+                  </p>
+                  <p className="text-xs text-emerald-700 mt-0.5">
+                    Application Number: <span className="font-mono font-bold">{lead.application_number}</span>
+                  </p>
+                </div>
+                <span className="px-2.5 py-1 rounded-full text-[11px] font-bold bg-emerald-600 text-white">
+                  PROJECT OPEN
+                </span>
+              </div>
+            ) : (
+              <div className="flex flex-col sm:flex-row gap-2">
+                <input
+                  type="text"
+                  id="coordinator-app-number-input"
+                  placeholder="Enter Application Number to verify & open project..."
+                  className="flex-1 px-3 py-2 text-xs border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500"
+                />
+                <Button
+                  variant="primary"
+                  size="sm"
+                  onClick={async () => {
+                    const appNum = document.getElementById('coordinator-app-number-input')?.value?.trim();
+                    if (!appNum) {
+                      alert('Please enter Application Number first.');
+                      return;
+                    }
+                    try {
+                      await api.post(`/crm/leads/${id}/verify-and-open-project`, {
+                        application_number: appNum,
+                      });
+                      fetchLeadDetails();
+                      alert(`Documents verified & Project opened (${appNum})!`);
+                    } catch (err) {
+                      alert(err.response?.data?.message || 'Failed to verify & open project');
+                    }
+                  }}
+                >
+                  Verify &amp; Open Project
+                </Button>
+              </div>
+            )}
+          </Card>
         </div>
       )}
 
