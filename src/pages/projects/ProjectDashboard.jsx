@@ -262,23 +262,90 @@ export const ProjectDashboard = () => {
                 No active projects found. Click "New Project" to launch one.
               </div>
             ) : (
-              activeProjects.map((p) => (
-                <div key={p.id} className="p-3 hover:bg-slate-50/60 text-xs transition-colors">
-                  <div className="flex items-center justify-between mb-1.5">
-                    <span className="font-semibold text-slate-900 truncate max-w-[170px]" title={p.name}>
+              activeProjects.map((p) => {
+                const startDate = p.start_date ? new Date(p.start_date) : null;
+                const elapsedDays = startDate
+                  ? Math.max(0, Math.floor((Date.now() - startDate.getTime()) / (1000 * 60 * 60 * 24)))
+                  : 0;
+                const isOverdue = elapsedDays >= 15 && p.status !== 'completed';
+                const pct = p.progress_percentage ?? p.progress ?? 0;
+                const milestones = p.milestones || {};
+                const stageList = [
+                  { key: 'material_dispatched', label: 'Material Dispatched (20%)' },
+                  { key: 'structure_done', label: 'Structure / Mounting (20%)' },
+                  { key: 'panel_inverter', label: 'Panel & Inverter (30%)' },
+                  { key: 'wiring_testing', label: 'Wiring & Testing (20%)' },
+                  { key: 'net_metering_handover', label: 'Net Metering & Handover (10%)' },
+                ];
+                return (
+                <div key={p.id} className="p-3 hover:bg-slate-50/60 text-xs transition-colors space-y-2">
+                  <div className="flex items-center justify-between">
+                    <span className="font-semibold text-slate-900 truncate max-w-[160px]" title={p.name}>
                       {p.name}
                     </span>
-                    <span className="font-bold text-teal-600">{p.progress}%</span>
+                    <div className="flex items-center gap-2">
+                      {startDate && (
+                        <span className={`px-1.5 py-0.5 rounded text-[10px] font-bold ${
+                          isOverdue ? 'bg-rose-100 text-rose-700' : 'bg-slate-100 text-slate-600'
+                        }`}>
+                          {isOverdue ? `${elapsedDays}d (Overdue)` : `Day ${elapsedDays}/15`}
+                        </span>
+                      )}
+                      <span className="font-bold text-teal-600">{pct}%</span>
+                    </div>
                   </div>
-                  <div className="w-full h-1.5 rounded-full bg-slate-100 overflow-hidden mb-1.5">
-                    <div className="h-full rounded-full bg-teal-600" style={{ width: `${p.progress}%` }} />
+                  <div className="w-full h-1.5 rounded-full bg-slate-100 overflow-hidden">
+                    <div className="h-full rounded-full bg-teal-600" style={{ width: `${pct}%` }} />
                   </div>
+                  <div className="flex flex-wrap gap-1.5 pt-1">
+                    {stageList.map((st) => (
+                      <label key={st.key} className="inline-flex items-center gap-1 text-[10px] bg-slate-50 border border-slate-200 px-1.5 py-0.5 rounded cursor-pointer">
+                        <input
+                          type="checkbox"
+                          checked={Boolean(milestones[st.key])}
+                          onChange={async (e) => {
+                            const updated = { ...milestones, [st.key]: e.target.checked };
+                            try {
+                              await api.post(`/projects/${p.id}/progress`, { milestones: updated });
+                              window.location.reload();
+                            } catch (err) {
+                              alert(err.response?.data?.message || 'Failed to update progress');
+                            }
+                          }}
+                        />
+                        <span>{st.label}</span>
+                      </label>
+                    ))}
+                  </div>
+                  {isOverdue && (
+                    <div className="flex gap-1.5 pt-1">
+                      <input
+                        type="text"
+                        defaultValue={p.delay_reason || ''}
+                        id={`delay-reason-${p.id}`}
+                        placeholder="15+ days: Enter delay reason..."
+                        className="flex-1 px-2 py-1 text-[10px] border border-rose-300 rounded bg-rose-50/40"
+                      />
+                      <button
+                        type="button"
+                        onClick={async () => {
+                          const reason = document.getElementById(`delay-reason-${p.id}`)?.value || '';
+                          await api.post(`/projects/${p.id}/progress`, { delay_reason: reason });
+                          alert('Delay reason saved!');
+                        }}
+                        className="px-2 py-1 text-[10px] font-bold bg-rose-600 text-white rounded cursor-pointer"
+                      >
+                        Save Reason
+                      </button>
+                    </div>
+                  )}
                   <div className="flex items-center justify-between text-[10px] text-slate-400">
                     <span className="truncate max-w-[120px]">Client: {p.client}</span>
                     <span>Spent: {p.spent} / {p.budget}</span>
                   </div>
                 </div>
-              ))
+                );
+              })
             )}
           </div>
         </Card>
