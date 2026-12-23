@@ -175,7 +175,7 @@ export const QuoteDetails = () => {
         </div>
 
         <div className="bg-[#162A5C] text-white text-center py-1.5 font-bold text-sm tracking-widest uppercase border-b-2 border-slate-800">
-          QUOTATION
+          QUOTATION {quote.quotation_type ? `— ${quote.quotation_type}` : ''}
         </div>
 
         <div className="p-4 space-y-2 text-xs border-b border-slate-800">

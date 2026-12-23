@@ -34,6 +34,7 @@ export const QuoteCreate = () => {
   const [notes, setNotes] = useState('');
   const [overallDiscount, setOverallDiscount] = useState(0);
   const [subject, setSubject] = useState('');
+  const [quotationType, setQuotationType] = useState('On-Grid Solar Rooftop');
   const [termsAndConditions, setTermsAndConditions] = useState("1. GST is inclusive in the rate quoted for Hybrid Energy Storage System.\n2. Material will be dispatch 7 days from the date of 100% Payment Received.\n3. Scope of Work:\na) Supply of Material.\nb) Transportation and Loading / Unloading\nc) Installation & Commissioning with all Accessories");
   const [benefits, setBenefits] = useState("1) 5 Year's Hybrid Inverter on-site warranty*.\n2) 10 Year's OR 6000 Cycle Battery Packs warranty*.\n3) 1 Year's Comprehensive maintenance of solar system.\n4) Wifi-stick/GPRS/LAN/Bluetooth for data monitoring system.");
   const [paymentTerms, setPaymentTerms] = useState("1) Advance at the time of work order:- 30% (NON-REFUNDABLE)\n2) At the time of dispatch:- 100% (Balance Amount)\n3) All payment should be done in favour of \"Greenclean Power Solution\" only\n\nBank Details:\nCompany Name: Greenclean Power Solution\nBank Name: ICICI BANK | A/C: 777705170720 | IFSC: ICIC0007619 | Branch: SAYAJIPURA");
@@ -274,6 +275,25 @@ export const QuoteCreate = () => {
                 value={String(customerId)}
                 onChange={(val) => setCustomerId(val)}
                 placeholder="Select Customer"
+              />
+            </div>
+
+            <div className="md:col-span-3">
+              <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1.5">
+                Quotation Type
+              </label>
+              <SearchableSelect
+                options={[
+                  { value: 'On-Grid Solar Rooftop', label: 'On-Grid Solar Rooftop' },
+                  { value: 'Hybrid Solar Rooftop', label: 'Hybrid Solar Rooftop' },
+                  { value: 'Commercial Solar Rooftop', label: 'Commercial Solar Rooftop' },
+                  { value: 'Industrial Solar Rooftop', label: 'Industrial Solar Rooftop' },
+                  { value: 'Ground Mounted', label: 'Ground Mounted' },
+                ]}
+                value={quotationType}
+                onChange={(val) => setQuotationType(val)}
+                placeholder="Select Quotation Type"
+                searchable={false}
               />
             </div>
 
