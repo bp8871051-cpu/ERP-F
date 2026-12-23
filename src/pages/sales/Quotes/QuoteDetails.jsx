@@ -173,6 +173,9 @@ export const QuoteDetails = () => {
               <Badge variant={quote.status === 'accepted' ? 'success' : quote.status === 'converted' ? 'info' : 'warning'}>
                 {quote.status}
               </Badge>
+              {quote.is_final && (
+                <Badge variant="success">FINAL</Badge>
+              )}
             </div>
             <p className="text-xs text-slate-500 mt-0.5">
               Issued: {quote.quote_date || 'N/A'} • Valid Until: {quote.valid_until || 'No Expiry'}
@@ -180,7 +183,55 @@ export const QuoteDetails = () => {
           </div>
         </div>
 
-        <div className="flex items-center gap-2">
+        <div className="flex items-center gap-2 flex-wrap">
+          <Button
+            variant="outline"
+            disabled={actionLoading}
+            onClick={async () => {
+              if (!window.confirm('Create a revised quotation (-R1)?')) return;
+              try {
+                setActionLoading(true);
+                const res = await salesService.reviseQuote
+                  ? await salesService.reviseQuote(id)
+                  : await (await import('../../../services/api')).default.post(`/sales/quotes/${id}/revise`);
+                const newId = res?.data?.data?.id || res?.data?.id || res?.id;
+                if (newId) navigate(`/app/sales/quotes/${newId}`);
+                else fetchQuote();
+              } catch (err) {
+                alert(err.response?.data?.message || 'Error creating revised quotation');
+              } finally {
+                setActionLoading(false);
+              }
+            }}
+            className="gap-2"
+          >
+            Revise (-R)
+          </Button>
+
+          {!quote.is_final && (
+            <Button
+              variant="outline"
+              disabled={actionLoading}
+              onClick={async () => {
+                if (!window.confirm('Mark this quotation as FINAL?')) return;
+                try {
+                  setActionLoading(true);
+                  const api = (await import('../../../services/api')).default;
+                  await api.post(`/sales/quotes/${id}/mark-final`);
+                  fetchQuote();
+                } catch (err) {
+                  alert(err.response?.data?.message || 'Only Sales Manager or Field Sales can mark as Final');
+                } finally {
+                  setActionLoading(false);
+                }
+              }}
+              className="gap-2 border-emerald-500 text-emerald-700 hover:bg-emerald-50"
+            >
+              <CheckCircle className="w-4 h-4" />
+              Mark as Final
+            </Button>
+          )}
+
           {['draft', 'sent'].includes(quote.status) && (
             <Button
               variant="primary"

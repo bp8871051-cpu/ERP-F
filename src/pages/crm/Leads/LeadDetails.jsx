@@ -819,6 +819,76 @@ export const LeadDetails = () => {
             </div>
           </Card>
 
+          {/* Field Sales Site Survey & Payment Mode (Cash / Loan) */}
+          <Card title="Field Sales Site Survey & Payment Mode">
+            <div className="space-y-4">
+              <div>
+                <label className="block text-xs font-semibold text-slate-600 mb-1.5">
+                  Payment Mode (Cash / Loan)
+                </label>
+                <div className="flex items-center gap-3">
+                  {['cash', 'loan'].map((mode) => (
+                    <button
+                      key={mode}
+                      type="button"
+                      onClick={async () => {
+                        try {
+                          await crmService.updateLead(id, {
+                            payment_mode: mode,
+                            site_survey_at: new Date().toISOString(),
+                          });
+                          fetchLeadDetails();
+                        } catch (err) {
+                          alert(err.response?.data?.message || 'Failed to update payment mode');
+                        }
+                      }}
+                      className={`px-4 py-2 rounded-lg text-xs font-bold uppercase border transition-colors cursor-pointer ${
+                        lead.payment_mode === mode
+                          ? 'bg-teal-600 text-white border-teal-600'
+                          : 'bg-white text-slate-700 border-slate-300 hover:bg-slate-50'
+                      }`}
+                    >
+                      {mode}
+                    </button>
+                  ))}
+                </div>
+              </div>
+              <div>
+                <label className="block text-xs font-semibold text-slate-600 mb-1">
+                  Site Survey Notes
+                </label>
+                <div className="flex gap-2">
+                  <input
+                    type="text"
+                    defaultValue={lead.site_survey_notes || ''}
+                    id="site-survey-notes-input"
+                    placeholder="Enter site visit observations, roof/site details..."
+                    className="flex-1 px-3 py-2 text-xs border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-teal-500"
+                  />
+                  <Button
+                    variant="primary"
+                    size="sm"
+                    onClick={async () => {
+                      const val = document.getElementById('site-survey-notes-input')?.value || '';
+                      try {
+                        await crmService.updateLead(id, {
+                          site_survey_notes: val,
+                          site_survey_at: new Date().toISOString(),
+                        });
+                        fetchLeadDetails();
+                        alert('Site survey saved!');
+                      } catch (err) {
+                        alert(err.response?.data?.message || 'Failed to save site survey');
+                      }
+                    }}
+                  >
+                    Save Survey
+                  </Button>
+                </div>
+              </div>
+            </div>
+          </Card>
+
           {/* KYC Documents & Site Photos Card (Embedded in Overview) */}
           {renderDocumentsCard()}
         </div>

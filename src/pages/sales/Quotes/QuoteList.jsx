@@ -264,7 +264,14 @@ export const QuoteList = () => {
                     className="hover:bg-slate-50/60 dark:hover:bg-slate-800/50 cursor-pointer transition-colors"
                   >
                     <td className="px-5 py-4 font-semibold text-indigo-600 dark:text-indigo-400">
-                      {q.quote_number}
+                      <div className="flex items-center gap-2">
+                        <span>{q.quote_number}</span>
+                        {q.is_final && (
+                          <span className="inline-flex items-center px-1.5 py-0.5 rounded text-[10px] font-bold bg-emerald-100 text-emerald-800 border border-emerald-300">
+                            FINAL
+                          </span>
+                        )}
+                      </div>
                     </td>
                     <td className="px-5 py-4">
                       <div className="font-medium text-slate-900 dark:text-white">
