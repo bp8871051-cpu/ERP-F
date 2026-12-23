@@ -437,7 +437,7 @@ export const Sidebar = ({ isCollapsed, setIsCollapsed }) => {
   const systemItems = [
     { name: 'User Management', path: '/app/system/users', icon: Users },
     { name: 'Roles & Permissions', path: '/app/system/roles', icon: Shield },
-    { name: 'Delete Requests', path: '/app/system/delete-requests', icon: Trash2 },
+    { name: 'Recycle Bin & Delete Requests', path: '/app/system/delete-requests', icon: Trash2 },
     { name: 'Software Backups', path: '/app/system/backups', icon: Database },
   ];
 
